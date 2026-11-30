@@ -127,7 +127,9 @@ DEFAULT_RERANKER = "BAAI/bge-reranker-v2-m3"
 
 @dataclass
 class Unit:
-    """A paragraph-level piece of text from one page."""
+    """
+    A paragraph-level piece of text from one page.
+    """
     page: int
     text: str
     md_heading: bool = False
@@ -136,6 +138,9 @@ class Unit:
 
 @dataclass
 class Section:
+    """
+    A Section of text comprised of multiple units (paragraphs).
+    """
     clause: str
     title: str
     path: list[tuple[str, str]]          # [(clause, title), ...] root -> self
@@ -144,6 +149,9 @@ class Section:
 
 @dataclass
 class DocMeta:
+    """
+    Document metadata.
+    """
     doc_type: str = ""      # TS / TR
     spec: str = ""          # e.g. 24.501
     version: str = ""       # e.g. 18.5.0
@@ -153,6 +161,10 @@ class DocMeta:
 
     @property
     def label(self) -> str:
+        """
+        Function that returns the document label - spec.version.release
+        :return: a string denoting the document label
+        """
         parts = ["3GPP", self.doc_type or "", self.spec or "?"]
         s = " ".join(p for p in parts if p)
         if self.version:
@@ -171,12 +183,12 @@ HEADER_RES = [
     re.compile(r"3GPP\s+T[SR]\s+\d{2}\.\d{3}(?:-\d+)?\s+V\d+\.\d+\.\d+\s*\(\d{4}-\d{2}\)"),
     re.compile(r"3GPP\s+T[SR]\s+\d{2}\.\d{3}(?:-\d+)?\s+version\s+\d+\.\d+\.\d+\s+Release\s+\d+"),
     re.compile(r"ETSI\s+T[SR]\s+1\d{2}\s?\d{3}(?:-\d+)?\s+V\d+\.\d+\.\d+\s*\(\d{4}-\d{2}\)"),
-]
-FOOTER_RE = re.compile(r"^(?:(?:Release\s+\d+|3GPP|ETSI)\s*)+(?:\d{1,4})?$|^\d{1,4}$")
+] # Search for the Headers
+FOOTER_RE = re.compile(r"^(?:(?:Release\s+\d+|3GPP|ETSI)\s*)+(?:\d{1,4})?$|^\d{1,4}$") # Search for the Footer
 
 CLAUSE_RE = re.compile(
     r"^(?P<num>(?:\d{1,2}|[A-Z]{1,2})(?:\.\d{1,3}){0,8})\.?\s+(?P<title>\S.{0,200})$"
-)
+) # Get the clause number, title, etc.
 ANNEX_RE = re.compile(
     r"^Annex\s+(?P<letter>[A-Z]{1,2})\s*\((?P<kind>normative|informative)\)\s*:?\s*(?P<title>.*)$",
     re.I,
@@ -293,8 +305,8 @@ def extract_units_pymupdf4llm(path: str, margin: float) -> tuple[list[list[Unit]
     pages_units: list[list[Unit]] = []
     pages_raw: list[list[str]] = []
     for idx, ch in enumerate(chunks):
-        pno = idx + 1
-        md = ch["text"] if isinstance(ch, dict) else str(ch)
+        pno = idx + 1 # Page number
+        md = ch["text"] if isinstance(ch, dict) else str(ch) # Text Chunk -> Checks for if chunk is a dictionary or just a string
         raw_lines = [clean_inline(l.lstrip("#").strip()) for l in md.splitlines()]
         pages_raw.append([l for l in raw_lines if l])
 
@@ -303,13 +315,22 @@ def extract_units_pymupdf4llm(path: str, margin: float) -> tuple[list[list[Unit]
         table: list[str] = []
 
         def flush_para():
+            """
+            Create self-contained unit -> Strip markdown artifacts, join words separated by hyphens due to page boarder
+            :return: None
+            """
             if para:
                 t = clean_inline(join_wrapped(para))
+                # Check for header/footer (not considered a paragraph)
                 if t and not is_header_footer(t):
-                    units.append(Unit(pno, t))
+                    units.append(Unit(pno, t)) # Create Unit and append to units
                 para.clear()
 
         def flush_table():
+            """
+            Format table for readability
+            :return: None
+            """
             if table:
                 rows = [r for r in table if not re.fullmatch(r"\|?\s*:?-{2,}.*", r)]
                 rows = [clean_inline(r) for r in rows]
@@ -319,14 +340,17 @@ def extract_units_pymupdf4llm(path: str, margin: float) -> tuple[list[list[Unit]
 
         for line in md.splitlines():
             s = line.strip()
+            # Check for table
             if s.startswith("|"):
                 flush_para()
                 table.append(s)
                 continue
             flush_table()
+            # Empty line
             if not s or re.fullmatch(r"-{3,}|\*{3,}", s):
                 flush_para()
                 continue
+            # Check Markdown text
             if s.startswith("#"):
                 flush_para()
                 t = clean_inline(s.lstrip("#"))
