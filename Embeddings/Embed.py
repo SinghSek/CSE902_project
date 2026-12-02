@@ -292,15 +292,21 @@ def _import_pymupdf():
         return fitz
 
 
-def extract_units_pymupdf4llm(path: str, margin: float) -> tuple[list[list[Unit]], list[list[str]]]:
+def extract_units_pymupdf4llm(path: str, margin: float, ocr: bool = False) -> tuple[list[list[Unit]], list[list[str]]]:
     import pymupdf4llm
 
+    # 3GPP PDFs are born-digital, so OCR is off by default: it is slow and turns figure
+    # labels into noise. Enable with --ocr only for scanned or garbled PDFs.
     kwargs = dict(page_chunks=True, margins=(0, margin, 0, margin),
-                  show_progress=False, ignore_images=True)
+                  show_progress=False, ignore_images=True, use_ocr=ocr)
     try:
         chunks = pymupdf4llm.to_markdown(path, **kwargs)
-    except TypeError:   # older/newer signature differences
-        chunks = pymupdf4llm.to_markdown(path, page_chunks=True)
+    except TypeError:   # older versions have no use_ocr (and never OCR anyway)
+        kwargs.pop("use_ocr")
+        try:
+            chunks = pymupdf4llm.to_markdown(path, **kwargs)
+        except TypeError:   # older/newer signature differences
+            chunks = pymupdf4llm.to_markdown(path, page_chunks=True)
 
     pages_units: list[list[Unit]] = []
     pages_raw: list[list[str]] = []
@@ -613,12 +619,12 @@ def sectionize(pages_units: list[list[Unit]], pages_raw: list[list[str]],
 # Worker entry point: parse one PDF
 # ---------------------------------------------------------------------------
 
-def parse_document(path: str, parser: str, margin: float, keep_boilerplate: bool) -> dict:
+def parse_document(path: str, parser: str, margin: float, keep_boilerplate: bool, ocr: bool = False) -> dict:
     t0 = time.time()
     try:
         if parser == "pymupdf4llm":
             try:
-                pages_units, pages_raw = extract_units_pymupdf4llm(path, margin)
+                pages_units, pages_raw = extract_units_pymupdf4llm(path, margin, ocr)
             except ImportError:
                 pages_units, pages_raw = extract_units_pymupdf(path, margin)
         else:
@@ -804,7 +810,9 @@ def load_embedder(preset: ModelPreset, device: str, dim: int | None, max_seq: in
 def make_token_counter(tokenizer) -> Callable[[str], int]:
     if tokenizer is None:
         return lambda s: max(1, len(s) // 4)          # rough fallback (dry runs only)
-    return lambda s: len(tokenizer(s, add_special_tokens=False)["input_ids"])
+    # verbose=False: we only measure length here (long paragraphs get split afterwards),
+    # so the "sequence length is longer than the specified maximum" warning is noise.
+    return lambda s: len(tokenizer(s, add_special_tokens=False, verbose=False)["input_ids"])
 
 
 def encode(model, texts: list[str], batch_size: int):
@@ -972,7 +980,7 @@ def cmd_index(args) -> None:
     dump = open(args.dump_chunks, "w", encoding="utf-8") if args.dump_chunks else None
     total_chunks, failures, t_start = 0, [], time.time()
     sha_by_path = {str(f): sha for f, sha in todo}
-    parse_args = (args.parser, args.margin, args.keep_boilerplate)
+    parse_args = (args.parser, args.margin, args.keep_boilerplate, args.ocr)
 
     def handle(parsed: dict):
         nonlocal total_chunks
@@ -1164,6 +1172,8 @@ def main(argv: list[str] | None = None) -> None:
                     help="Points to crop from top and bottom of each page (headers/footers)")
     pi.add_argument("--workers", type=int, default=max(1, min(4, (os.cpu_count() or 2) - 1)),
                     help="Parallel PDF parser processes (0 = parse in main process)")
+    pi.add_argument("--ocr", action="store_true",
+                    help="Allow OCR in pymupdf4llm (only for scanned/garbled PDFs; slow, needs an OCR engine)")
     pi.add_argument("--keep-boilerplate", action="store_true",
                     help="Keep Foreword / IPR / Change history sections")
     pi.add_argument("--ann-index", action="store_true",

@@ -17,6 +17,3394 @@
       "spec": "23.501",
       "version": "16.6.0",
       "indexed_at": "2026-11-20T13:07:09"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-21/ts_121101v180100p.pdf": {
+      "sha256": "615a467d167561d2047f1de27885bdbc49a23b982976d50194d915c78a127d6e",
+      "n_chunks": 5,
+      "spec": "21.101",
+      "version": "18.1.0",
+      "indexed_at": "2026-11-30T16:39:38"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-21/ts_121201v180100p.pdf": {
+      "sha256": "65a1e9af9e4722ba5dba034e9a0a1c8489652d068c47942c5aa8e84d0ebc1a56",
+      "n_chunks": 7,
+      "spec": "21.201",
+      "version": "18.1.0",
+      "indexed_at": "2026-11-30T16:39:39"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-21/ts_121205v180100p.pdf": {
+      "sha256": "7f2b548b1fa2e516c0eee29382b03cdf16a1070c563ddb9cda526400fb63bf96",
+      "n_chunks": 7,
+      "spec": "21.205",
+      "version": "18.1.0",
+      "indexed_at": "2026-11-30T16:39:41"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-21/ts_121111v180000p.pdf": {
+      "sha256": "a7274101032f3040206ec8d5c36efe67633874f6f65d78a658bf125647cb48b7",
+      "n_chunks": 33,
+      "spec": "21.111",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T16:40:30"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122002v180001p.pdf": {
+      "sha256": "226f9ba8d9e237087bbb9ba22e5db75dc22f648172b718f326bb965d74b477ac",
+      "n_chunks": 19,
+      "spec": "22.002",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:40:36"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-21/ts_121202v180100p.pdf": {
+      "sha256": "f326d0e00c624bf40f27307e4e956084dcd13d9618a2cbb0664eb96a4d7cc25f",
+      "n_chunks": 16,
+      "spec": "21.202",
+      "version": "18.1.0",
+      "indexed_at": "2026-11-30T16:40:42"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122001v180001p.pdf": {
+      "sha256": "1c23754f4eefe4e63ab15607e523726b3e57599b98e355f5ba67a97ef37c1595",
+      "n_chunks": 64,
+      "spec": "22.001",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:40:56"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122016v180001p.pdf": {
+      "sha256": "b87967b40e38f7383cd58718169cb9621c51d86730d919d0fbd09e297850250f",
+      "n_chunks": 8,
+      "spec": "22.016",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:40:58"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122003v180001p.pdf": {
+      "sha256": "0d03c20c117bd1719d50eea32a1178c92ea2e056f5db13b729010b0e34d6079c",
+      "n_chunks": 32,
+      "spec": "22.003",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:41:09"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122004v180001p.pdf": {
+      "sha256": "09c3d87f25b3be4788729443a720b72b0bbb4e27944f543fee8957b4d5ba826d",
+      "n_chunks": 39,
+      "spec": "22.004",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:41:21"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122024v180001p.pdf": {
+      "sha256": "7b845e2d63090f13eab431bc73b36a25d29a4bbf3a4c39b0026ca738e5878f6d",
+      "n_chunks": 19,
+      "spec": "22.024",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:41:27"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122011v180700p.pdf": {
+      "sha256": "2276a6672b64e44ab4a065b76eea8f409f9295e023951d9144fac76fe250069b",
+      "n_chunks": 75,
+      "spec": "22.011",
+      "version": "18.7.0",
+      "indexed_at": "2026-11-30T16:41:48"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122022v180001p.pdf": {
+      "sha256": "d7af57715a190cbb1cd8ccd448ca3d473d1813b825aa1933bcaa491fe12322aa",
+      "n_chunks": 41,
+      "spec": "22.022",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:42:01"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122031v180000p.pdf": {
+      "sha256": "35be3d38fcb17aa8db099aa30323e4521725fc97c23fb1b02805c42264a916a6",
+      "n_chunks": 17,
+      "spec": "22.031",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T16:42:05"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122030v180001p.pdf": {
+      "sha256": "e62084df7b4c95c6e9d6f7900f3092d61ae93449031aba2b846b09f5b4a022e0",
+      "n_chunks": 49,
+      "spec": "22.030",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:42:19"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122032v180000p.pdf": {
+      "sha256": "b8fd81d031dd8ce58e914f1b67a62b72554dfb49c14aac5335f3211159cae591",
+      "n_chunks": 10,
+      "spec": "22.032",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T16:42:21"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122034v180001p.pdf": {
+      "sha256": "597dfef1c430eded84d44a4272ac89492d2ef4915f6e8f433423d42b3f369767",
+      "n_chunks": 45,
+      "spec": "22.034",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:42:28"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122041v180001p.pdf": {
+      "sha256": "e624027f0010574f9469c762d309bbfe2b6b7ee6e446c7312d73d1f4a32489c5",
+      "n_chunks": 18,
+      "spec": "22.041",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:42:33"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122042v180001p.pdf": {
+      "sha256": "872e8569bc85abed30ede94233b48fa6a9b3b6d1703f9dc7dda92461df333e40",
+      "n_chunks": 8,
+      "spec": "22.042",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:42:36"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122038v180001p.pdf": {
+      "sha256": "e84f1fb8cc5ad940304abba2d380269674d95694b69279dff59d03668fdf024d",
+      "n_chunks": 68,
+      "spec": "22.038",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:42:47"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122053v180000p.pdf": {
+      "sha256": "42888aee6996ed237bb2dfda958e9aeac574f848a3b9eb5b95c71947a886577c",
+      "n_chunks": 25,
+      "spec": "22.053",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T16:42:51"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122066v180001p.pdf": {
+      "sha256": "a4ab6683b7b694d7664ca939527eca22f6f37da7084d2cb1435bb02a9fa72687",
+      "n_chunks": 22,
+      "spec": "22.066",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:42:56"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122057v180001p.pdf": {
+      "sha256": "6518a1fc7820e722a0efc92b69cd16c5f896e9ee49de4f6a2ae1e615b2b375c7",
+      "n_chunks": 46,
+      "spec": "22.057",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:43:08"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122067v180001p.pdf": {
+      "sha256": "1a87f8964f28d04669bad9da1b456d72c07ab6537bd8fd821396f0b953f9eb21",
+      "n_chunks": 43,
+      "spec": "22.067",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:43:15"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122060v180001p.pdf": {
+      "sha256": "cbca4b2df56c6216f30a3d5614164597050e7883980eec795f635a23391f7203",
+      "n_chunks": 68,
+      "spec": "22.060",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:43:29"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122076v180000p.pdf": {
+      "sha256": "9e8100fd5dde340211e75cc7e34029be9d068b561b9d0ac68f3a748d80a03431",
+      "n_chunks": 30,
+      "spec": "22.076",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T16:43:35"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122072v180001p.pdf": {
+      "sha256": "5183ef99120e86de1aafb3773a565886b9055aeb2c2e279d6095a1809bc19e50",
+      "n_chunks": 41,
+      "spec": "22.072",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:43:41"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122079v180001p.pdf": {
+      "sha256": "d10491b4806eaaa0fefa223151f9dbcd06840216b7e0aaa65b81bd1478668603",
+      "n_chunks": 23,
+      "spec": "22.079",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:43:46"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122081v180001p.pdf": {
+      "sha256": "73ab5afc00eaf36963decccc94347cf37796f7c3204a8a40a8ec6c62a23d7357",
+      "n_chunks": 79,
+      "spec": "22.081",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:43:56"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122083v180001p.pdf": {
+      "sha256": "a7dd10162aa1ca746c88b9ca72c2382883d7c5e100e8add078213f7aa2eddf38",
+      "n_chunks": 46,
+      "spec": "22.083",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:44:03"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122071v180001p.pdf": {
+      "sha256": "81aca71047c6dbfe255b106143867cc16999431db7babe3be2060a52eec47a32",
+      "n_chunks": 116,
+      "spec": "22.071",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:44:36"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122082v180001p.pdf": {
+      "sha256": "0778465aa1a7816ba48f77dbf7d5475ce59205b6e10b7b952e0811c78834996a",
+      "n_chunks": 144,
+      "spec": "22.082",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:44:56"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122084v180001p.pdf": {
+      "sha256": "1a5947c0e263283cb8935da5e0e7b42d01aa37d61722e54b4d1df0cb5205503b",
+      "n_chunks": 38,
+      "spec": "22.084",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:45:02"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122085v180001p.pdf": {
+      "sha256": "3dd5291ee4a49ef7c377ec666512c8ce3a8926d6697d86609472cccbab514ef5",
+      "n_chunks": 41,
+      "spec": "22.085",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:45:12"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122087v180001p.pdf": {
+      "sha256": "632a7c42972b32e0cb6ebf9ead9940aeb58af7f1f90410fd403bf4876702ae40",
+      "n_chunks": 40,
+      "spec": "22.087",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:45:21"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122086v180001p.pdf": {
+      "sha256": "4ba4b3c3766d9314492546fdc9d22c5b8c20fdb71972f46cebda939b911e4e75",
+      "n_chunks": 21,
+      "spec": "22.086",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:45:25"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122090v180001p.pdf": {
+      "sha256": "bea05f990cc8f762d44c744df3d2dff0ba91218b32517fccbb9a08e2b553d950",
+      "n_chunks": 23,
+      "spec": "22.090",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:45:30"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122088v180001p.pdf": {
+      "sha256": "a3a477f475853b811c0c32a5e506415823c3b79aad2214629bc257f975bbacc3",
+      "n_chunks": 56,
+      "spec": "22.088",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:45:39"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122091v180001p.pdf": {
+      "sha256": "0902cf144a3059a80d6f84c98de32d9dfcd8946f72ecd818fa77b4566fdcb81d",
+      "n_chunks": 45,
+      "spec": "22.091",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:45:46"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122078v180001p.pdf": {
+      "sha256": "9132b4bbc6c010d4370e8a4b73869691c1b95a3a547150e175130ccfa14fadb0",
+      "n_chunks": 247,
+      "spec": "22.078",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:46:53"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122094v180001p.pdf": {
+      "sha256": "88d1778ac5d17f7642db8f9d6c0c0c8c4130f807dd922f3224299a0506877d9e",
+      "n_chunks": 28,
+      "spec": "22.094",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:46:59"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122096v180001p.pdf": {
+      "sha256": "4529c47f68dbf863793f18b813f927d658325fa3c0da6e905ce58beb5db55df6",
+      "n_chunks": 33,
+      "spec": "22.096",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:47:02"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122093v180001p.pdf": {
+      "sha256": "2d781eff2329722298370a9dbf0f7549d7de65a24d14d6aa980a0b0ceeb699b4",
+      "n_chunks": 60,
+      "spec": "22.093",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:47:13"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122097v180001p.pdf": {
+      "sha256": "d4b00265868859474bd1dacfba6574e12e07edb4e275b0fbb4932af1fa2d4254",
+      "n_chunks": 46,
+      "spec": "22.097",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:47:19"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122105v180001p.pdf": {
+      "sha256": "13e5d0e56f1c156fdb49f5549b3ee6f78cd0ce35b838aaaf8ef728e1fdd8ffc5",
+      "n_chunks": 63,
+      "spec": "22.105",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:47:38"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122115v180100p.pdf": {
+      "sha256": "b98052060f77421f814174b7de8fb08012f4482a4933c26bf864d4135cdf8dd7",
+      "n_chunks": 69,
+      "spec": "22.115",
+      "version": "18.1.0",
+      "indexed_at": "2026-11-30T16:47:54"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122119v180001p.pdf": {
+      "sha256": "d3a405621ce13d0fa30eb2f1273fcecd3184394f8ea9baf51f31d22f23b7eb60",
+      "n_chunks": 18,
+      "spec": "22.119",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:47:58"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122125v180100p.pdf": {
+      "sha256": "37c55cd7b110b67d5099927e42eaa41e774647b6ada1b61b66764ccd1781cf66",
+      "n_chunks": 29,
+      "spec": "22.125",
+      "version": "18.1.0",
+      "indexed_at": "2026-11-30T16:48:07"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122129v180001p.pdf": {
+      "sha256": "2c1a9fd577827127efda779d6596f613c440a96ef0cc25df2d7ea4952c290210",
+      "n_chunks": 63,
+      "spec": "22.129",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:48:17"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122135v180001p.pdf": {
+      "sha256": "670d03dda51ad454335a05d4afab378be090b018b4ffc4080799fbf96d9a1a10",
+      "n_chunks": 55,
+      "spec": "22.135",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:48:24"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122101v180600p.pdf": {
+      "sha256": "0851e13eae9fab629ee03559f5010a9004098b11b9b06f44aad56a995738dcba",
+      "n_chunks": 226,
+      "spec": "22.101",
+      "version": "18.6.0",
+      "indexed_at": "2026-11-30T16:49:17"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122140v180001p.pdf": {
+      "sha256": "38440ac01e4d3d71e3939ac72c7ffc9ad9ed9278a57b81dd0bb0676f9c5c6f4e",
+      "n_chunks": 28,
+      "spec": "22.140",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:49:25"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122142v180001p.pdf": {
+      "sha256": "3a4452b3a43f356cae880a29f44eb75241338089bc362138586d4d7e1e19f057",
+      "n_chunks": 29,
+      "spec": "22.142",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:49:32"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122141v180001p.pdf": {
+      "sha256": "aec9d6482c663851d2e4f375e00890d651be579738bf71062a6ac2d79fb190ed",
+      "n_chunks": 36,
+      "spec": "22.141",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:49:41"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122146v180001p.pdf": {
+      "sha256": "2f62945071ec7db8d046cb26270d75213b2a7ed9bbbc1f95541424f8929815d0",
+      "n_chunks": 23,
+      "spec": "22.146",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:49:48"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122174v180001p.pdf": {
+      "sha256": "c6de2198a9601dd8f28d8a8bcf7ef3c5666254630814a0d0ccc8c4a5bfd40b28",
+      "n_chunks": 21,
+      "spec": "22.174",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:49:53"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122153v180300p.pdf": {
+      "sha256": "5599d806fc9137f5deb48794a1e2c304f49b1466d49f1c0cbe7af832ce345bf3",
+      "n_chunks": 72,
+      "spec": "22.153",
+      "version": "18.3.0",
+      "indexed_at": "2026-11-30T16:50:10"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122182v180001p.pdf": {
+      "sha256": "e21e2ab14bfe682418a250888011d2b6606b2d5fdcce6dbb3f39d964ced6d011",
+      "n_chunks": 28,
+      "spec": "22.182",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:50:16"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122104v180400p.pdf": {
+      "sha256": "7814340ad696645e116e67262a3187348592d1b4e30be5a1cbf7f33433dc4bc8",
+      "n_chunks": 191,
+      "spec": "22.104",
+      "version": "18.4.0",
+      "indexed_at": "2026-11-30T16:51:23"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122183v180001p.pdf": {
+      "sha256": "08ff8275fbcc540cb42e99d0770790357b5cc60c617928cc00b9996ef3e4360b",
+      "n_chunks": 25,
+      "spec": "22.183",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:51:29"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122185v180001p.pdf": {
+      "sha256": "b18623ffe923e36924411fcb20b283b07d43966f64445251a0846b76b2e1cfdf",
+      "n_chunks": 22,
+      "spec": "22.185",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:51:36"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122173v180001p.pdf": {
+      "sha256": "6f25d19f513e4f6336b8b25273dca67bcddf8925d2b37916235030095da78c2d",
+      "n_chunks": 280,
+      "spec": "22.173",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:52:38"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122186v180001p.pdf": {
+      "sha256": "7bf833e220bc00176630ee4e5474f76cbd72ace0a1f78c3b8d6e6b2dbb66def0",
+      "n_chunks": 27,
+      "spec": "22.186",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:52:48"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122226v180001p.pdf": {
+      "sha256": "50f0ccbe860efa6f3b5997dbf5c4ec147792a18bc5128c491999404c35383466",
+      "n_chunks": 36,
+      "spec": "22.226",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:52:57"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122220v180001p.pdf": {
+      "sha256": "014d264e714e70e46e950aafd656e17b1521ce24c9bcb90dbe85cb725239a885",
+      "n_chunks": 41,
+      "spec": "22.220",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:53:08"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122233v180001p.pdf": {
+      "sha256": "3e2c5e508b386370db2bcc52f892ef9d2d9bbf786b1b6bd51e3e39131ccc0243",
+      "n_chunks": 18,
+      "spec": "22.233",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:53:13"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122242v180001p.pdf": {
+      "sha256": "9448c8078e99f88b4a22a9b251ec4d873fa16ff0278dbac3c1d8088a45eb637a",
+      "n_chunks": 2,
+      "spec": "22.242",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:53:13"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122240v180001p.pdf": {
+      "sha256": "eef7bc98cd0d3564c6ea318a086cf0b3f147fb5290b201a60e4cdb6cf998363d",
+      "n_chunks": 36,
+      "spec": "22.240",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:53:23"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122243v180001p.pdf": {
+      "sha256": "2f331e12441601e17093b23733d8096d80e7947bccdce7473ca028d251734a8e",
+      "n_chunks": 28,
+      "spec": "22.243",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:53:29"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122179v180000p.pdf": {
+      "sha256": "ef9746737903c1dec8f09fd65ddb5d319323cea5d7bada22d97121e9754e0c0c",
+      "n_chunks": 264,
+      "spec": "22.179",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T16:54:43"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122228v180001p.pdf": {
+      "sha256": "96a3f59d85c16d0d1f1bd0a6760153bb9acdded2f177391077832885a9e935c8",
+      "n_chunks": 117,
+      "spec": "22.228",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:55:09"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122250v180001p.pdf": {
+      "sha256": "dca5f6a0cbb22683caf6bd9fa958a66a9bcef1e737cf2292e765107f0e64e246",
+      "n_chunks": 13,
+      "spec": "22.250",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:55:13"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122246v180001p.pdf": {
+      "sha256": "0dd169c963dc1c0ed54d458a8ac376d6015d24ebb9ce7a6ad52eca0ac3c3d6fd",
+      "n_chunks": 31,
+      "spec": "22.246",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:55:21"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122262v180001p.pdf": {
+      "sha256": "955340f3d83e90c0208c7a0bb41be8834758f7a2df3f3466be52b2558a6e803a",
+      "n_chunks": 26,
+      "spec": "22.262",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:55:27"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122259v180001p.pdf": {
+      "sha256": "f0ec45a5e0e986c3cc9058021a97857c7a3ecaf9a62d5e822031b6265f6c1fa8",
+      "n_chunks": 52,
+      "spec": "22.259",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:55:39"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122263v180001p.pdf": {
+      "sha256": "a1e0fd3e6641d65e2708958c7c1e0b1e85fb81d828481ae9f412f4d8f0f399df",
+      "n_chunks": 35,
+      "spec": "22.263",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:55:50"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122268v180501p.pdf": {
+      "sha256": "ed114eda8f2418fb9a7d1142d270ad0d847aa8dd97790db4d0b02269dc8fc505",
+      "n_chunks": 41,
+      "spec": "22.268",
+      "version": "18.5.1",
+      "indexed_at": "2026-11-30T16:55:59"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122279v180001p.pdf": {
+      "sha256": "f58c8ae1fae2b0bf644b0da5fa9d118b9455ae7ec5f72e2b245501ff76f58fad",
+      "n_chunks": 42,
+      "spec": "22.279",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:56:05"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122281v180001p.pdf": {
+      "sha256": "fb6e26fb32a45e6978de85af39e561958333f105c5681a32f23fd455ac25dde6",
+      "n_chunks": 94,
+      "spec": "22.281",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:56:27"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122278v180001p.pdf": {
+      "sha256": "728fa3d26b2586cad89d28ea351ae8c112ebe55af1b49ebc3322041a6ce606bb",
+      "n_chunks": 83,
+      "spec": "22.278",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:56:54"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122282v180001p.pdf": {
+      "sha256": "de880dd222ae0170bed018f3dcc92f98d039c7809729860b2471275820a507c2",
+      "n_chunks": 47,
+      "spec": "22.282",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:57:06"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122289v180001p.pdf": {
+      "sha256": "d2e09732abec116f17d6bb5bca95487dcf705d2241ac6b75585b7123a5d703bf",
+      "n_chunks": 31,
+      "spec": "22.289",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:57:16"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122346v180001p.pdf": {
+      "sha256": "ee19ac1f42ea19f563b36f6ca5f15e9584792d8e2652cdcc2123054ab35b8cb2",
+      "n_chunks": 18,
+      "spec": "22.346",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:57:22"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122340v180001p.pdf": {
+      "sha256": "ff8746f09ce1f1e95c3abb14a9022701b6e0181ec03168fb0a8b3c04ea78bc6a",
+      "n_chunks": 31,
+      "spec": "22.340",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:57:31"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122468v180001p.pdf": {
+      "sha256": "846cb5659fb8dd857161ae28ee784be1599df08af649d22205e87270ff7337f1",
+      "n_chunks": 51,
+      "spec": "22.468",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T16:57:41"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122261v181900p.pdf": {
+      "sha256": "974861e14cac0f8ca8a747c5917e22f822ca0828efd98755e9d47db4ec69f1b9",
+      "n_chunks": 276,
+      "spec": "22.261",
+      "version": "18.19.0",
+      "indexed_at": "2026-11-30T16:59:07"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122280v180500p.pdf": {
+      "sha256": "8f01a23de95d4962a4c76fdfa45118f0e51364c086d10dbf9aaa63b4060bc121",
+      "n_chunks": 307,
+      "spec": "22.280",
+      "version": "18.5.0",
+      "indexed_at": "2026-11-30T17:00:49"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122368v180001p.pdf": {
+      "sha256": "0ef53b993939053007b7dbc70d443a462ebf6813c54525ff59373d1ab7c16e2e",
+      "n_chunks": 33,
+      "spec": "22.368",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T17:00:58"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-22/ts_122519v180001p.pdf": {
+      "sha256": "88ebf31d7884a20f8656c1ccea73c18b908f5d214aebe52c8c4a0979226a2353",
+      "n_chunks": 44,
+      "spec": "22.519",
+      "version": "18.0.1",
+      "indexed_at": "2026-11-30T17:01:08"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123002v180000p.pdf": {
+      "sha256": "46f902f8e96a69a093e8dc1f7ed3815ed2e78d39b1006885dbf009608ba7d6ce",
+      "n_chunks": 266,
+      "spec": "23.002",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T17:02:16"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123007v180500p.pdf": {
+      "sha256": "9c7e834414e9a7011f6c2c93e1af1d41a899ac4512a7c791b402c0ddeac48615",
+      "n_chunks": 313,
+      "spec": "23.007",
+      "version": "18.5.0",
+      "indexed_at": "2026-11-30T17:03:59"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123011v180000p.pdf": {
+      "sha256": "65e87c07be9f5a94f035d93043edc967399ce0714316df50b7ac20792c944a92",
+      "n_chunks": 30,
+      "spec": "23.011",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T17:04:08"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123003v180800p.pdf": {
+      "sha256": "dd909d3079efe0b969d6b37b5fa98cfd00be7083fb7bc4d6f2b485d6722ec700",
+      "n_chunks": 451,
+      "spec": "23.003",
+      "version": "18.8.0",
+      "indexed_at": "2026-11-30T17:06:20"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123012v180000p.pdf": {
+      "sha256": "0b613e25d80b0704410f359f3939d2dfb5fe974865cfc5a6974005986ee1500f",
+      "n_chunks": 84,
+      "spec": "23.012",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T17:06:45"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123014v180000p.pdf": {
+      "sha256": "75dd0f6fc0e57e7e909bfbe2f39ef1e59ca3ae6e7775d497e6b55b2aaa9b46d8",
+      "n_chunks": 12,
+      "spec": "23.014",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T17:06:48"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123015v180100p.pdf": {
+      "sha256": "6dc73fc599beef28c3c7dba653a44408cd557f780b7dff7eb9c2d2c1d15e39cc",
+      "n_chunks": 59,
+      "spec": "23.015",
+      "version": "18.1.0",
+      "indexed_at": "2026-11-30T17:07:05"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123016v180000p.pdf": {
+      "sha256": "d515e5e6e24d67ac8b369272bc9eb6c66793d7542643fda218f2c8a78f3df428",
+      "n_chunks": 46,
+      "spec": "23.016",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T17:07:24"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123008v180100p.pdf": {
+      "sha256": "89f1ffbb6b2f601a198233a9739d450de3bf61fe8ae599d279f5d8587532c8ca",
+      "n_chunks": 703,
+      "spec": "23.008",
+      "version": "18.1.0",
+      "indexed_at": "2026-11-30T17:09:38"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123031v180000p.pdf": {
+      "sha256": "f902e5f230d745e8cd0b0ca8958adfe5be0e3a84e60e7783cc942f6b4c726e4e",
+      "n_chunks": 26,
+      "spec": "23.031",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T17:09:45"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123034v180000p.pdf": {
+      "sha256": "d5ac1cc84b4d8011dfd7008386099ad017b6bcb4ad039a777b7945ef16f3a2bc",
+      "n_chunks": 45,
+      "spec": "23.034",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T17:09:59"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123032v180300p.pdf": {
+      "sha256": "42c5f462e2af84e95b83bb95434785504bd9958c1f8272b4b8ef9d569340758d",
+      "n_chunks": 59,
+      "spec": "23.032",
+      "version": "18.3.0",
+      "indexed_at": "2026-11-30T17:10:16"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123009v180000p.pdf": {
+      "sha256": "83f62ff3d5f0c6500071c754b3ff0b018616939fdcd4050e0261f9cdad28e872",
+      "n_chunks": 440,
+      "spec": "23.009",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T17:12:54"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123035v180000p.pdf": {
+      "sha256": "84358b80e56f63c8e66ea8ada571d6fb7b2db640e3420285cb59516151520358",
+      "n_chunks": 20,
+      "spec": "23.035",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T17:12:59"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123038v180000p.pdf": {
+      "sha256": "c0eacd73a76acc1b37f757d013a75117dd11b70bc5d1ce997d1412bc244fd047",
+      "n_chunks": 119,
+      "spec": "23.038",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T17:13:43"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123041v180800p.pdf": {
+      "sha256": "290e5ea1db12e9ba9a43d5ea8ea92c7f68593766efc1b8b7ae8f47fc704bf9e6",
+      "n_chunks": 267,
+      "spec": "23.041",
+      "version": "18.8.0",
+      "indexed_at": "2026-11-30T17:14:57"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123053v180000p.pdf": {
+      "sha256": "5cb6ceb64e22cb3dbb643707d41e6b84d3bb8033f069918df7bb6d0ac3cde275",
+      "n_chunks": 31,
+      "spec": "23.053",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T17:15:03"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123018v180000p.pdf": {
+      "sha256": "eae5315fa8e43fd55f609012e263eb28e208c88d6dda3fd8534470fb98abcadc",
+      "n_chunks": 316,
+      "spec": "23.018",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T17:45:45"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123042v180000p.pdf": {
+      "sha256": "5e52c5d793447993f889ddec1cada52828545b9b3b7190b7e5858a82a0c4c31e",
+      "n_chunks": 145,
+      "spec": "23.042",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T17:46:28"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123057v180000p.pdf": {
+      "sha256": "e1de770f4a34f2caad8fcf0e25628287eb720bb96ff4ebaa45f6bf2505ae82db",
+      "n_chunks": 208,
+      "spec": "23.057",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T17:47:30"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123067v180000p.pdf": {
+      "sha256": "134b5f79775c5319dba37a6fd3353279d671272807a8cafffffbe12f89157c4d",
+      "n_chunks": 55,
+      "spec": "23.067",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T17:48:16"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123040v180000p.pdf": {
+      "sha256": "3d624f5fa179e40cdfa96c0b9124f7115bb6b28310574168a3d0a953287e96fe",
+      "n_chunks": 419,
+      "spec": "23.040",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T18:21:00"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123072v180000p.pdf": {
+      "sha256": "b81c8cf74d88bca0a93e05d71eac2a1427534e55ab38247f32823e17c4ade56b",
+      "n_chunks": 38,
+      "spec": "23.072",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T18:21:06"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123066v180000p.pdf": {
+      "sha256": "6498fd78eeb88d6b3d52032cb33031cc03bfb86f9df1401ada5c62c3aa48e04a",
+      "n_chunks": 97,
+      "spec": "23.066",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T18:21:41"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123079v180000p.pdf": {
+      "sha256": "6f1a0c0238568f9843c84dd1db7edaa646242e3f9b8c26cb8f6d6add2bdb81bb",
+      "n_chunks": 57,
+      "spec": "23.079",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T18:22:00"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123081v180000p.pdf": {
+      "sha256": "409ddb2658d353881f073bc958aae3924865d922ec5c29c709276650b17f8656",
+      "n_chunks": 56,
+      "spec": "23.081",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T18:38:42"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123083v180000p.pdf": {
+      "sha256": "dfc80e04112f707cecc4b06c29bc1c9bf7aeddda74b978e57f634b2675a2783b",
+      "n_chunks": 76,
+      "spec": "23.083",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T18:39:08"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123082v180000p.pdf": {
+      "sha256": "4e89c78a78db5a092e44b41a9de0ed7f966c5d3f858682988ef926bd6e901633",
+      "n_chunks": 168,
+      "spec": "23.082",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T18:40:04"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123084v180000p.pdf": {
+      "sha256": "f97b504f2dd812988b2857dc6efe6ac9a7721436892c5f6bc0aa9211a32ccd55",
+      "n_chunks": 50,
+      "spec": "23.084",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T18:40:21"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123085v180000p.pdf": {
+      "sha256": "764e8cecf27f36b2a0f8579fbd115fd8726027ece94f9976d741faac68b98565",
+      "n_chunks": 37,
+      "spec": "23.085",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T18:48:12"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123086v180000p.pdf": {
+      "sha256": "c973466b8bb194b0a3acd56aa9a39db7557f25775a162fbbf05b43f367771269",
+      "n_chunks": 25,
+      "spec": "23.086",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T18:48:24"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123087v180000p.pdf": {
+      "sha256": "82e46268a0ae4806e0c2b3ec4ba622e66d3d399fa72c78afde39a69ca21a071d",
+      "n_chunks": 71,
+      "spec": "23.087",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T19:07:18"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123090v180000p.pdf": {
+      "sha256": "97f7e8e950c8260adc9b81d140c9b96539ba41783937e528f55ee99e96803e39",
+      "n_chunks": 51,
+      "spec": "23.090",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T19:07:33"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123091v180000p.pdf": {
+      "sha256": "2391287066bfb7b865a9aa6a2bd7470f1a7390499eb8b857ef244781f26605f7",
+      "n_chunks": 43,
+      "spec": "23.091",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T19:23:54"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123088v180000p.pdf": {
+      "sha256": "ac608d5e7bbf6cb049b532e697f600818cc9f3bdc4a419d431b56dccbbd921c1",
+      "n_chunks": 57,
+      "spec": "23.088",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T19:24:08"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123060v180000p.pdf": {
+      "sha256": "e202fbbabfab937c9737eda6fc4b09f4cae83cd6c62441f49b4915a6b96a9a19",
+      "n_chunks": 852,
+      "spec": "23.060",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T20:41:05"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123096v180000p.pdf": {
+      "sha256": "ede5c8191cb7cc5174f64fd83701222d84a6e907be8af02d7af4b9bf133dfefe",
+      "n_chunks": 15,
+      "spec": "23.096",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T20:41:10"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123094v180000p.pdf": {
+      "sha256": "29fccdb2511f0150d0b1964c456186539ea67aea1028906b6be4c591a1a8e5d5",
+      "n_chunks": 41,
+      "spec": "23.094",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T20:41:23"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123101v180000p.pdf": {
+      "sha256": "8cee73bc1ef4890ce3f5558eb9dee6ba5390169e16ed3f217a9fc9dbffee71c0",
+      "n_chunks": 24,
+      "spec": "23.101",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T20:41:28"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123093v180000p.pdf": {
+      "sha256": "43bf2e3080486f5a8eb9d8fd2045a1cfd33aaa21e83e205eb6c5faa22e0711e3",
+      "n_chunks": 177,
+      "spec": "23.093",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T21:08:40"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123097v180000p.pdf": {
+      "sha256": "6d640e7abf2b2d7f10222ef8174ac4be4a5dcf298fed0f38ed2b878b5ba2e597",
+      "n_chunks": 100,
+      "spec": "23.097",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T21:09:01"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123107v180000p.pdf": {
+      "sha256": "3a7811cfb61c76fafb04b1f3e001d38342dc956f514ffc32f0b67d90c2a22486",
+      "n_chunks": 87,
+      "spec": "23.107",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T21:26:25"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123108v180000p.pdf": {
+      "sha256": "714e5ea5f9390d1ebcb4ebe8f5b8f2c13459785e37dcbd834565f892c56eb84d",
+      "n_chunks": 65,
+      "spec": "23.108",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T21:43:18"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123110v180000p.pdf": {
+      "sha256": "4c0ef741921fb9e6778f54a241578fb6e2b3b9df7def23608e07b9c6b53b5ef6",
+      "n_chunks": 73,
+      "spec": "23.110",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T21:43:30"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123116v180000p.pdf": {
+      "sha256": "4668bd721870d560ac7978b17de8d32766bd3da41c64cb6a1c7be46d350f3c18",
+      "n_chunks": 34,
+      "spec": "23.116",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T21:43:39"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123135v180000p.pdf": {
+      "sha256": "0b3e82e9907ed7feb0b1d85d65be1cb8fb4838653727f154d90757b52f361fe1",
+      "n_chunks": 67,
+      "spec": "23.135",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T21:43:49"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123119v180000p.pdf": {
+      "sha256": "35e57f715ac2698b7ca7a15aff1ad0859a73d2afd8adb828aaae30774c4ed0ce",
+      "n_chunks": 190,
+      "spec": "23.119",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T21:44:42"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123141v180000p.pdf": {
+      "sha256": "591f67378aac2338e42d14cb614b7948d5d3904e9247aa18f465d70d5f37355e",
+      "n_chunks": 70,
+      "spec": "23.141",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T21:45:01"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123139v180000p.pdf": {
+      "sha256": "dd87f3ad684b698800fbb65a580ea2c8cd6ea0f064f6fad9f18699bbde792b64",
+      "n_chunks": 150,
+      "spec": "23.139",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T21:45:54"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123142v180000p.pdf": {
+      "sha256": "1e0dbcde8a814b4d75d7f2b348d29f2c70012aaaf17c410c9c5d0dd87818c242",
+      "n_chunks": 47,
+      "spec": "23.142",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T21:46:07"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123122v181100p.pdf": {
+      "sha256": "c35e5e0cb18723e886a5e94abf0f8ed50adbcb250a07f407391c37a026d86f0c",
+      "n_chunks": 354,
+      "spec": "23.122",
+      "version": "18.11.0",
+      "indexed_at": "2026-11-30T22:27:20"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123078v180000p.pdf": {
+      "sha256": "57bcda903ce17ea271feab25b12e38311ffc613cf202a168c17f6dd3d697e115",
+      "n_chunks": 1153,
+      "spec": "23.078",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T23:29:38"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123146v180000p.pdf": {
+      "sha256": "c5ba289e42e427e7d46bf2807914095dc941dddad673dccfeb2ac7bfbd31c4bd",
+      "n_chunks": 108,
+      "spec": "23.146",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T23:30:12"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123172v180000p.pdf": {
+      "sha256": "5e85007f0345bffc31e988eef04b00921e93f55b468c0f573bfd59578571aea1",
+      "n_chunks": 87,
+      "spec": "23.172",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T23:30:41"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123161v180000p.pdf": {
+      "sha256": "7751a514bc73c44a29b130ceacba003c4acbc5d753aef9086a4b0f4684103e50",
+      "n_chunks": 126,
+      "spec": "23.161",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T23:31:24"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123202v180000p.pdf": {
+      "sha256": "d73f38c8edc28b9d21e75bc36a9bdba310afb23fa07391a68fc7fca39e47c625",
+      "n_chunks": 25,
+      "spec": "23.202",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T23:31:30"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123153v180000p.pdf": {
+      "sha256": "51b1b81d153ee90436baca6d9915870cbe7b50872aa7ab5132991427738c30bc",
+      "n_chunks": 196,
+      "spec": "23.153",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T23:49:20"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123167v180200p.pdf": {
+      "sha256": "17fff2c3b5c24faa02703da9f147f13af4761483ee6ffd25f841a2c34cc4730b",
+      "n_chunks": 125,
+      "spec": "23.167",
+      "version": "18.2.0",
+      "indexed_at": "2026-11-30T23:50:03"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123180v180100p.pdf": {
+      "sha256": "157670546e0109f55b1d372595f81a89b7567de444470bb4948fa0a7cebe8ac3",
+      "n_chunks": 132,
+      "spec": "23.180",
+      "version": "18.1.0",
+      "indexed_at": "2026-11-30T23:50:42"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123204v180000p.pdf": {
+      "sha256": "72bfaa13f1a9fd5f7bdf847431cf8630a3f92e686597f4c2f80d37021b72e709",
+      "n_chunks": 95,
+      "spec": "23.204",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T23:51:18"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123207v180000p.pdf": {
+      "sha256": "55ae50c0e02d78348860f903781457bf9bee2c15df19832f8b57643757326345",
+      "n_chunks": 64,
+      "spec": "23.207",
+      "version": "18.0.0",
+      "indexed_at": "2026-11-30T23:51:41"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123214v180000p.pdf": {
+      "sha256": "eedf69d160f36a81cb7b6fb05c061f01c86cee5622bfb3a522535a12b3ebc724",
+      "n_chunks": 211,
+      "spec": "23.214",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T00:11:54"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123216v180000p.pdf": {
+      "sha256": "e976780da178faad96ee6e2c9fbc6351e41a55dd0ca8265e0e7c49ffdc98016f",
+      "n_chunks": 182,
+      "spec": "23.216",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T00:12:54"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123203v180000p.pdf": {
+      "sha256": "499be12512ba2189cbf22d836a1b699b02662230021d1bcd82f3ddeac67dd453",
+      "n_chunks": 605,
+      "spec": "23.203",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T00:48:59"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123218v180000p.pdf": {
+      "sha256": "7a216eafdb42b479a8d6711aa7509f700026c57a3e11b4d796b1446d7fb0f70d",
+      "n_chunks": 154,
+      "spec": "23.218",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T00:49:45"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123221v180000p.pdf": {
+      "sha256": "839aefd4094a9997f5d89ce811184f614ba9d88ae4d550e583a8afb2ebd17ebd",
+      "n_chunks": 111,
+      "spec": "23.221",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T00:56:52"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123226v180000p.pdf": {
+      "sha256": "d64b316fe9a2662c4c8ec22acb0eda07f040752a8bc2a6d7dea4c029aaf9edc5",
+      "n_chunks": 43,
+      "spec": "23.226",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T01:14:56"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123205v180000p.pdf": {
+      "sha256": "65b054066fcfb8ba218d6b24c1db093c962aaa1b1cffb7de34e08e9cb1a03cc7",
+      "n_chunks": 712,
+      "spec": "23.205",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T01:32:32"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123222v181000p.pdf": {
+      "sha256": "7c7e3c1e0e69ab41a58b74a0b98be6f31f2506745cb9f4e6752ad8a3c769ec83",
+      "n_chunks": 328,
+      "spec": "23.222",
+      "version": "18.10.0",
+      "indexed_at": "2026-12-01T02:04:40"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123231v180000p.pdf": {
+      "sha256": "d68754eac43628e5a612d31ef3671fc18a952aa941e62018d76d406242584cd3",
+      "n_chunks": 249,
+      "spec": "23.231",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T02:05:25"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123236v180000p.pdf": {
+      "sha256": "bab2a8dba0746f88fb4121b5b3f990ab0ecae3fdd7b0e53bdcd3608f1ae3675a",
+      "n_chunks": 91,
+      "spec": "23.236",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T02:05:55"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123240v180000p.pdf": {
+      "sha256": "3c7cc7a09dfd06fb32dc7d291a0fb4396b92f311ed851f1e8f1bbf0fe0d9d28a",
+      "n_chunks": 69,
+      "spec": "23.240",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T02:06:12"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123246v180000p.pdf": {
+      "sha256": "9715a1faa50bd8a4264b7336764bf8593e3c264838de059c6b9d6eaac051a8be",
+      "n_chunks": 180,
+      "spec": "23.246",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T02:07:09"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123251v180000p.pdf": {
+      "sha256": "8363c3ca05dd76cd28dfc6e726256be5225c6315d66ae2e92c620a2d93d5b904",
+      "n_chunks": 88,
+      "spec": "23.251",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T02:07:55"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123247v180800p.pdf": {
+      "sha256": "38a154947624d8fd0d2add4649185c7578a2c395a0494bdc939f3635f38cb95c",
+      "n_chunks": 328,
+      "spec": "23.247",
+      "version": "18.8.0",
+      "indexed_at": "2026-12-01T02:32:28"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123255v180200p.pdf": {
+      "sha256": "40ba4c77ba9b184cda2840542b75e8dbac1783354f96485092eb3f66a37da009",
+      "n_chunks": 203,
+      "spec": "23.255",
+      "version": "18.2.0",
+      "indexed_at": "2026-12-01T02:49:53"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123228v181200p.pdf": {
+      "sha256": "06f32cd77fd608938ba2fc6fe60fe43aeb3f69c51ec45fe17fd131bf22a72e6c",
+      "n_chunks": 726,
+      "spec": "23.228",
+      "version": "18.12.0",
+      "indexed_at": "2026-12-01T03:26:57"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123261v180000p.pdf": {
+      "sha256": "bc1798ba978bc62d6b82e4c810513c3b4ef942f4fc8f41ebb44dfca86b6b1afc",
+      "n_chunks": 42,
+      "spec": "23.261",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T03:27:11"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123256v180400p.pdf": {
+      "sha256": "b2204f067f32f51747d0ccd68e39667ddd2421224255c69c7030138d0e9f0e7a",
+      "n_chunks": 210,
+      "spec": "23.256",
+      "version": "18.4.0",
+      "indexed_at": "2026-12-01T04:01:38"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123259v180000p.pdf": {
+      "sha256": "e89b3519bdbb3c88b6566e4c35c9b35b6e5fd07e2c67a3e44d45268ded0ab9a1",
+      "n_chunks": 66,
+      "spec": "23.259",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T04:02:00"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123237v180000p.pdf": {
+      "sha256": "df09eed2a19781abad1f6bf086c82da8303513e69db082b502f41f4303ed3b0e",
+      "n_chunks": 303,
+      "spec": "23.237",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T04:03:52"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123272v180000p.pdf": {
+      "sha256": "c6a3f81a112f188ddbfe67d555efd032ff88cbdeafc4a7e4ebff641a7f611191",
+      "n_chunks": 234,
+      "spec": "23.272",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T04:21:43"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123279v180000p.pdf": {
+      "sha256": "6108785229b8cef842931f776af5dc147a241d3c741d0775b1073145c72542fc",
+      "n_chunks": 65,
+      "spec": "23.279",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T04:22:05"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123271v180000p.pdf": {
+      "sha256": "37653d1350ac32341faf7c29a1d36c3e9e854e4ade2b9e1db8d8a5e1b5c1736f",
+      "n_chunks": 461,
+      "spec": "23.271",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T04:24:37"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123278v180000p.pdf": {
+      "sha256": "4d1f97cb44bbdf53d4e2f2b3649005791b24ee3fb6ed7c256baea8eeee2e05ff",
+      "n_chunks": 205,
+      "spec": "23.278",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T04:42:51"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123273v181200p.pdf": {
+      "sha256": "69f08d5497f2161e3844efd8e9812b913aec0a23dbf7a76e1c4876a8009d8188",
+      "n_chunks": 366,
+      "spec": "23.273",
+      "version": "18.12.0",
+      "indexed_at": "2026-12-01T04:45:10"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123281v181200p.pdf": {
+      "sha256": "15afb0294d3b247a1151767a3e3e3879883024fb0e3d5ccb40e6758c8a355d26",
+      "n_chunks": 463,
+      "spec": "23.281",
+      "version": "18.12.0",
+      "indexed_at": "2026-12-01T05:04:18"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123283v180400p.pdf": {
+      "sha256": "5b6922477ab664c2f65bdf39ce608c4d8a6ba4eb9c67c8458dca2cc97fb67d17",
+      "n_chunks": 387,
+      "spec": "23.283",
+      "version": "18.4.0",
+      "indexed_at": "2026-12-01T05:06:13"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123282v181200p.pdf": {
+      "sha256": "d9fb59582670d7c8592ba9ef7057b68b8fe661f746fb3bb19f82b06011b2c9ca",
+      "n_chunks": 669,
+      "spec": "23.282",
+      "version": "18.12.0",
+      "indexed_at": "2026-12-01T05:26:05"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123285v180000p.pdf": {
+      "sha256": "ab1796e9deb7fa006ff220c2122eff3718b74eb7eb4a82af09b78f212c34a8ac",
+      "n_chunks": 80,
+      "spec": "23.285",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T05:26:29"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123280v181301p.pdf": {
+      "sha256": "02b1fbffae884037bba0bd3f591ae21c9fcc4910504abbff626c56c04175b114",
+      "n_chunks": 697,
+      "spec": "23.280",
+      "version": "18.13.1",
+      "indexed_at": "2026-12-01T05:47:04"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123287v180400p.pdf": {
+      "sha256": "88761a9c41d1780f8cb9915024c9f7bc3e217e0d635346fac8cde4724a03b952",
+      "n_chunks": 147,
+      "spec": "23.287",
+      "version": "18.4.0",
+      "indexed_at": "2026-12-01T06:05:19"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123286v180700p.pdf": {
+      "sha256": "0f5fbf27da21185cecb74870c9a57c0f2fb29843423eb7d997a5d7dde4b10c6e",
+      "n_chunks": 363,
+      "spec": "23.286",
+      "version": "18.7.0",
+      "indexed_at": "2026-12-01T06:06:49"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123289v181100p.pdf": {
+      "sha256": "c9f8fd45bdedd7ce5a30719ecc8142d471fe2ddc0a6f6a09846132c28a9a5c45",
+      "n_chunks": 255,
+      "spec": "23.289",
+      "version": "18.11.0",
+      "indexed_at": "2026-12-01T06:10:54"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123303v180000p.pdf": {
+      "sha256": "2fb4157a7fc2d53a77b22e6d7511eff7906961b91953d5f0e709e5e31f546c8a",
+      "n_chunks": 285,
+      "spec": "23.303",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T06:28:59"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123292v180000p.pdf": {
+      "sha256": "803de6a3a24924f2a4734fe5056a9ccd3319cc572d52ece1e49f290068dbcd7c",
+      "n_chunks": 296,
+      "spec": "23.292",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T06:30:28"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123316v180700p.pdf": {
+      "sha256": "b9a9b30773354b85ef45ad7762266eaba9bacde3d035f5adf4b977552b6b23fe",
+      "n_chunks": 243,
+      "spec": "23.316",
+      "version": "18.7.0",
+      "indexed_at": "2026-12-01T06:38:57"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123288v181300p.pdf": {
+      "sha256": "bfe558ff91286fa6fb65753139f83763b320b7f838fa6f27f188431399f78188",
+      "n_chunks": 652,
+      "spec": "23.288",
+      "version": "18.13.0",
+      "indexed_at": "2026-12-01T07:02:17"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123284v180000p.pdf": {
+      "sha256": "c4099be15bd876604bd5ad930d66dcfbd847dc8d789a00538a3149a9a6462b1d",
+      "n_chunks": 480,
+      "spec": "23.284",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T07:15:32"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123304v180800p.pdf": {
+      "sha256": "d1a738f19a1a492347b8ec92769104081cd6d1fd0d970f876d0c09eee48d2ab9",
+      "n_chunks": 372,
+      "spec": "23.304",
+      "version": "18.8.0",
+      "indexed_at": "2026-12-01T07:28:38"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123335v180000p.pdf": {
+      "sha256": "16c0d1b14a13c64cab468cdc5e16b1109bbca9d3936d26bd09049a4a08e47ab2",
+      "n_chunks": 60,
+      "spec": "23.335",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T07:30:35"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123380v180200p.pdf": {
+      "sha256": "0a232b8719ac95303ebad93d22b1c10a42536b058a9c1735c0a7afe13788af4c",
+      "n_chunks": 129,
+      "spec": "23.380",
+      "version": "18.2.0",
+      "indexed_at": "2026-12-01T07:35:03"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123333v180100p.pdf": {
+      "sha256": "ba6e108c738a22e1e9e968e31c766b402047099773016e4cc29a6875cc58470f",
+      "n_chunks": 374,
+      "spec": "23.333",
+      "version": "18.1.0",
+      "indexed_at": "2026-12-01T07:50:59"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123334v180100p.pdf": {
+      "sha256": "85a330de952a8e0dcd55b8d8f24e79adf77f33f37a73c56b5108ad57ccfc9aaf",
+      "n_chunks": 559,
+      "spec": "23.334",
+      "version": "18.1.0",
+      "indexed_at": "2026-12-01T08:12:45"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123379v181600p.pdf": {
+      "sha256": "c649987675ed29c70f16035db87e73681a153bc3824f62fd618b7373daf9b8ea",
+      "n_chunks": 630,
+      "spec": "23.379",
+      "version": "18.16.0",
+      "indexed_at": "2026-12-01T08:36:57"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123433v180800p.pdf": {
+      "sha256": "15b2f16ce6e089147503b11109db89b81b22ebce2683692e34637b3a7f736765",
+      "n_chunks": 238,
+      "spec": "23.433",
+      "version": "18.8.0",
+      "indexed_at": "2026-12-01T08:42:46"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123402v180300p.pdf": {
+      "sha256": "d49308e8d3faf75009509a96f06a4fa219fafa41e3b1ea04653a844c7644189b",
+      "n_chunks": 711,
+      "spec": "23.402",
+      "version": "18.3.0",
+      "indexed_at": "2026-12-01T09:10:49"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123435v180400p.pdf": {
+      "sha256": "bfec109b338c86562a8a02b5c99732f547a9e5a99173f4b279e497d8000124d9",
+      "n_chunks": 313,
+      "spec": "23.435",
+      "version": "18.4.0",
+      "indexed_at": "2026-12-01T09:19:16"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123401v180800p.pdf": {
+      "sha256": "ffce50f52ffb81da8b72117fae04768087be4cd7d0c1ac98cdf7f6d28b9a45f5",
+      "n_chunks": 1147,
+      "spec": "23.401",
+      "version": "18.8.0",
+      "indexed_at": "2026-12-01T10:01:08"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123436v180600p.pdf": {
+      "sha256": "ef854c468725ad1af83aa1787349aecccd8478d7a5fde5cd7d4d47b385a468c8",
+      "n_chunks": 173,
+      "spec": "23.436",
+      "version": "18.6.0",
+      "indexed_at": "2026-12-01T10:01:47"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123468v180000p.pdf": {
+      "sha256": "0ed158f8158f6d48d5dbd27700e35bc5cb049ab2d15ef145f1f1f2a6f52b9b4a",
+      "n_chunks": 61,
+      "spec": "23.468",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T10:02:06"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123479v180000p.pdf": {
+      "sha256": "0abb571a2a073681989941e1d4700d431001abc1891ad592aa9e4430f3797dcc",
+      "n_chunks": 58,
+      "spec": "23.479",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T10:02:18"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123434v181300p.pdf": {
+      "sha256": "d898ba14108b8ddfcd980f5c6e9d4bdf63274c9b7cbc20ec5a1933be45e52d3b",
+      "n_chunks": 787,
+      "spec": "23.434",
+      "version": "18.13.0",
+      "indexed_at": "2026-12-01T10:05:33"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123527v180600p.pdf": {
+      "sha256": "6ca77901f4c5e43131c212e5f02da67f7ffd139c79524f832ceb973574468ee6",
+      "n_chunks": 122,
+      "spec": "23.527",
+      "version": "18.6.0",
+      "indexed_at": "2026-12-01T10:06:17"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123540v180400p.pdf": {
+      "sha256": "c9ac97a0422fcb4e8597d2ffbd121786c4137de885d34342291043d9fa9a4562",
+      "n_chunks": 99,
+      "spec": "23.540",
+      "version": "18.4.0",
+      "indexed_at": "2026-12-01T10:06:49"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123503v181200p.pdf": {
+      "sha256": "36301efe6278786760126f6ef4ccdbafe02214e6ac8792c1e4bbcb34585bdd49",
+      "n_chunks": 461,
+      "spec": "23.503",
+      "version": "18.12.0",
+      "indexed_at": "2026-12-01T10:09:46"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123548v181000p.pdf": {
+      "sha256": "4615d5b0f84e679fa387e00f12f58dd217d541857abf87732458467098e357c8",
+      "n_chunks": 196,
+      "spec": "23.548",
+      "version": "18.10.0",
+      "indexed_at": "2026-12-01T10:11:03"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123542v180600p.pdf": {
+      "sha256": "328a7af8ec6a59e385b181bf4daf24acf5e1716a1d85d3e23443e5f96fe34974",
+      "n_chunks": 319,
+      "spec": "23.542",
+      "version": "18.6.0",
+      "indexed_at": "2026-12-01T10:12:23"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123554v181000p.pdf": {
+      "sha256": "026bca9a83cbf50bc96dcfb10fa049d6cfc18f64cf7bb74a5e76cbac5b709a3b",
+      "n_chunks": 291,
+      "spec": "23.554",
+      "version": "18.10.0",
+      "indexed_at": "2026-12-01T10:13:53"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123586v180700p.pdf": {
+      "sha256": "ce83b625bf9cc91b3039fa7063e187ad117f8e662ce963ae9900540b90e843fd",
+      "n_chunks": 114,
+      "spec": "23.586",
+      "version": "18.7.0",
+      "indexed_at": "2026-12-01T10:14:32"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123632v180600p.pdf": {
+      "sha256": "56d1993c7b7fd4db01df549fcd65f841ab5d51bed2eeef2f47c6e58705082848",
+      "n_chunks": 110,
+      "spec": "23.632",
+      "version": "18.6.0",
+      "indexed_at": "2026-12-01T10:15:06"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123558v181100p.pdf": {
+      "sha256": "a2a2a6ad2049b0f8ca5617f3efe2b5352d8df14603fd93863a479ccb1f1c0159",
+      "n_chunks": 777,
+      "spec": "23.558",
+      "version": "18.11.0",
+      "indexed_at": "2026-12-01T10:18:34"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124002v180000p.pdf": {
+      "sha256": "c2fc7ccab8b661dc53b509e8d99a619e72c24049608dbca5b7fde3533a6e5192",
+      "n_chunks": 15,
+      "spec": "24.002",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T10:18:39"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123682v180000p.pdf": {
+      "sha256": "e756ad237e11f07762330834a11baa7e5c225c56e283feaf14b90f7c123aa68a",
+      "n_chunks": 293,
+      "spec": "23.682",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T10:20:37"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124007v180300p.pdf": {
+      "sha256": "9ae5328b19d5eccfc95e20752074f7850244de10fc67c99d6874fea7d1c3bb42",
+      "n_chunks": 557,
+      "spec": "24.007",
+      "version": "18.3.0",
+      "indexed_at": "2026-12-01T10:22:35"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123501v181200p.pdf": {
+      "sha256": "2ef71f81a87c86967dc623741b5a3479338844661067a3bb13089fffe6fed2ac",
+      "n_chunks": 1815,
+      "spec": "23.501",
+      "version": "18.12.0",
+      "indexed_at": "2026-12-01T11:02:25"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124010v180000p.pdf": {
+      "sha256": "d20a3553e9cafd8dde209dd1607354280643ca7843699f8e046afe452a2cf999",
+      "n_chunks": 80,
+      "spec": "24.010",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:02:43"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124022v180000p.pdf": {
+      "sha256": "f68a114dbeb441ca67b75324a482916796cc567587ecc2cd1f9a6da88b6a6c5b",
+      "n_chunks": 110,
+      "spec": "24.022",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:03:18"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124030v180000p.pdf": {
+      "sha256": "28cf7ead31d922898b70850eee4c6c0ab09b348cd5190692d65ae2360ccbd30d",
+      "n_chunks": 16,
+      "spec": "24.030",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:03:24"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124067v180000p.pdf": {
+      "sha256": "851309bb9a04832fb8ce1317e376069eb6edf487d7d3b4f90daec5aba2082c2b",
+      "n_chunks": 19,
+      "spec": "24.067",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:03:31"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124072v180000p.pdf": {
+      "sha256": "b8032d3493b2fdc9cde3654929efb4c8f43725fd1109d53d37aa0e202213282a",
+      "n_chunks": 7,
+      "spec": "24.072",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:03:33"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-23/ts_123502v181400p.pdf": {
+      "sha256": "364c25272697b06d2ae07c98488e456d9198ac284fda8d91982f686d2036701f",
+      "n_chunks": 1902,
+      "spec": "23.502",
+      "version": "18.14.0",
+      "indexed_at": "2026-12-01T11:17:28"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124081v180000p.pdf": {
+      "sha256": "94c5a683df889ec1c16fa95c0279e5eeb3754aaff6d320eff79f111bdd5039ad",
+      "n_chunks": 18,
+      "spec": "24.081",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:17:33"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124080v180700p.pdf": {
+      "sha256": "062b586f8411a205dccd0be84dc10d31b21956a276fa8314cb647982baf42e39",
+      "n_chunks": 290,
+      "spec": "24.080",
+      "version": "18.7.0",
+      "indexed_at": "2026-12-01T11:18:15"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124082v180000p.pdf": {
+      "sha256": "6a16208ac72ae5f37af35b2ab496be2d6decf8ffeb3d06e843e75ca49fadc63f",
+      "n_chunks": 67,
+      "spec": "24.082",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:18:36"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124083v180000p.pdf": {
+      "sha256": "79e55ff6df2f87910e9ef8b9e6cec2b321da7932369493c3acb10aeff67288de",
+      "n_chunks": 30,
+      "spec": "24.083",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:18:45"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124084v180000p.pdf": {
+      "sha256": "bb076190f513c0d96d26d5311fdb451faeda43c91ccafc47200685a4e87b783e",
+      "n_chunks": 32,
+      "spec": "24.084",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:18:53"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124085v180000p.pdf": {
+      "sha256": "b455fdd8468f570f09be5993abc869f6b155990ab0a5892c2e34d9504427ec94",
+      "n_chunks": 11,
+      "spec": "24.085",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:18:56"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124086v180000p.pdf": {
+      "sha256": "907320df682524ff123f3017fecbe551c4eab690ce7c4f8484614d43635ea653",
+      "n_chunks": 17,
+      "spec": "24.086",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:19:01"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124011v180000p.pdf": {
+      "sha256": "3a8ede97ff5e13cfa1771324fc85b7644f3207fa4d813b682d5a2b56fa33b472",
+      "n_chunks": 192,
+      "spec": "24.011",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:19:53"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124087v180000p.pdf": {
+      "sha256": "15ab95853cb5b632968b8cd54e42a838e8089f497e68343dade554c06a2009b1",
+      "n_chunks": 31,
+      "spec": "24.087",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:20:02"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124088v180000p.pdf": {
+      "sha256": "3e4b45c227936d4f005dcfc0a792e2854751f475da3226d12bd63cfe795374ec",
+      "n_chunks": 23,
+      "spec": "24.088",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:20:09"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124090v180000p.pdf": {
+      "sha256": "a4b19c92d0ad41cc8c1b984b1529aba7e7ac86bde04e35dac9bfd2909fc10410",
+      "n_chunks": 16,
+      "spec": "24.090",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:20:14"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124091v180000p.pdf": {
+      "sha256": "7b82b387b7c918bfacb90fbfe84a38c619559f084357e2bb678855cf7bf781fb",
+      "n_chunks": 18,
+      "spec": "24.091",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:20:19"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124096v180000p.pdf": {
+      "sha256": "56a4a08a97c1214083477d5027e590801437d9dfc68aa94b8be4af2b7aae542c",
+      "n_chunks": 6,
+      "spec": "24.096",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:20:21"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124093v180000p.pdf": {
+      "sha256": "0232ed204301120043d5b93064368d93bc3e5938c4f9b9f1935ccc98befb22a0",
+      "n_chunks": 34,
+      "spec": "24.093",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:20:32"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124105v180000p.pdf": {
+      "sha256": "56704748ebd3d3091a89882b5c2492d6030864a9bb829f2c9bff155af6eb39bf",
+      "n_chunks": 26,
+      "spec": "24.105",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:20:37"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124103v180000p.pdf": {
+      "sha256": "e850cc66e92456e5cb9f61251cb366b056f8c45697fb755de9f59286dda99e36",
+      "n_chunks": 81,
+      "spec": "24.103",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:20:59"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124116v180000p.pdf": {
+      "sha256": "dd6000da0776dcb48291310414dbfd175da6ba05beebc9288d28b3e251f69a56",
+      "n_chunks": 11,
+      "spec": "24.116",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:21:03"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124135v180000p.pdf": {
+      "sha256": "170c02c5e14791c097ce0650a76f188fa610e4fb4172a3c401dca7f283a27979",
+      "n_chunks": 17,
+      "spec": "24.135",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:21:09"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124117v180000p.pdf": {
+      "sha256": "571e17c644cac275de23700e28386ba3406028d773492f1d5648a397479ea896",
+      "n_chunks": 25,
+      "spec": "24.117",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:21:15"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124139v180000p.pdf": {
+      "sha256": "c7dc85bf7a864ab3f93b6e312d98ad773d00b26c673f35884756a091aca24667",
+      "n_chunks": 54,
+      "spec": "24.139",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:21:26"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124109v180000p.pdf": {
+      "sha256": "94b43d8fe0b26f408538944eb14df55b35fe2aa3a576b3ec657fc0853bbbb7da",
+      "n_chunks": 175,
+      "spec": "24.109",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:22:20"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124161v180000p.pdf": {
+      "sha256": "89df8aadbbd9cc0da7453ebd46941a6738fe694f558fa94a505cb9e65c9bcbac",
+      "n_chunks": 134,
+      "spec": "24.161",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:22:55"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124166v180000p.pdf": {
+      "sha256": "c16ecf83828ad61141304885ee0b8187f3005ef05440c605ddb3db6a29e7c1d8",
+      "n_chunks": 17,
+      "spec": "24.166",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:23:00"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124141v180000p.pdf": {
+      "sha256": "95fc7377653ffa68f95ec5a54c12aa8f402510ba8d812ce464cc5ab82c59ad80",
+      "n_chunks": 285,
+      "spec": "24.141",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:24:41"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124171v180000p.pdf": {
+      "sha256": "3cb33299c0102fd6b6155da6963dfac67d98af781f67de84b1b5d4ff43148c66",
+      "n_chunks": 23,
+      "spec": "24.171",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:24:47"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124173v180000p.pdf": {
+      "sha256": "b2dab0b13cea228259264c33bd9bdf48bdd79b9cf0e3a8bcda5ea1286d1bee03",
+      "n_chunks": 82,
+      "spec": "24.173",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:25:08"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124147v180000p.pdf": {
+      "sha256": "1dde0e187cae641ecca41ee589ed8589e22602aca4dd8e69e79aeb948f8c9d6c",
+      "n_chunks": 416,
+      "spec": "24.147",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:27:39"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124167v180200p.pdf": {
+      "sha256": "c252ec5a647714ba999e24b99fdde43fee7470263cd6dde21d85cbf7e6e8cfc2",
+      "n_chunks": 217,
+      "spec": "24.167",
+      "version": "18.2.0",
+      "indexed_at": "2026-12-01T11:28:28"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124174v180000p.pdf": {
+      "sha256": "51e6555e51570cd91d82db6d8173ae855d35f0025e0f3c414dd8a55135ca4241",
+      "n_chunks": 105,
+      "spec": "24.174",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:28:53"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124175v180000p.pdf": {
+      "sha256": "6f01d99266b5084fb997e60509884fe9736b77b8d7b6303544d7fc7ea6113bc9",
+      "n_chunks": 38,
+      "spec": "24.175",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:29:01"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124183v180000p.pdf": {
+      "sha256": "fa5b7471f37ac90fe4a09e0af1171eeea43a36e628c67ee14977286b6d19027a",
+      "n_chunks": 157,
+      "spec": "24.183",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:29:47"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124186v180500p.pdf": {
+      "sha256": "0b375de0e0533e9cfff65b2598ffb34696231b924aeda7b16b6e40840345a422",
+      "n_chunks": 170,
+      "spec": "24.186",
+      "version": "18.5.0",
+      "indexed_at": "2026-12-01T11:30:38"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124196v180000p.pdf": {
+      "sha256": "955ee9c27c43f607de59058dabc10fb8c7370a6bd9de7f59f6915cb3d14bb03e",
+      "n_chunks": 39,
+      "spec": "24.196",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:30:45"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124216v180000p.pdf": {
+      "sha256": "46071b698629184f974302b43120748c0ca825524f2f3f04912ecd7a6f21a469",
+      "n_chunks": 39,
+      "spec": "24.216",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:30:53"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124182v180000p.pdf": {
+      "sha256": "1d9a9c9fe713469e8afaeb19c02a1b832db90e9d3506a035801537265dc61cc3",
+      "n_chunks": 403,
+      "spec": "24.182",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:33:15"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124193v181000p.pdf": {
+      "sha256": "6b0ce280713f3f3f44ff039e43e105bec75b06a06b46531689eaf98d5fa5e419",
+      "n_chunks": 219,
+      "spec": "24.193",
+      "version": "18.10.0",
+      "indexed_at": "2026-12-01T11:34:31"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124238v180000p.pdf": {
+      "sha256": "74de9adef5d0e1262859ac50ecbff4ca2c66c3a5801e83c6229a1392453dd5c1",
+      "n_chunks": 21,
+      "spec": "24.238",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:34:38"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124239v180000p.pdf": {
+      "sha256": "1c00ed3d97eb88f01d320f961d6ac2dc6fde276226a2472d11da5b1f8d5dede4",
+      "n_chunks": 64,
+      "spec": "24.239",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:34:53"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124244v180000p.pdf": {
+      "sha256": "9061f8c5c3f2260ef4b832d50c894a33a3fa9691f4b72f0b9ada9abd1669cce1",
+      "n_chunks": 200,
+      "spec": "24.244",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:35:34"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124008v180800p.pdf": {
+      "sha256": "c04b8caed2c04d65c2a690f52b25a0aed6de01d08a276a03c16c49519e9ed8bd",
+      "n_chunks": 1487,
+      "spec": "24.008",
+      "version": "18.8.0",
+      "indexed_at": "2026-12-01T11:45:12"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124247v180000p.pdf": {
+      "sha256": "74245a2a9f8cefefaaaec95a3c7edb7a992f0ce38001748425509eeaf0d68eb8",
+      "n_chunks": 160,
+      "spec": "24.247",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:46:04"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124250v180000p.pdf": {
+      "sha256": "3ee2bc3112f43ed1785e89c947375376ca34fce502709c75a0ed5306beb02805",
+      "n_chunks": 106,
+      "spec": "24.250",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:46:30"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124257v180400p.pdf": {
+      "sha256": "c2d5fc6a7c28179069bb10025db4bb46b2c48fc247fbf78cd471953e57bc6a07",
+      "n_chunks": 70,
+      "spec": "24.257",
+      "version": "18.4.0",
+      "indexed_at": "2026-12-01T11:46:53"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124275v180200p.pdf": {
+      "sha256": "33839b7bd6c1885055c1a68ddf6fa9656d155662f658d8f065fc12e6762d64ac",
+      "n_chunks": 32,
+      "spec": "24.275",
+      "version": "18.2.0",
+      "indexed_at": "2026-12-01T11:47:00"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124279v180000p.pdf": {
+      "sha256": "5baa319db18dd25d16c787f289db8688def44d2a87b438678057f122cb04fa01",
+      "n_chunks": 174,
+      "spec": "24.279",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:47:57"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124259v180000p.pdf": {
+      "sha256": "41fbfb583177a480518350f1b51c2e57c28d714cdc6d6aba5c656ca8c9e7dc26",
+      "n_chunks": 162,
+      "spec": "24.259",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:48:53"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124237v180000p.pdf": {
+      "sha256": "8ccb80741cb17eb71ae704f0548f2d77a2d320831f61b7e31cc7fe08d2cdccea",
+      "n_chunks": 1231,
+      "spec": "24.237",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:56:19"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124285v180000p.pdf": {
+      "sha256": "5b6c82834cabc110b3ed6a382a3683dc101e28eda2b992a4b3278f328a95f137",
+      "n_chunks": 32,
+      "spec": "24.285",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:56:25"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124286v180000p.pdf": {
+      "sha256": "6a4775b3148251bd9ba98a0c206b3852c79b8a2b8fb908cbee6e0e8d3f6fbd3c",
+      "n_chunks": 13,
+      "spec": "24.286",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:56:29"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124292v180000p.pdf": {
+      "sha256": "72ddea44847936a6aeb99a6dc791cfd8933096812c90b474609b877e3154c544",
+      "n_chunks": 456,
+      "spec": "24.292",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T11:58:59"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124281v181400p.pdf": {
+      "sha256": "f1e2c727863cd764deea9ff8e7f3a1354bea5b1300d3e908fc3bc25c8479d701",
+      "n_chunks": 1733,
+      "spec": "24.281",
+      "version": "18.14.0",
+      "indexed_at": "2026-12-01T12:08:15"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124294v180000p.pdf": {
+      "sha256": "8e4a1c98b12a88b2797548b223e8e53b5f837a9f255275871637fa7d1de9b4ab",
+      "n_chunks": 244,
+      "spec": "24.294",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T12:09:25"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124282v181500p.pdf": {
+      "sha256": "a3676bd07abea45b7a4785dd89d2ee88888b81de68df88d9366f6cb1f9490425",
+      "n_chunks": 1687,
+      "spec": "24.282",
+      "version": "18.15.0",
+      "indexed_at": "2026-12-01T12:18:37"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124303v180000p.pdf": {
+      "sha256": "29952579b9ed17ad45ac124069f9f3a32939738b64a9219d1194b08698ce7ad8",
+      "n_chunks": 131,
+      "spec": "24.303",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T12:19:16"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124304v180000p.pdf": {
+      "sha256": "d7d0fd99e3181b86632d532fbd44896faa0b2bf9e49f07ab03fe2a4eb39b4ded",
+      "n_chunks": 24,
+      "spec": "24.304",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T12:19:23"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124305v180000p.pdf": {
+      "sha256": "68bf809218b875c4507abd9ec5622034a1419567aa2b5ad77a1e4e656b2e4d82",
+      "n_chunks": 43,
+      "spec": "24.305",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T12:19:34"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124302v180700p.pdf": {
+      "sha256": "b9a9b6b5b2187d1e2bae999c5b709e22f9180ecf4d0cb10afcf5c96fef1fc19d",
+      "n_chunks": 481,
+      "spec": "24.302",
+      "version": "18.7.0",
+      "indexed_at": "2026-12-01T12:22:00"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124315v180000p.pdf": {
+      "sha256": "e10386e1f938f87684f4be47bacba6761a56605d01e6ba6e3a978bcf63fa22c0",
+      "n_chunks": 26,
+      "spec": "24.315",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T12:22:08"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124322v180000p.pdf": {
+      "sha256": "7cd0295829e4551f380767a878dde9096673d7fae6aa220df5d63017f06a5e85",
+      "n_chunks": 35,
+      "spec": "24.322",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T12:22:15"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124323v180000p.pdf": {
+      "sha256": "e4d3d0df9ae02f16b57c4929a86db85edd54b3674561aae89437f1300eae9f20",
+      "n_chunks": 71,
+      "spec": "24.323",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T12:22:30"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124333v180000p.pdf": {
+      "sha256": "d421d82bc011a4ca8e1561b3f8b0709c2a107881368e9065614279a9b2e62077",
+      "n_chunks": 244,
+      "spec": "24.333",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T12:23:21"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124229v181100p.pdf": {
+      "sha256": "add632f623997a666bd1754d2fbb98b5e2a8776779af8cb1650615657f198282",
+      "n_chunks": 3033,
+      "spec": "24.229",
+      "version": "18.11.0",
+      "indexed_at": "2026-12-01T12:41:09"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124312v180000p.pdf": {
+      "sha256": "c12c9bfae472dcdf3e8f3ad2d9848c0a4db38cabe927d35c838e192751fc8e6a",
+      "n_chunks": 652,
+      "spec": "24.312",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T12:44:00"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124341v180000p.pdf": {
+      "sha256": "e0835917b8a9330fe2d251d89290f822deff01ecf08b6838918c0e214c387f24",
+      "n_chunks": 144,
+      "spec": "24.341",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T12:44:44"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124334v180000p.pdf": {
+      "sha256": "3f21ed200512aed441f9d948779719c82409f3f78de7d0b6e4606f1cbf57550a",
+      "n_chunks": 584,
+      "spec": "24.334",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T12:48:02"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124368v180300p.pdf": {
+      "sha256": "0ac74bcf02c30313a08ff7644d80812fc6aa60106f5bae2fa69bd779b2a4a420",
+      "n_chunks": 63,
+      "spec": "24.368",
+      "version": "18.3.0",
+      "indexed_at": "2026-12-01T12:48:24"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124371v180100p.pdf": {
+      "sha256": "7c343989cf626e8d549ad0de4d6f1b9d4fbf0e388fd1eae6a38672a71556eebb",
+      "n_chunks": 83,
+      "spec": "24.371",
+      "version": "18.1.0",
+      "indexed_at": "2026-12-01T12:48:48"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124301v180900p.pdf": {
+      "sha256": "379e2d3b9c7c32fb3b7c77fc510a56d2904841b756527872b7ceba9fb37ef0a2",
+      "n_chunks": 1237,
+      "spec": "24.301",
+      "version": "18.9.0",
+      "indexed_at": "2026-12-01T12:56:43"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124337v180100p.pdf": {
+      "sha256": "df55e15146f8801dbcdea186de0a397ab028df4fb38f51aeff8263e79b45c268",
+      "n_chunks": 598,
+      "spec": "24.337",
+      "version": "18.1.0",
+      "indexed_at": "2026-12-01T12:59:57"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124386v180200p.pdf": {
+      "sha256": "955d5508f51e5c3a73f839a6fc8eae3583ab15c3c73a551af42acb64f7a4b6a0",
+      "n_chunks": 87,
+      "spec": "24.386",
+      "version": "18.2.0",
+      "indexed_at": "2026-12-01T13:00:24"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124385v180100p.pdf": {
+      "sha256": "e7385dee0597d158f452f13891bc28e6a745b178e8c98f6319399023a73c87b8",
+      "n_chunks": 224,
+      "spec": "24.385",
+      "version": "18.1.0",
+      "indexed_at": "2026-12-01T13:01:18"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124390v180000p.pdf": {
+      "sha256": "b1211965c640503f0b35630c7ce94364e6640fa0b81a38f4abdb485ed1595c82",
+      "n_chunks": 125,
+      "spec": "24.390",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T13:01:49"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124391v180000p.pdf": {
+      "sha256": "9f749fbb34ed7f4a52474a0ec1b3fe54aaae072df98da69c4c831aca0eb46601",
+      "n_chunks": 16,
+      "spec": "24.391",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T13:01:54"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124417v180000p.pdf": {
+      "sha256": "e192cc172a0b775a445b89837be280cfcfb6430179d7f21abe77b5e2afe5da0f",
+      "n_chunks": 17,
+      "spec": "24.417",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T13:01:58"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124424v180000p.pdf": {
+      "sha256": "622db839c605f34a9ddfafe00751ff2162cd61edd2bbdd702a3717a2a33b8d3c",
+      "n_chunks": 27,
+      "spec": "24.424",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T13:02:06"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124482v180001p.pdf": {
+      "sha256": "f57308594f9621b1de10af1b4822c32c194ce652b6c5890e79be41fb8bc660af",
+      "n_chunks": 33,
+      "spec": "24.482",
+      "version": "18.0.1",
+      "indexed_at": "2026-12-01T13:02:16"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124481v180300p.pdf": {
+      "sha256": "7397c9a32fb6920a2b39fd8db42911cfd7a144875487d8477591eca6ddfab142",
+      "n_chunks": 262,
+      "spec": "24.481",
+      "version": "18.3.0",
+      "indexed_at": "2026-12-01T13:03:27"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124380v180800p.pdf": {
+      "sha256": "ec5f33e4f15a22dc098ea645b2ef50926bde581d44de2d045d44c3baf3bccac4",
+      "n_chunks": 603,
+      "spec": "24.380",
+      "version": "18.8.0",
+      "indexed_at": "2026-12-01T13:06:57"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124486v180500p.pdf": {
+      "sha256": "26d7330e9949d31012cc77e52a311de193b3fc1b4b82d83f5e39250105c7f57b",
+      "n_chunks": 183,
+      "spec": "24.486",
+      "version": "18.5.0",
+      "indexed_at": "2026-12-01T13:07:55"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124484v181000p.pdf": {
+      "sha256": "c896ee86404f3d3bc22a7b9f2b07148fcb6b43ea409c33809dcefd08030972a2",
+      "n_chunks": 724,
+      "spec": "24.484",
+      "version": "18.10.0",
+      "indexed_at": "2026-12-01T13:11:51"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124502v180800p.pdf": {
+      "sha256": "25c75b0ba4253275fd03c200c37bbacd80ab5344d979acb28fe6ad7e7c56f67b",
+      "n_chunks": 282,
+      "spec": "24.502",
+      "version": "18.8.0",
+      "indexed_at": "2026-12-01T13:13:27"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124379v181400p.pdf": {
+      "sha256": "cf716ab8a5e449a7100cea64ffd26c899073c6795e4e1b3268a7a80d3974969f",
+      "n_chunks": 2153,
+      "spec": "24.379",
+      "version": "18.14.0",
+      "indexed_at": "2026-12-01T14:00:32"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124514v180300p.pdf": {
+      "sha256": "40992471607988893d2f56abe59e7f5918e2021ec6c02ec0f0201cc0017bbcfc",
+      "n_chunks": 252,
+      "spec": "24.514",
+      "version": "18.3.0",
+      "indexed_at": "2026-12-01T14:01:51"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124523v180000p.pdf": {
+      "sha256": "73bbc7b115a6866763f376b3074e1f9fc0d50934688221e3aeffb23e882db55b",
+      "n_chunks": 78,
+      "spec": "24.523",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T14:02:04"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124524v180000p.pdf": {
+      "sha256": "d659b42ebfe710cd4d66b38e8956703240b5d8bf7ac27cde3890aa261440222e",
+      "n_chunks": 40,
+      "spec": "24.524",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T14:02:14"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124525v180000p.pdf": {
+      "sha256": "c18db564658c1466f75411cda1dd4b35d6306974818ac878fce18913fa997420",
+      "n_chunks": 159,
+      "spec": "24.525",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T14:02:48"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124535v180200p.pdf": {
+      "sha256": "3f31af97774731f392edff6f824cae36590f6566e8664d5ac7a90719bb713e70",
+      "n_chunks": 10,
+      "spec": "24.535",
+      "version": "18.2.0",
+      "indexed_at": "2026-12-01T14:02:52"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124526v180800p.pdf": {
+      "sha256": "ac0d05e8da7209c22b68069f95c306e7bfeb5ef4e8e3264c258d76f421c1af4b",
+      "n_chunks": 140,
+      "spec": "24.526",
+      "version": "18.8.0",
+      "indexed_at": "2026-12-01T14:03:44"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124538v180700p.pdf": {
+      "sha256": "7adee4acd76349344f2a2aaaf111cd1c4995f2137d7391b1d2024b3f8f712649",
+      "n_chunks": 256,
+      "spec": "24.538",
+      "version": "18.7.0",
+      "indexed_at": "2026-12-01T14:05:09"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124483v180400p.pdf": {
+      "sha256": "062bd195443af6ba9d84506f539d6b6abb1fa48cf4133e62019bad6a9e9a4b66",
+      "n_chunks": 1007,
+      "spec": "24.483",
+      "version": "18.4.0",
+      "indexed_at": "2026-12-01T14:09:52"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124539v180700p.pdf": {
+      "sha256": "a06f2a2d79258e9aed1aff04af273215e158fa08302fb2d263a8eb16f54a8755",
+      "n_chunks": 216,
+      "spec": "24.539",
+      "version": "18.7.0",
+      "indexed_at": "2026-12-01T14:11:01"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124542v180200p.pdf": {
+      "sha256": "7e8e8308c52d1b20a34164be8a6044d6f571c4ee796ee0547df7b85cc6b80f78",
+      "n_chunks": 38,
+      "spec": "24.542",
+      "version": "18.2.0",
+      "indexed_at": "2026-12-01T14:11:09"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124544v180600p.pdf": {
+      "sha256": "682a82527cf4023d550d0741a43ac6b6ec0f12baf7a6c3184efdf97964fd547c",
+      "n_chunks": 159,
+      "spec": "24.544",
+      "version": "18.6.0",
+      "indexed_at": "2026-12-01T14:11:49"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124543v180700p.pdf": {
+      "sha256": "952bbbf3f450a1d4d53845ec730b7918473474991eb9fc3b6a270f6c24002412",
+      "n_chunks": 280,
+      "spec": "24.543",
+      "version": "18.7.0",
+      "indexed_at": "2026-12-01T14:13:05"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124545v181000p.pdf": {
+      "sha256": "a9cd24acde037839ea7e02ae0db09c6b6ae087c68f9b17d53a2a49e8982cae46",
+      "n_chunks": 280,
+      "spec": "24.545",
+      "version": "18.10.0",
+      "indexed_at": "2026-12-01T14:14:22"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124547v180000p.pdf": {
+      "sha256": "1ef52f19adf814a5cad3b5c564941917bf79d587555c23be23e206e486ca4d90",
+      "n_chunks": 35,
+      "spec": "24.547",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T14:14:30"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124546v180400p.pdf": {
+      "sha256": "d185ce14ba56dee2f39e73a3365eef18a5eccf580547dc1613a83ab041c3700e",
+      "n_chunks": 138,
+      "spec": "24.546",
+      "version": "18.4.0",
+      "indexed_at": "2026-12-01T14:15:03"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124549v180500p.pdf": {
+      "sha256": "f4b7c44d814fbc261ab453700cb853d3e5479ba466484d2fb02bce9c908ea5fa",
+      "n_chunks": 103,
+      "spec": "24.549",
+      "version": "18.5.0",
+      "indexed_at": "2026-12-01T14:15:24"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124548v181000p.pdf": {
+      "sha256": "d3e9464171970759b779e627513bc364c442e056ef11125ae4405bbff6e7388e",
+      "n_chunks": 272,
+      "spec": "24.548",
+      "version": "18.10.0",
+      "indexed_at": "2026-12-01T14:16:44"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124555v180500p.pdf": {
+      "sha256": "6a33dede3c01989700872ffe7e28107030bd145a4dede49721de757c8da90752",
+      "n_chunks": 235,
+      "spec": "24.555",
+      "version": "18.5.0",
+      "indexed_at": "2026-12-01T14:18:13"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124559v180200p.pdf": {
+      "sha256": "feac268a0b0710dc689bc4e89fd8a796a89ba59c5309838ad76fac56cbfb36fb",
+      "n_chunks": 110,
+      "spec": "24.559",
+      "version": "18.2.0",
+      "indexed_at": "2026-12-01T14:18:37"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124571v180800p.pdf": {
+      "sha256": "9fd6d24a676840d2e67b86215c9144b7038d8cbe07b30f29c5bfbd7d5d3054c5",
+      "n_chunks": 89,
+      "spec": "24.571",
+      "version": "18.8.0",
+      "indexed_at": "2026-12-01T14:19:05"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124572v180500p.pdf": {
+      "sha256": "00efc7316ca1ab898426ab3aced2089d8803ce7c2f586e9bc87c9b400dc073d5",
+      "n_chunks": 106,
+      "spec": "24.572",
+      "version": "18.5.0",
+      "indexed_at": "2026-12-01T14:19:32"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124558v181000p.pdf": {
+      "sha256": "132f1f9654439703947824f97e08a184022112f8ebd0be0647a4c263407efab1",
+      "n_chunks": 393,
+      "spec": "24.558",
+      "version": "18.10.0",
+      "indexed_at": "2026-12-01T14:21:13"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124575v180300p.pdf": {
+      "sha256": "4d0604ee7e6d855a5eccb4ebce5850e878c43bcdcbfe59964efbc20b1a9203ea",
+      "n_chunks": 36,
+      "spec": "24.575",
+      "version": "18.3.0",
+      "indexed_at": "2026-12-01T14:21:22"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124578v180100p.pdf": {
+      "sha256": "eb6f0b04e3628cd509b40cf8068dd80195aebd3c4a4ae861a8d7b76adb19b5fa",
+      "n_chunks": 143,
+      "spec": "24.578",
+      "version": "18.1.0",
+      "indexed_at": "2026-12-01T14:22:14"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124577v180400p.pdf": {
+      "sha256": "fbe45423fb277c96d7e4afe01c05dee80facca4c9d8120b77b685623ff685915",
+      "n_chunks": 314,
+      "spec": "24.577",
+      "version": "18.4.0",
+      "indexed_at": "2026-12-01T14:23:50"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124582v180200p.pdf": {
+      "sha256": "9b77435cd4f46077094bdec77b2488962eae5692109af486ff21488a98b48629",
+      "n_chunks": 161,
+      "spec": "24.582",
+      "version": "18.2.0",
+      "indexed_at": "2026-12-01T14:24:33"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124554v181100p.pdf": {
+      "sha256": "2ad3b5734ea06663f2c51f0638e50aa52c99a1ee384396e4a3c63e1d91ac9c7b",
+      "n_chunks": 1420,
+      "spec": "24.554",
+      "version": "18.11.0",
+      "indexed_at": "2026-12-01T14:31:53"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124581v180800p.pdf": {
+      "sha256": "cf8651d0f2ac7e22f8d3e67be46c213ab018403627a5bd8e7ad2420940078d4b",
+      "n_chunks": 626,
+      "spec": "24.581",
+      "version": "18.8.0",
+      "indexed_at": "2026-12-01T14:34:41"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124501v181400p.pdf": {
+      "sha256": "430ebe57bc6aa8c5a4029ef58958f969f576b8303d541de513f2701d3f0e575d",
+      "n_chunks": 2921,
+      "spec": "24.501",
+      "version": "18.14.0",
+      "indexed_at": "2026-12-01T14:51:59"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124583v180300p.pdf": {
+      "sha256": "ff460bdde0ef27cf31fe9475aa45aea7bf56caa61cfb52a828931eb18260fca5",
+      "n_chunks": 538,
+      "spec": "24.583",
+      "version": "18.3.0",
+      "indexed_at": "2026-12-01T14:54:44"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124604v180000p.pdf": {
+      "sha256": "c5b809f661c1d61369d4229df63a3a1fede18db10e2902408bd3b93c19ba41e4",
+      "n_chunks": 114,
+      "spec": "24.604",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T14:55:22"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124588v180300p.pdf": {
+      "sha256": "222cb17539c8129ba9cc307ac40b1bc6c583ac7092154823bf4ad14ce983cb5c",
+      "n_chunks": 128,
+      "spec": "24.588",
+      "version": "18.3.0",
+      "indexed_at": "2026-12-01T14:56:12"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124587v180800p.pdf": {
+      "sha256": "7932b949291ce1adc30856d748236fb5cdd40bd09fe1a1dc4354e763200b1d2f",
+      "n_chunks": 325,
+      "spec": "24.587",
+      "version": "18.8.0",
+      "indexed_at": "2026-12-01T14:57:52"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124608v180000p.pdf": {
+      "sha256": "154bad2d2a3ff65036281ebed02e08adc046aa71f41da8482f7659e5764ad331",
+      "n_chunks": 37,
+      "spec": "24.608",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T14:58:00"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124606v180000p.pdf": {
+      "sha256": "ec5f6350b9ebc4fc8e18bea45466dbc0e1a39a312b972d81efc98eb705aaf66d",
+      "n_chunks": 71,
+      "spec": "24.606",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T14:58:16"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124607v180000p.pdf": {
+      "sha256": "428602ea0560989e22407a813b57b062a5259aabab9b5c75153048273d7d9bd8",
+      "n_chunks": 49,
+      "spec": "24.607",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T14:58:27"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124605v180000p.pdf": {
+      "sha256": "385e76007f07c1c7d2d27695b1d3e0627aea8ced15012cc6f81a936afc6f19fa",
+      "n_chunks": 62,
+      "spec": "24.605",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T14:58:42"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124611v180000p.pdf": {
+      "sha256": "780cf38279321d6641c1d1f129e655b2b247a41dc1be46d6a2b3f4db8a126d60",
+      "n_chunks": 63,
+      "spec": "24.611",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T14:58:59"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124616v180000p.pdf": {
+      "sha256": "79a682efc194359bf4abff2eb6ef012f6a21aaca754cca0a92ea9e08d98b8b5c",
+      "n_chunks": 52,
+      "spec": "24.616",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T14:59:10"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124610v180000p.pdf": {
+      "sha256": "a861c9ccb1a736319b57668b3e2f009505c8b235641fb7a29496b67d8435dda6",
+      "n_chunks": 58,
+      "spec": "24.610",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T14:59:25"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124615v180000p.pdf": {
+      "sha256": "0df256ea69046f80eaa6d4295cf326875f73f949ef8b1fdb88c346e40181bea2",
+      "n_chunks": 66,
+      "spec": "24.615",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T14:59:39"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124623v180000p.pdf": {
+      "sha256": "e8fe4712103586a6c54ad88ec44255c2eac0b89182a869b67cfab3f4797f27ea",
+      "n_chunks": 64,
+      "spec": "24.623",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T14:59:58"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124629v180000p.pdf": {
+      "sha256": "d262c678df1a2700cd4d09346ae230409e1b98ea15061f00ef147cb94aaf785c",
+      "n_chunks": 62,
+      "spec": "24.629",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T15:00:13"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124654v180000p.pdf": {
+      "sha256": "fddeb651602ad3b5d0f6b5f18ba35625514f165450789496a70959e686a130ea",
+      "n_chunks": 47,
+      "spec": "24.654",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T15:00:24"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124647v180000p.pdf": {
+      "sha256": "c8f5c69ee64df94f2c9d650e8769518e2057ae74730698d4f6a62932c1dbb554",
+      "n_chunks": 100,
+      "spec": "24.647",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T15:00:42"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124642v180000p.pdf": {
+      "sha256": "9cfc2331321932bcc71c5e0bf30754694ea7499b120431dd200a190cce8db6b9",
+      "n_chunks": 135,
+      "spec": "24.642",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T15:01:19"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-24/ts_124628v180000p.pdf": {
+      "sha256": "17b88ee0b97862cbbcdda76a7e5a9886b68f45c0454a1e9bd59350aa7ecacd65",
+      "n_chunks": 100,
+      "spec": "24.628",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T15:01:50"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125104v180001p.pdf": {
+      "sha256": "6f831c82355bd8bcb31aa454ef3dafddc0abf58295edb62edee6af8f4bf2db1a",
+      "n_chunks": 341,
+      "spec": "25.104",
+      "version": "18.0.1",
+      "indexed_at": "2026-12-01T15:03:47"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125105v180000p.pdf": {
+      "sha256": "698b42985696016109d9d107251ad6b5688f2c9d231d313067c4a376d0860b73",
+      "n_chunks": 302,
+      "spec": "25.105",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T15:05:18"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125111v180000p.pdf": {
+      "sha256": "13aef58a52e26553ea6791c7dd6cfad5593e2e0a1cfd90b1cd4f0012a16b65a2",
+      "n_chunks": 38,
+      "spec": "25.111",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T15:05:30"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125106v180000p.pdf": {
+      "sha256": "50c2b40516a166f36787093f253bf84d38425c55b8d0a4c7607c2bc7d6fe0e47",
+      "n_chunks": 138,
+      "spec": "25.106",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T15:06:16"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125113v180000p.pdf": {
+      "sha256": "9855e9019da0efd5f587c0d74af77943fd6848294594ed48e27660c6ba4266a8",
+      "n_chunks": 96,
+      "spec": "25.113",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T15:06:38"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125116v180000p.pdf": {
+      "sha256": "ff74d6f103595185871f16f19d40f1dc8d9311f019b6a730b9da8f2f04b676c0",
+      "n_chunks": 67,
+      "spec": "25.116",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T15:06:52"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125102v180000p.pdf": {
+      "sha256": "b52825aa138cc5565a5a2c44756ab7001b1840bd5343474baa7cd9c93589d0be",
+      "n_chunks": 656,
+      "spec": "25.102",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T15:10:28"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125101v180000p.pdf": {
+      "sha256": "2cf33f99cfc1935ce62beaba0a72ad5f3256477e479a16e6a81439ca064f2130",
+      "n_chunks": 1015,
+      "spec": "25.101",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T16:00:33"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125141v180000p.pdf": {
+      "sha256": "d11c92190f46c867215d1ba8f94e37b62b45085eb18ba7fe23ab1f8f12d18856",
+      "n_chunks": 514,
+      "spec": "25.141",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T16:31:47"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125133v180000p.pdf": {
+      "sha256": "41e56935d3f11ecd053e0f950985ada43533b5d8392b1b0fbac2b13498f58c6f",
+      "n_chunks": 1067,
+      "spec": "25.133",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T16:37:46"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125143v180000p.pdf": {
+      "sha256": "f4be699307e1eb53c204cd67ba85d892a6847b8b27efb2143d26259b80604f05",
+      "n_chunks": 177,
+      "spec": "25.143",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T16:38:54"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125153v180000p.pdf": {
+      "sha256": "eba247a1508f97b2b423394c568072c481d8cf0ef59278674e2d37511f162e38",
+      "n_chunks": 88,
+      "spec": "25.153",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T16:39:24"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125171v180000p.pdf": {
+      "sha256": "b15967ca47986ddba4b05b750f465bfc3ade62cd4594a354334b5d4c54b8a816",
+      "n_chunks": 63,
+      "spec": "25.171",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T16:45:15"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125172v180000p.pdf": {
+      "sha256": "a7916bbae41936e4dfc6663329cf4eaae516da80181a9882e585ba82a02838fb",
+      "n_chunks": 74,
+      "spec": "25.172",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T16:45:34"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125201v180000p.pdf": {
+      "sha256": "7d35bcebe57a1ae5a2a5bcbd100080b99ff3bc04361c45ad11063394692d8adf",
+      "n_chunks": 31,
+      "spec": "25.201",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T16:45:42"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125173v180000p.pdf": {
+      "sha256": "2bbde35870dfbafa814776e31f57be48669390a656e640d756c37e5114da9a8d",
+      "n_chunks": 73,
+      "spec": "25.173",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T16:46:00"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125202v180000p.pdf": {
+      "sha256": "a1d683f0dee0df20bbeaf41e14791030cd6280b8b4a4324e8e5ec29431a3b0b9",
+      "n_chunks": 96,
+      "spec": "25.202",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T16:46:24"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125211v180000p.pdf": {
+      "sha256": "20c1b53e78db91536a5fe947f03db71d01931cf3a7796751e2178971e9fab8d2",
+      "n_chunks": 179,
+      "spec": "25.211",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T16:47:27"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125213v180000p.pdf": {
+      "sha256": "b76aeae945be97c33256cf34695075e32ae31788b768d8cc939cd48de49d3b4b",
+      "n_chunks": 110,
+      "spec": "25.213",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T16:48:09"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125142v180000p.pdf": {
+      "sha256": "c37f5f1c5833493c13d19e509c1f58a35373c905a36117dcf8b484d974074dce",
+      "n_chunks": 513,
+      "spec": "25.142",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T17:39:59"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125212v180000p.pdf": {
+      "sha256": "79f4363a2a4c19d1e36cdf260b46007588ebe66ac271adca1b70591db417031f",
+      "n_chunks": 408,
+      "spec": "25.212",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T18:30:42"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125215v180000p.pdf": {
+      "sha256": "ee23f18e9b81eeaa6366800c3b40fc6f70b9bd1758eda4e48dc70586ad3574c7",
+      "n_chunks": 48,
+      "spec": "25.215",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T18:30:55"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125214v180000p.pdf": {
+      "sha256": "2480e382badd48fed38de0c9a703db6c2a723a59bb1b5a28c20d71664a238bef",
+      "n_chunks": 330,
+      "spec": "25.214",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T18:32:59"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125223v180000p.pdf": {
+      "sha256": "80a2e5b250b82780fb9f643df76f35328ca831bc6c43462ce81abf18cb0c38c2",
+      "n_chunks": 138,
+      "spec": "25.223",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T18:49:14"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125222v180000p.pdf": {
+      "sha256": "be45e8d944cef248a4e903b74c2eb847732a363bcf00de648ae0fab9f232eff5",
+      "n_chunks": 365,
+      "spec": "25.222",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T18:51:29"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125225v180000p.pdf": {
+      "sha256": "cc8396d1787e76fd7dbbc94308bcf74c3ff9f1aa20b61779d01f6df782589ffb",
+      "n_chunks": 66,
+      "spec": "25.225",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T18:51:48"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125123v180000p.pdf": {
+      "sha256": "2ed322306c269690a636892a8def7cb64379861d8dd86569db5c2ef4d1927dd2",
+      "n_chunks": 1215,
+      "spec": "25.123",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T20:09:48"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125224v180000p.pdf": {
+      "sha256": "f2541b1cfa3b92808f0e74b92fa80d334e039c86d84404603baa8679b0b4cd0d",
+      "n_chunks": 295,
+      "spec": "25.224",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T20:11:27"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125300v180000p.pdf": {
+      "sha256": "0fee5595163fc001a40b54afaf224bf5804ae992e8368b58ca3a0e3fc29927d1",
+      "n_chunks": 45,
+      "spec": "25.300",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T20:11:38"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125301v180000p.pdf": {
+      "sha256": "e166ae2c08cdaaff4d748349f8017c17879efb4af9d3404ec3edc745e9af5d7b",
+      "n_chunks": 116,
+      "spec": "25.301",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T20:12:17"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125303v180000p.pdf": {
+      "sha256": "85c64dc09590415e5ce0f944a0a7b764e29a5ffc3ce7aafba44c27f26fa14bc9",
+      "n_chunks": 99,
+      "spec": "25.303",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T20:29:21"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125304v180000p.pdf": {
+      "sha256": "1323b70340049739c69aa9a0920a7485e6120a219086c644c474cc86efaee1c5",
+      "n_chunks": 137,
+      "spec": "25.304",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T20:30:04"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125302v180000p.pdf": {
+      "sha256": "6c830a746582fdec93543b3174bc0452459fb022eaf09ce3630e1b852b47bf1d",
+      "n_chunks": 262,
+      "spec": "25.302",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T20:31:25"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125307v180000p.pdf": {
+      "sha256": "745b72c1b1df39d138427bb42be227a65c6a8e41ef5fcc0ccc3b5b17545b29a5",
+      "n_chunks": 5,
+      "spec": "25.307",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T20:31:27"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125305v180000p.pdf": {
+      "sha256": "4e98cdbc8774c07d56cf45e807bd18563afaf71ee92a11e3eb9535a04ff45949",
+      "n_chunks": 228,
+      "spec": "25.305",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T20:32:47"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125306v180000p.pdf": {
+      "sha256": "aff79c55a02b6ae500659caf9e347b0453043c90494907310057e23317fc1f27",
+      "n_chunks": 153,
+      "spec": "25.306",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T20:50:04"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125308v180000p.pdf": {
+      "sha256": "406c522299acf90b6075d982f050554ac2f11100a67742d5f1cce40c6282d61e",
+      "n_chunks": 153,
+      "spec": "25.308",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T21:07:40"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125319v180000p.pdf": {
+      "sha256": "4e788c39c52481fa627fc584bf542e7e69886cabbf8401dba9cc78217427e725",
+      "n_chunks": 158,
+      "spec": "25.319",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T21:23:34"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125322v180000p.pdf": {
+      "sha256": "5f40b6c8cc2773859ab30766a08991ac6ec3cf11735f7c6429d0d1085ad6cbf6",
+      "n_chunks": 208,
+      "spec": "25.322",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T21:24:32"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125323v180000p.pdf": {
+      "sha256": "c62b4c11d737c7360b354c723c43a1a8c255f5190df0632d1dca8fcaa1543b50",
+      "n_chunks": 108,
+      "spec": "25.323",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T21:40:28"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125324v180000p.pdf": {
+      "sha256": "655ced1418f3743da84ccb93f8ad52068ab8e0a846d0a4b709b9ed010048bfc8",
+      "n_chunks": 66,
+      "spec": "25.324",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T21:40:40"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125327v180000p.pdf": {
+      "sha256": "43996c98cef61a080884b8292b3a8a4a4ac4b1d7e9b739c369c0c59bc333dc3d",
+      "n_chunks": 4,
+      "spec": "25.327",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T21:40:41"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125346v180000p.pdf": {
+      "sha256": "5963e8c792f71eed0950d597e4b3df408267ab175be0ba3b499b52fd1296a751",
+      "n_chunks": 136,
+      "spec": "25.346",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T21:41:24"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125367v180000p.pdf": {
+      "sha256": "e27faf3c9a46d9c277fe73bbc99e64dcb5a2a7384f4f4b9e52edf049e03dc5cb",
+      "n_chunks": 29,
+      "spec": "25.367",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T21:41:30"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125401v180000p.pdf": {
+      "sha256": "c088cf7ef687d683afe1f7d6d9e25851a4aafc488ecb57533769c2887f690ad0",
+      "n_chunks": 149,
+      "spec": "25.401",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T21:42:08"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125221v180000p.pdf": {
+      "sha256": "1abb2a73850a5d0edd039c2a4b16cf4935c2266e7ee750f8718ee59bcaf3d7ef",
+      "n_chunks": 937,
+      "spec": "25.221",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T22:27:55"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125321v180000p.pdf": {
+      "sha256": "b50edf44fcfa2a371c14dd43b9d19eb983e7810b7c908e3668642e8abf7776fb",
+      "n_chunks": 579,
+      "spec": "25.321",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T22:49:07"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125410v180000p.pdf": {
+      "sha256": "88c6f729258692843efb63f1c7973883eef04059642cdd023660611a3675438d",
+      "n_chunks": 87,
+      "spec": "25.410",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T22:49:51"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125411v180000p.pdf": {
+      "sha256": "b738631158f89e0a20c187afe6fc84917b85dfa7b34689ddde5d6c643198fbdd",
+      "n_chunks": 14,
+      "spec": "25.411",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T22:51:16"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125412v180000p.pdf": {
+      "sha256": "5f30f221340f4ac2d49471b1b62c338e81952a1f9c000c3a65b32cb6cad35d47",
+      "n_chunks": 16,
+      "spec": "25.412",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T22:51:27"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125402v180000p.pdf": {
+      "sha256": "c312c57f01d308bc88ad1675c0c3cf3cd95f5b5debf75e6c2f5498f6996d015c",
+      "n_chunks": 115,
+      "spec": "25.402",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T23:08:18"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125414v180000p.pdf": {
+      "sha256": "2ad97a5398f54db35063a2707d28a20e73da0329431035d95c7f9614a2b0de44",
+      "n_chunks": 60,
+      "spec": "25.414",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T23:08:29"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125415v180000p.pdf": {
+      "sha256": "aedf0167c5452b128a9573d47482a57cf24081acdc4f823f9c248ae6eed8880b",
+      "n_chunks": 138,
+      "spec": "25.415",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T23:09:03"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125419v180000p.pdf": {
+      "sha256": "f0f8030de5b237806642d230d9d795cb56cb57c913d6de6f545d8c77087e1e9a",
+      "n_chunks": 143,
+      "spec": "25.419",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T23:09:39"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125421v180000p.pdf": {
+      "sha256": "6fd2356aedea61c94fa8537c6872e63f7a5a1814bdec4b6a0647b278e47e410f",
+      "n_chunks": 4,
+      "spec": "25.421",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T23:09:41"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125420v180000p.pdf": {
+      "sha256": "baf3cb92caed776285bf8195477ef6d623624d3d4ce286e9db264732219e1c84",
+      "n_chunks": 48,
+      "spec": "25.420",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T23:09:55"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125422v180000p.pdf": {
+      "sha256": "ac911ea95a64674506a394b7a0beb54d96efd9049470e02c089b7f5f967c207d",
+      "n_chunks": 12,
+      "spec": "25.422",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T23:09:59"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125424v180000p.pdf": {
+      "sha256": "56f1e0d1d8c8c4a4fe8891e804be1471d1d0f5436c07495ecbb721e5bdc3f9a4",
+      "n_chunks": 19,
+      "spec": "25.424",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T23:10:06"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125425v180000p.pdf": {
+      "sha256": "5ebb2cdc0e492fe87cec0c7cafc727da4035da4ae241963eb0f19a955298e692",
+      "n_chunks": 134,
+      "spec": "25.425",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T23:27:11"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125426v180000p.pdf": {
+      "sha256": "8001ea55942bc713ec6f591d39b830d79598cd27ee68d926d6929b847b8683ae",
+      "n_chunks": 25,
+      "spec": "25.426",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T23:27:18"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125427v180000p.pdf": {
+      "sha256": "fa52b77a28fd49c8a17510920771c9f655ebdb45031f75cd88f38c98a7c3fe8c",
+      "n_chunks": 90,
+      "spec": "25.427",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T23:27:43"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125430v180000p.pdf": {
+      "sha256": "fe71b92cdb109b9ad106d9b584af3a4cbdfd5fa98077e0996b51d4787e2fa163",
+      "n_chunks": 53,
+      "spec": "25.430",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T23:27:57"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125431v180000p.pdf": {
+      "sha256": "fb2d2568637cce9a90bf9afb39009287d4262503d4869c802bf546134d3b7e27",
+      "n_chunks": 3,
+      "spec": "25.431",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T23:27:57"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125432v180000p.pdf": {
+      "sha256": "0195023d9769cf587393b7bd55d9f465dbf0033ea2350fadc54927a2bdba9ecc",
+      "n_chunks": 12,
+      "spec": "25.432",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T23:28:01"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125413v180000p.pdf": {
+      "sha256": "6c91ea13d04a0def288801f05230370fb3e46751fde9e8e0c627b64066a61425",
+      "n_chunks": 913,
+      "spec": "25.413",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T23:49:46"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125434v180000p.pdf": {
+      "sha256": "8231f901fc2d837376533a8e8c50daebb0d1168b1fb134bf9ea13d0c33c3d61f",
+      "n_chunks": 24,
+      "spec": "25.434",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-01T23:50:06"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125435v180000p.pdf": {
+      "sha256": "c7797b37ff97f74573e33517829cd998e476e4aa42d6a6eab87cc9f526e35437",
+      "n_chunks": 162,
+      "spec": "25.435",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T00:08:04"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125442v180000p.pdf": {
+      "sha256": "12c98c1856cd2f2670e2ee8a40b93b9d232a2883f6ceab08203583b44db3565d",
+      "n_chunks": 9,
+      "spec": "25.442",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T00:08:07"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125444v180000p.pdf": {
+      "sha256": "f0c7e182ec3c7b3eff4b940f60622d42f6eed7ccb2e8d91095f060399c22d35f",
+      "n_chunks": 14,
+      "spec": "25.444",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T00:08:13"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125446v180000p.pdf": {
+      "sha256": "051306d9b8fe19f3bc148e9c3c19d9afc90ecc6e81918ede9108594f6c842ffc",
+      "n_chunks": 42,
+      "spec": "25.446",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T00:08:23"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125450v180000p.pdf": {
+      "sha256": "e150d0064ddb5a77afdab018b687cd736e43ce936992a284d34ccd5f28ec7200",
+      "n_chunks": 28,
+      "spec": "25.450",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T00:08:29"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125451v180000p.pdf": {
+      "sha256": "3853c90649821ff1443ddf3694c6fd3adbf9891b293a1919d04a700c500fac8a",
+      "n_chunks": 3,
+      "spec": "25.451",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T00:08:29"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125452v180000p.pdf": {
+      "sha256": "67bf9141b56e9c5d21fa051a7868bf97ffb4c13d7fe99857d64154bf4a6b8f61",
+      "n_chunks": 7,
+      "spec": "25.452",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T00:08:32"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125453v180000p.pdf": {
+      "sha256": "27efc3f63ae3be3fa7b846a0fa71918f7243f13954b53ae716ba7afa74b412b3",
+      "n_chunks": 585,
+      "spec": "25.453",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T00:44:04"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125460v180000p.pdf": {
+      "sha256": "954fed06b3f328ed76e393ddba300b8de5a260c4588e62316b8adc963db3ebd7",
+      "n_chunks": 3,
+      "spec": "25.460",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T00:44:05"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125461v180000p.pdf": {
+      "sha256": "443b111aba2e6400298708da77df52ddeef3c2492b5f2887756968d66643e898",
+      "n_chunks": 2,
+      "spec": "25.461",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T00:44:05"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125462v180000p.pdf": {
+      "sha256": "4501c7fc5effa826f379a883eafe5309728ce21696d207a1a35e219791bbda95",
+      "n_chunks": 3,
+      "spec": "25.462",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T00:44:06"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125466v180000p.pdf": {
+      "sha256": "f036cdabc0d43c841648be04d0fcf660b58bfa21764fcd9f64446812dcc6e0a8",
+      "n_chunks": 3,
+      "spec": "25.466",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T00:44:09"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125467v180000p.pdf": {
+      "sha256": "eb034040088b56421ca31abf0fc74d4fb5850865f279204f972eaedb65162b93",
+      "n_chunks": 177,
+      "spec": "25.467",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T00:45:04"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125468v180000p.pdf": {
+      "sha256": "1ff5b698a6012abc1e90f5350815629cd27b20c686fa5c5b92cd5237a12b95a6",
+      "n_chunks": 82,
+      "spec": "25.468",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T00:45:23"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125469v180000p.pdf": {
+      "sha256": "61a0aec08b67c67c82f2ba8865ab444e99c2babcdab9677c696655a8aa9df45c",
+      "n_chunks": 167,
+      "spec": "25.469",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T00:46:03"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125470v180000p.pdf": {
+      "sha256": "806c78b27b1da78d6f424cf923a41f21d9d8d1244ae5aee838306afb2fa2086e",
+      "n_chunks": 77,
+      "spec": "25.470",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T00:46:21"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125471v180000p.pdf": {
+      "sha256": "64ab27ca13d15b1595173223093bd224eb74203530bd4fb93e690b40f766c820",
+      "n_chunks": 101,
+      "spec": "25.471",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T00:53:25"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125484v180000p.pdf": {
+      "sha256": "40638bf46774ae0c33be86989bdd02233bb15b6cf06d86904082a4c5e8d56b84",
+      "n_chunks": 32,
+      "spec": "25.484",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T01:10:02"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126071v180000p.pdf": {
+      "sha256": "d9ed59aed03f524dcaecb3853f2ea05d11ec399b7995a02e97488b6dda956a62",
+      "n_chunks": 18,
+      "spec": "26.071",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T01:10:07"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125423v180000p.pdf": {
+      "sha256": "bb020b75c06e182e0256b1ee5ee0deca1fb9d0d81fc181f26269cd7f20e67489",
+      "n_chunks": 2583,
+      "spec": "25.423",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T02:50:11"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126074v180000p.pdf": {
+      "sha256": "b488b541f33311ba4fde8a60fcd07977e2bc57d26b6ab9df1d4c88833a1d8440",
+      "n_chunks": 29,
+      "spec": "26.074",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T02:50:19"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126073v180000p.pdf": {
+      "sha256": "f8e50ed2a804aa49b8388cf99ca35763882ba03844ff1ceec292b18e2bfad0f0",
+      "n_chunks": 53,
+      "spec": "26.073",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T02:50:37"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126077v180000p.pdf": {
+      "sha256": "9211264201b1cd4e14682a2e86c819f544fab2eecbd639363ba3864cccc94096",
+      "n_chunks": 143,
+      "spec": "26.077",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T03:06:55"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126090v180000p.pdf": {
+      "sha256": "5f03a7bf5ab6383a98b253bac0b3f4bb6969eed4d586983a902af175c4dff77a",
+      "n_chunks": 117,
+      "spec": "26.090",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T03:11:43"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126091v180000p.pdf": {
+      "sha256": "876d461c8073fe02900889a12c9958f8a39856163be266adb37d71b5a974a3b4",
+      "n_chunks": 27,
+      "spec": "26.091",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T03:11:49"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126092v180000p.pdf": {
+      "sha256": "189257aa144ab3b34da6c72e6acc78b76f035a2667d0008c370a9e6c347ad788",
+      "n_chunks": 17,
+      "spec": "26.092",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T03:11:54"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126093v180000p.pdf": {
+      "sha256": "34784bea42ad42c0964207d76543c90064057b492f2b92b35a415f271b0c6360",
+      "n_chunks": 63,
+      "spec": "26.093",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T03:29:30"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126094v180000p.pdf": {
+      "sha256": "51adee4006edd2ac7ae2d57b53f0d8f3f4a32eb3a53146fa6da8a8dfb9071043",
+      "n_chunks": 46,
+      "spec": "26.094",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T03:29:44"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126101v180000p.pdf": {
+      "sha256": "e14e64b197209fef04b6d82f861327d96a2d19017b57fec4054a1c9b8a9df456",
+      "n_chunks": 48,
+      "spec": "26.101",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T03:30:01"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126102v180000p.pdf": {
+      "sha256": "6710bf8c3d8db6f79176ec67fda1f0b77c3cfe9982d6c9282b4a755b811a9290",
+      "n_chunks": 83,
+      "spec": "26.102",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T03:30:23"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126104v180100p.pdf": {
+      "sha256": "036be86ec35350e33c63335bc09f316170590e1271aabb491626b052d834c6dd",
+      "n_chunks": 50,
+      "spec": "26.104",
+      "version": "18.1.0",
+      "indexed_at": "2026-12-02T03:30:40"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126103v180000p.pdf": {
+      "sha256": "ab726fd1c06ddda5d586c6e66422fc69976c81527ec064491b436a41832608d7",
+      "n_chunks": 72,
+      "spec": "26.103",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T03:31:06"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126111v180000p.pdf": {
+      "sha256": "fc1b4c056138f6080d422aa1507e724571704968a74bd83177d6d05966ea7f18",
+      "n_chunks": 28,
+      "spec": "26.111",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T03:31:13"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126110v180000p.pdf": {
+      "sha256": "31c7ee6ca91dcf840b30d7098e54c1a6d27ac24c7a8312b753fe473ec96a5c1f",
+      "n_chunks": 33,
+      "spec": "26.110",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T03:31:21"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126113v180400p.pdf": {
+      "sha256": "bdb2bc6cf242674962e86d7a0ffef300a7332d251ff812ca194290cf8c6306bd",
+      "n_chunks": 132,
+      "spec": "26.113",
+      "version": "18.4.0",
+      "indexed_at": "2026-12-02T03:31:55"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126115v180000p.pdf": {
+      "sha256": "35900a0f511eea0696d2dd35042ae7dd186c05366f69b195ea0212daa9c509a6",
+      "n_chunks": 5,
+      "spec": "26.115",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T03:31:56"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126116v180000p.pdf": {
+      "sha256": "57d7bee9c035e2afde195e7d24ae970958b2d82d7b115518ef3a4ffe682082bd",
+      "n_chunks": 156,
+      "spec": "26.116",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T03:48:00"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125433v180000p.pdf": {
+      "sha256": "2663162b4cda53bd6889741f286805b60c5856c03dfe22d1bf09bad1c336d871",
+      "n_chunks": 2955,
+      "spec": "25.433",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T06:45:16"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126117v180500p.pdf": {
+      "sha256": "0269d86aee0cf9a27cddb26c5418e61c1d988a33e4910fabd7dffcf10d6a838a",
+      "n_chunks": 90,
+      "spec": "26.117",
+      "version": "18.5.0",
+      "indexed_at": "2026-12-02T06:45:37"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126119v180100p.pdf": {
+      "sha256": "df55c45f3347099d94b90d8df9579342019e61470dcf0990b95f03b084a1764b",
+      "n_chunks": 89,
+      "spec": "26.119",
+      "version": "18.1.0",
+      "indexed_at": "2026-12-02T06:46:06"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126130v180100p.pdf": {
+      "sha256": "49aaa654136a5369fbe76a0b3a10721c6f3eb24a7c3081092c4a9a36f8713f2d",
+      "n_chunks": 69,
+      "spec": "26.130",
+      "version": "18.1.0",
+      "indexed_at": "2026-12-02T06:46:22"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126118v180000p.pdf": {
+      "sha256": "2b2352cb75e505a2a0d0770b476b7b5adce557314e227104ccdba5699fdb15f8",
+      "n_chunks": 225,
+      "spec": "26.118",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T06:47:37"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126131v180100p.pdf": {
+      "sha256": "9184e1dfacae3364a8e6c4e24622ad67d94b5b7b59e793ab57a9a3dc7ebbd96f",
+      "n_chunks": 287,
+      "spec": "26.131",
+      "version": "18.1.0",
+      "indexed_at": "2026-12-02T07:05:10"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126139v180000p.pdf": {
+      "sha256": "f81c32b15ea4f865372d4dfcd046bf10731f795b421d4144be7609505acd3949",
+      "n_chunks": 99,
+      "spec": "26.139",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T07:05:47"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126132v180200p.pdf": {
+      "sha256": "e5edec8f2a6edcace6974c2bd5deb1c7d0b99d5fda4ab420a9426c78aff83ce1",
+      "n_chunks": 423,
+      "spec": "26.132",
+      "version": "18.2.0",
+      "indexed_at": "2026-12-02T07:07:52"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126140v180000p.pdf": {
+      "sha256": "66b159298bfa443dea236f48ec7d4b74c58c74b54958dfb51ea5301f29c5ac8e",
+      "n_chunks": 27,
+      "spec": "26.140",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T07:08:06"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126141v180000p.pdf": {
+      "sha256": "5c13dc57c5f117a82259c3109fddd83aad809e31682d64e355fd121ec4d47435",
+      "n_chunks": 27,
+      "spec": "26.141",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T07:08:28"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126143v180201p.pdf": {
+      "sha256": "6bc463a4c115b5b58b02024fe909e4f3708e4393293872a2ab4d00540e6a68e2",
+      "n_chunks": 60,
+      "spec": "26.143",
+      "version": "18.2.1",
+      "indexed_at": "2026-12-02T07:25:32"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126142v180000p.pdf": {
+      "sha256": "11374e3c97481c2ea909fec713e04d507fe701032190483ef70992ea054346e7",
+      "n_chunks": 81,
+      "spec": "26.142",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T07:25:55"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126114v181300p.pdf": {
+      "sha256": "9dbff409d24e9c66b3c4701d023211b6342e5345be0ac5bb67032fa7eccb1fd2",
+      "n_chunks": 1223,
+      "spec": "26.114",
+      "version": "18.13.0",
+      "indexed_at": "2026-12-02T08:07:32"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126171v180000p.pdf": {
+      "sha256": "626f38d2baf523609e0acd86cae688012f044994c9f77ec31c7e0ad7dc3ef71e",
+      "n_chunks": 17,
+      "spec": "26.171",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T08:07:38"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126174v180000p.pdf": {
+      "sha256": "0b8c71b7fae167165647ea95e0c33bb31a18e7ad05a453f7df3fb881b50fee60",
+      "n_chunks": 28,
+      "spec": "26.174",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T08:07:45"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126173v180000p.pdf": {
+      "sha256": "e5f271c1deab47d5755efc5ef77fa289c8b168d1525d6d26892a76fb4d120537",
+      "n_chunks": 40,
+      "spec": "26.173",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T08:08:01"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126150v180000p.pdf": {
+      "sha256": "4235dfa53831b7af1a74355cee64c142e2f29ad77be1653469561c08da35921d",
+      "n_chunks": 51,
+      "spec": "26.150",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T08:08:37"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-25/ts_125331v180000p.pdf": {
+      "sha256": "0a9f85d4b56331d6fc4f18db9377cbab7cbad245d96687d94733257b17f0fe43",
+      "n_chunks": 4870,
+      "spec": "25.331",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T13:27:33"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126177v180000p.pdf": {
+      "sha256": "00a642f08eb87f15f851bd158035b71c24e29dc970c76ee0f39d426e91c98f4e",
+      "n_chunks": 7,
+      "spec": "26.177",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T13:27:35"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126179v180000p.pdf": {
+      "sha256": "26ca1d760dfe1c207c6ac0aefdc6dc9dcc2546f888b69e200c2577fadd85e017",
+      "n_chunks": 13,
+      "spec": "26.179",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T13:27:39"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126192v180000p.pdf": {
+      "sha256": "8114a1a80b31b058ad5be8834ffb1ab1eef84835694f1994e1afda8b2d725609",
+      "n_chunks": 17,
+      "spec": "26.192",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T13:27:45"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126191v180000p.pdf": {
+      "sha256": "27c138099f25569fdca02199578042e3757134e772c8b1c76adc451b2f95fc94",
+      "n_chunks": 25,
+      "spec": "26.191",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T13:43:04"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126193v180000p.pdf": {
+      "sha256": "9245b095b7f2324ab927989db5a9400ea21d542c2ed770249c428360664a019f",
+      "n_chunks": 43,
+      "spec": "26.193",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T13:43:18"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126194v180000p.pdf": {
+      "sha256": "cfbe92d11abd8323f17d46526de9935b220c5a4b666df6ccba2512739bf915ff",
+      "n_chunks": 23,
+      "spec": "26.194",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T13:43:25"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126202v180000p.pdf": {
+      "sha256": "9e77133436d0e311e568950415c57e887fd999567c9aaeaf9a7bab06bf6e5593",
+      "n_chunks": 37,
+      "spec": "26.202",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T13:43:34"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126201v180000p.pdf": {
+      "sha256": "b543dd1707a5410dcb8de2a266d9fa48c1131befb93e0324c7aca280df1fe163",
+      "n_chunks": 58,
+      "spec": "26.201",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T13:54:36"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126204v180000p.pdf": {
+      "sha256": "c821513110221208485e94af04ad6339a57f8f3f193a719e4c00b7488448d9c0",
+      "n_chunks": 38,
+      "spec": "26.204",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T13:54:50"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126190v180000p.pdf": {
+      "sha256": "06e735e851397c6f7c74f09a6a00f6112ae4c1f26b7f71513e5edf538c591ca5",
+      "n_chunks": 129,
+      "spec": "26.190",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T13:55:36"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126231v180000p.pdf": {
+      "sha256": "7b15e3d8d981353fb20fd083a0254357948cafdd6070196b6e1e357c8d1c34ae",
+      "n_chunks": 28,
+      "spec": "26.231",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T13:55:48"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126226v180000p.pdf": {
+      "sha256": "0150974eda1d7057cc777d1067140fbef5f2b8327e7531452f698ecdad215c60",
+      "n_chunks": 45,
+      "spec": "26.226",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T13:56:04"
+    },
+    "/Users/jss/Desktop/CSE902_project/data/specs/rel18_pdfs/series-26/ts_126230v180000p.pdf": {
+      "sha256": "b13e7e4027b83abbe09ce2705525a558bb5ba3dfe30316e06b88e03783e5f2cf",
+      "n_chunks": 27,
+      "spec": "26.230",
+      "version": "18.0.0",
+      "indexed_at": "2026-12-02T13:56:15"
     }
   }
 }
