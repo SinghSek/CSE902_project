@@ -13,15 +13,31 @@ crib sheet of about 5 retrieved spec chunks about that component.
 | Stage | Module | Status |
 |---|---|---|
 | 1. Component ID: query + component table → LLM → component list | `pseudo_moe/orchestrator.py` | done (`single` and `two_hop` modes); run with local Qwen, about 25 s per query |
-| 2. Broad retrieval: query → hybrid RAG → about 100 chunks | `pseudo_moe/retrieval.py` | done; DB verified (105,805 rows), Retriever not yet run end-to-end |
-| 3. Filter: 100 chunks → about 5 per component, LLM judges by **component description, not chunk metadata** | `pseudo_moe/assigner.py` | TODO |
-| 4. Pseudo-experts: one system prompt (crib sheet) per component, run in parallel | `pseudo_moe/experts.py` | TODO |
-| 5. Aggregator: merge expert answers or return them per component; list disagreements | `pseudo_moe/aggregator.py` | TODO |
-| Evaluation: baselines (no-RAG LLM, naive RAG top-5, naive RAG with the **same chunk budget**), ablations, conflict finding | `eval/` | TODO |
+| 2. Broad retrieval: query → hybrid RAG → about 100 chunks | `pseudo_moe/retrieval.py` | done; 14 s model load, 1–4 s per query |
+| 3. Filter: 100 chunks → about 5 per component, LLM judges by **component description, not chunk metadata** | `pseudo_moe/assigner.py` | done: description-embedding pre-filter (top 10) → parallel LLM judge 0–3 → targeted fallback search if < 2 score ≥ 2 |
+| 4. Pseudo-experts: one system prompt (crib sheet) per component, run in parallel | `pseudo_moe/answering.py` | done |
+| 5. Aggregator: merge expert answers or return them per component; list disagreements | `pseudo_moe/answering.py` | done (MCQ option / open answer + disagreements) |
+| Evaluation: baselines (no-RAG, RAG-5, budget-matched RAG-25), judge, IEEE report | `eval/` | done; first full run 2026-12-02 overnight (`results/overnight`) |
 
-Planned additions for Stage 3: a fallback search per component (query + component name +
-description) when a component gets fewer than about 2 good chunks, and an optional
-embedding pre-filter before the LLM pass.
+`PseudoMoE` (`pseudo_moe/pipeline.py`) runs Stages 1–5 with models loaded once; the CLI and
+the evaluation both use it. Real questions select 1–4 components; about 85 s per question
+(Stage 3 is the most expensive part). Stages 3 and 4 run up to 4 LLM calls in parallel.
+
+## Evaluation (`eval/`)
+
+- Data: `cse902_project_QAData/` (gitignored, 638 MB; see its README). We use
+  `processed/telco_orag/3gpp_standard_rel18.jsonl` (780 TeleQnA Rel-18 MCQ, the same set as
+  `chat3gpp/teleqna_rel18.jsonl`) and `processed/deepspecs/real_world_qa.jsonl` (573 open).
+  MCQ options go only to generation, never to retrieval or the orchestrator.
+- `python eval/run_eval.py --out results/<name> --n-mcq 200 --n-open 50 --deadline 05:45`:
+  random sample (seed 902), baselines first, then Pseudo-MoE interleaved MCQ/open until the
+  deadline, then `judge.py` (pairwise win rate vs. no-RAG in both orders + 0–5 rubric, judge =
+  same Qwen), then the report. Results are appended to `results.jsonl`; rerunning resumes.
+  The cache is always off for evaluation.
+- `python eval/make_report.py results/<name>` rebuilds `report/report.pdf` (IEEEtran via
+  `tectonic` in the conda env). Numbers come from `report/generated/*.tex` macros; the prose is
+  in `report/report.tex` (copied from `eval/report_template.tex` only if missing, so hand edits survive).
+- `results/` and `report/` are gitignored.
 
 ## Layout
 
@@ -32,8 +48,8 @@ embedding pre-filter before the LLM pass.
   `component, category, description`. Categories: Network entity (104), Interface (79),
   Protocol (48), Procedure (100). The CSV is the source used in code.
 - `pseudo_moe/`: the agentic pipeline. `config.py` (settings from env vars), `llm.py`
-  (LLM interface + `ClaudeLLM` + `FakeLLM`), `components.py`, `orchestrator.py`,
-  `retrieval.py`, `trace.py`, `pipeline.py` (CLI).
+  (LLM interface, `OllamaLLM`, `ClaudeLLM`, `CachedLLM`, `FakeLLM`), `components.py`, `orchestrator.py`,
+  `retrieval.py`, `assigner.py`, `answering.py` (experts, aggregator, baseline answerer), `trace.py`, `pipeline.py`.
 - `scripts/fetch-release-pdfs/`: Rel-18 PDF downloader + scraped URL list.
 - `data/3gpp_index/`: the LanceDB index (about 1.1 GB). **Not in git** (gitignored); share it outside
   the repo. `data/specs/rel18_pdfs/` (source PDFs) is gitignored too. Never commit DB files.
@@ -75,7 +91,8 @@ Default: **local Qwen via Ollama** (`PSEUDO_MOE_BACKEND=ollama`, model `qwen3.6:
   non-interactive shells** (including Claude Code's Bash tool). There, `ollama` on PATH is still the
   old 0.18 binary (`/usr/local/bin/ollama`). Use the full path, or just talk to the server over HTTP
   as the Python client does. Check with `ollama --version` (should print 0.40.19).
-- Start the server: `ollama serve` (logs: `~/.ollama/logs/`). It is not set to start at login,
+- Start the server: `OLLAMA_NUM_PARALLEL=4 ollama serve` (logs: `~/.ollama/logs/`). Four parallel
+  slots gave 2.25× throughput on the M1 Max; Stages 3–4 and the eval rely on it. It is not set to start at login,
   so after a reboot start it again before running the pipeline. Check: `curl localhost:11434/api/version`.
   Don't launch `/Applications/Ollama.app`; it starts the old 0.18 server on the same port.
 - Context window is set explicitly (`PSEUDO_MOE_NUM_CTX`, default 32768). Ollama's default is too
