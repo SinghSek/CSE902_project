@@ -194,7 +194,11 @@ naive retrieval misleads the model (open questions). On single-component questio
 reduces to RAG over five filtered passages, and simply giving the model more passages (RAG-25) is
 slightly better there; routing single-component questions to plain RAG is a cheap improvement.
 \textbf{Judge.} Open answers are judged by the generator model itself, which may favour its own
-style; all systems share this bias, and both answer orders are judged.
+style; all systems share this bias, and both answer orders are judged. A few pairwise
+judgements failed twice because the judge repeated itself until its token limit; win rates
+therefore use the questions with both orders judged (\winNRagFive{}, \winNRagTwentyFive{} and
+\winNPmoe{} of \nOpenPaired{} for RAG-5, RAG-25 and Pseudo-MoE). One RAG-25 MCQ answer failed
+the same way and is excluded from the paired MCQ set.
 \textbf{Corpus.} The knowledge base contains 486 mostly Rel-18 documents and lacks some
 specifications (e.g.\ parts of the 33-series security specs), which caps every RAG variant.
 \textbf{Benchmark noise.} TeleQnA is largely LLM-generated and contains wrong items.

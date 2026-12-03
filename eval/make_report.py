@@ -270,6 +270,7 @@ def macros(m: dict) -> str:
         if s != "norag":
             w = m["winrate"][s]
             out += d(f"win{tag}", f"{w['rate']:.1f}" if w["n"] else "--")
+            out += d(f"winN{tag}", w["n"])
     out += d("nMcqPaired", m["mcq_paired_n"]) + d("nOpenPaired", m["open_paired_n"])
     out += d("nMcqSample", m["n_mcq_sample"]) + d("nOpenSample", m["n_open_sample"])
     out += d("nPmoe", m.get("pmoe_n", 0))
