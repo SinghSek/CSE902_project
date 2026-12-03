@@ -7,3 +7,4 @@ __pycache__/
 .DS_Store
 __MACOSX/
 /data/3gpp_index/
+/.llm_cache/

@@ -49,6 +49,10 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--release", type=int, action="append", help="Only use chunks from this release")
     ap.add_argument("--backend", choices=["ollama", "claude"], help="Override PSEUDO_MOE_BACKEND")
     ap.add_argument("--model", help="Model name for the chosen backend")
+    ap.add_argument("--cache", action="store_true",
+                    help="Dev: reuse saved LLM answers for identical prompts (never for evaluation)")
+    ap.add_argument("--dev", action="store_true", help="Dev preset: --cache and at most 5 components")
+    ap.add_argument("--max-components", type=int, help="Stage 1 cap (default 8)")
     ap.add_argument("--think", nargs="?", const="low", choices=["low", "medium", "high"],
                     help="Ollama: let Qwen reason first (default level: low; slower)")
     args = ap.parse_args(argv)
@@ -64,6 +68,12 @@ def main(argv: list[str] | None = None) -> None:
         setattr(settings, "ollama_model" if settings.llm_backend == "ollama" else "claude_model", args.model)
     if args.think:
         settings.ollama_think = args.think
+    if args.cache or args.dev:
+        settings.llm_cache = True
+    if args.dev:
+        settings.max_components = 5
+    if args.max_components:
+        settings.max_components = args.max_components
     trace = run(args.query, settings, mode=args.mode, retrieval=not args.no_retrieval)
 
     print("\nComponents:")

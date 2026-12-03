@@ -60,6 +60,7 @@ pip install -r requirements.txt
 
 python -m pytest -q tests                                 # offline, no DB, no API
 python -m pseudo_moe.pipeline "question" --no-retrieval   # Stage 1 only (needs Ollama running)
+python -m pseudo_moe.pipeline "question" --dev            # cached LLM answers, 5 components
 python -m pseudo_moe.pipeline "question" --release 18     # full Stages 1-2
 python Embeddings/Embed.py search "SUCI concealment" --db data/3gpp_index -k 5
 ```
@@ -85,6 +86,20 @@ Default: **local Qwen via Ollama** (`PSEUDO_MOE_BACKEND=ollama`, model `qwen3.6:
   (`PSEUDO_MOE_THINK=1`) over-deliberates and ran past 20k tokens without answering.
   Thinking tokens count against `num_predict`; the backend adds `think_budget` headroom.
 - Other models: `--model qwen3.8:27b`, or `PSEUDO_MOE_OLLAMA_MODEL`.
+- **Model choice (measured, Stage 1, 2 test questions):** `qwen3.6:35b` got 14/14 components at
+  10–27 s. `qwen3.5:9b` got 11/14 at 11–46 s, and `qwen3.5:4b` 7/14 at 9–28 s. The 35B is a
+  mixture-of-experts model (about 3B active per token), so smaller dense models are *not* faster. Stay
+  on the 35B. Only consider the 9B if memory gets tight (35B + embedder is about 31 GB of 64 GB).
+
+### Dev speed-ups
+
+- `--dev` = `--cache` + `--max-components 5`. Use it while building stages; **never for evaluation
+  or quality tuning.** The cap drops real components (SIDF and ARPF on the auth question).
+- `--cache` / `PSEUDO_MOE_CACHE=1`: `CachedLLM` saves each structured answer under `.llm_cache/`
+  (gitignored), keyed by backend/model/think/num_ctx + prompts + schema + max_tokens. A repeated
+  run of an unchanged stage takes ~0 s (22 s → 0.6 s on Stage 1). Editing a prompt or switching models
+  misses automatically. Clear it with `rm -rf .llm_cache`. Traces record `cached_calls`.
+- `PSEUDO_MOE_MAX_COMPONENTS` / `--max-components N` sets the Stage 1 cap on its own.
 
 Alternative: `--backend claude` (`claude-opus-5-5`; credentials from `ant auth login` or `ANTHROPIC_API_KEY`).
 

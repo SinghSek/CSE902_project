@@ -32,8 +32,12 @@ class Settings:
     claude_model: str = field(default_factory=lambda: _env("PSEUDO_MOE_CLAUDE_MODEL", "claude-opus-5-5"))
     claude_effort: str = field(default_factory=lambda: _env("PSEUDO_MOE_EFFORT", "medium"))
 
-    # Pipeline knobs (whiteboard numbers)
-    max_components: int = 8          # Stage 1 cap
+    # Dev response cache (off by default; never for evaluation runs)
+    llm_cache: bool = field(default_factory=lambda: _env("PSEUDO_MOE_CACHE", "0") == "1")
+    llm_cache_dir: Path = field(default_factory=lambda: Path(_env("PSEUDO_MOE_CACHE_DIR", str(REPO_ROOT / ".llm_cache"))))
+
+    # Pipeline knobs (whiteboard numbers). Use 5 components during development for speed.
+    max_components: int = field(default_factory=lambda: int(_env("PSEUDO_MOE_MAX_COMPONENTS", "8")))
     broad_k: int = 100               # Stage 2: chunks from naive RAG
     chunks_per_expert: int = 5       # Stage 3: crib-sheet size
     release_filter: list[int] | None = None   # e.g. [18] to avoid mixed-release duplicates

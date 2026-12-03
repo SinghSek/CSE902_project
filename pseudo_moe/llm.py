@@ -6,8 +6,11 @@ validated instance. `LLM` is the interface; `ClaudeLLM` is the default backend a
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import time
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Callable, Protocol, TypeVar
 
 from pydantic import BaseModel
@@ -23,6 +26,7 @@ class CallRecord:
     output_tokens: int = 0
     cache_read_tokens: int = 0
     seconds: float = 0.0
+    cached: bool = False
 
 
 @dataclass
@@ -32,6 +36,7 @@ class Usage:
     def totals(self) -> dict:
         return {
             "calls": len(self.calls),
+            "cached_calls": sum(c.cached for c in self.calls),
             "input_tokens": sum(c.input_tokens for c in self.calls),
             "output_tokens": sum(c.output_tokens for c in self.calls),
             "cache_read_tokens": sum(c.cache_read_tokens for c in self.calls),
@@ -142,14 +147,52 @@ class OllamaLLM:
         return schema.model_validate_json(resp.message.content)
 
 
+class CachedLLM:
+    """Dev-only disk cache around any backend: an identical request returns the saved answer
+    instantly. The key covers the backend config (`tag`), prompts, schema and max_tokens, so
+    editing a prompt or switching models misses the cache. Never use it for evaluation runs.
+    """
+
+    def __init__(self, inner: LLM, cache_dir: str | Path, tag: str):
+        self.inner = inner
+        self.dir = Path(cache_dir)
+        self.dir.mkdir(parents=True, exist_ok=True)
+        self.tag = tag
+        self.usage = inner.usage          # cached hits are recorded here too, with cached=True
+        self.hits = self.misses = 0
+
+    def _key(self, system: str, user: str, schema: type[BaseModel], max_tokens: int) -> str:
+        blob = json.dumps([self.tag, system, user, schema.model_json_schema(), max_tokens], sort_keys=True)
+        return hashlib.sha256(blob.encode()).hexdigest()
+
+    def structured(self, *, system: str, user: str, schema: type[T], stage: str,
+                   max_tokens: int = 16000) -> T:
+        path = self.dir / f"{self._key(system, user, schema, max_tokens)}.json"
+        if path.exists():
+            self.hits += 1
+            self.usage.calls.append(CallRecord(stage=stage, model=f"cache:{self.tag}", cached=True))
+            return schema.model_validate_json(json.loads(path.read_text())["output"])
+        self.misses += 1
+        out = self.inner.structured(system=system, user=user, schema=schema, stage=stage, max_tokens=max_tokens)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps({"tag": self.tag, "stage": stage, "output": out.model_dump_json()}))
+        tmp.replace(path)
+        return out
+
+
 def make_llm(settings) -> LLM:
-    """Build the backend named by settings.llm_backend ("ollama" or "claude")."""
+    """Build the backend named by settings.llm_backend ("ollama" or "claude"),
+    wrapped in the dev response cache when settings.llm_cache is on."""
     if settings.llm_backend == "ollama":
-        return OllamaLLM(settings.ollama_model, settings.ollama_host, settings.ollama_num_ctx,
-                         think=settings.ollama_think)
-    if settings.llm_backend == "claude":
-        return ClaudeLLM(settings.claude_model, settings.claude_effort)
-    raise ValueError(f"unknown llm_backend {settings.llm_backend!r}")
+        llm: LLM = OllamaLLM(settings.ollama_model, settings.ollama_host, settings.ollama_num_ctx,
+                             think=settings.ollama_think)
+        tag = f"ollama|{settings.ollama_model}|think={settings.ollama_think}|ctx={settings.ollama_num_ctx}"
+    elif settings.llm_backend == "claude":
+        llm = ClaudeLLM(settings.claude_model, settings.claude_effort)
+        tag = f"claude|{settings.claude_model}|effort={settings.claude_effort}"
+    else:
+        raise ValueError(f"unknown llm_backend {settings.llm_backend!r}")
+    return CachedLLM(llm, settings.llm_cache_dir, tag) if settings.llm_cache else llm
 
 
 class FakeLLM:
