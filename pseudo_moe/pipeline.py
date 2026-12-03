@@ -17,9 +17,14 @@ from .assigner import assign
 from .components import ComponentTable
 from .config import Settings
 from .llm import LLM, make_llm
-from .orchestrator import identify_components
+from .orchestrator import IdentifiedComponent, identify_components
 from .retrieval import Chunk, Retriever
 from .trace import Trace
+
+
+GENERALIST = IdentifiedComponent(
+    "3GPP generalist", "Fallback", "General 3GPP specification knowledge relevant to the question",
+    "Stage 1 returned no components", "low", False)
 
 
 class PseudoMoE:
@@ -43,6 +48,9 @@ class PseudoMoE:
         with trace.stage("1_components") as rec:
             comps = identify_components(q.text, self.table, self.llm, max_components=s.max_components,
                                         mode=self.mode)
+            if not comps:   # orchestrator found nothing: one generalist expert over the broad retrieval
+                comps = [GENERALIST]
+                rec["fallback_generalist"] = True
             rec["components"] = [c.to_dict() for c in comps]
 
         with trace.stage("2_broad_retrieval") as rec:

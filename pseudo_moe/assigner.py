@@ -84,7 +84,7 @@ def _chunk_matrix(chunks: list[Chunk], retriever: Retriever) -> np.ndarray:
 def prefilter(components: list[IdentifiedComponent], chunks: list[Chunk], retriever: Retriever,
               query: str, candidates: int) -> list[list[tuple[Chunk, float]]]:
     """Top `candidates` chunks per component by cosine(component description, chunk)."""
-    if not chunks:
+    if not chunks or not components:
         return [[] for _ in components]
     mat = _chunk_matrix(chunks, retriever)
     texts = [f"{c.name} ({c.category}): {c.description}. Question context: {query}" for c in components]

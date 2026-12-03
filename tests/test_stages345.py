@@ -97,3 +97,27 @@ def test_experts_and_aggregator_mcq_and_open():
     ex = run_experts(llm2, open_q, [Assignment(COMP_UDM, [], [])])
     assert ex[0]["covered"] is False and "(no passages found)" in llm2.prompts[0]["system"]
     assert aggregate(llm2, open_q, ex).answer_text == "final"
+
+
+def test_prefilter_handles_no_components_and_pipeline_uses_generalist():
+    from pseudo_moe.assigner import prefilter
+    assert prefilter([], [chunk(1, [1, 0])], FakeRetriever(), "q", 5) == []
+
+    from pseudo_moe.config import Settings
+    from pseudo_moe.orchestrator import ComponentSelection
+    from pseudo_moe.pipeline import GENERALIST, PseudoMoE
+
+    def responder(stage, system, user, schema):
+        if schema is ComponentSelection:
+            return {"components": []}
+        if schema is ChunkJudgement:
+            return {"scores": [{"index": 1, "relevance": 3}]}
+        if schema is ExpertMCQ:
+            return ExpertMCQ(covered=True, reasoning="r", answer_option=2, confidence="high")
+        return MCQAnswer(reasoning="r", answer_option=2)
+
+    pm = PseudoMoE(Settings(), llm=FakeLLM(responder), retriever=FakeRetriever())
+    pred, trace = pm.answer(MCQ, broad=[chunk(1, [0.0, 1.0]), chunk(2, [0.0, 1.0])])
+    assert trace.stages["1_components"]["fallback_generalist"] is True
+    assert trace.stages["3_assign"]["assignments"][0]["component"] == GENERALIST.name
+    assert pred.answer_index == 1
