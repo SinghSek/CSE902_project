@@ -1,44 +1,75 @@
-"""End-to-end driver. Stages 3-5 are not implemented yet (see CLAUDE.md).
+"""End-to-end pipeline (Stages 1-5) and CLI.
 
     python -m pseudo_moe.pipeline "How does the AMF select an SMF during PDU session establishment?"
-    python -m pseudo_moe.pipeline "..." --mode two_hop --no-retrieval
+    python -m pseudo_moe.pipeline "..." --no-retrieval        # Stage 1 only
+    python -m pseudo_moe.pipeline "..." --dev                 # cached LLM answers, 5 components
 """
 from __future__ import annotations
 
 import argparse
 import logging
 import os
+import time
 from dataclasses import asdict
 
+from .answering import Prediction, Question, aggregate, run_experts
+from .assigner import assign
 from .components import ComponentTable
 from .config import Settings
-from .llm import make_llm
+from .llm import LLM, make_llm
 from .orchestrator import identify_components
+from .retrieval import Chunk, Retriever
 from .trace import Trace
 
 
-def run(query: str, settings: Settings, *, mode: str = "single", retrieval: bool = True) -> Trace:
-    table = ComponentTable.load(settings.component_table)
-    llm = make_llm(settings)
-    trace = Trace(query, config={k: str(v) for k, v in asdict(settings).items()} | {"mode": mode})
+class PseudoMoE:
+    """Holds the loaded models so many questions can be answered in one process."""
 
-    with trace.stage("1_components") as rec:
-        comps = identify_components(query, table, llm, max_components=settings.max_components, mode=mode)
-        rec["components"] = [c.to_dict() for c in comps]
+    def __init__(self, settings: Settings, llm: LLM | None = None, retriever: Retriever | None = None,
+                 mode: str = "single", workers: int = 4):
+        self.s = settings
+        self.table = ComponentTable.load(settings.component_table)
+        self.llm = llm or make_llm(settings)
+        self.retriever = retriever or Retriever(settings.db_path, settings.device)
+        self.mode = mode
+        self.workers = workers
 
-    if retrieval:
-        from .retrieval import Retriever  # heavy import (torch), only when needed
+    def answer(self, q: Question, broad: list[Chunk] | None = None) -> tuple[Prediction, Trace]:
+        """Run Stages 1-5. `broad` lets a caller reuse a Stage 2 result it already has."""
+        s = self.s
+        trace = Trace(q.text, config={k: str(v) for k, v in asdict(s).items()} | {"mode": self.mode})
+        n_calls = len(self.llm.usage.calls)
+
+        with trace.stage("1_components") as rec:
+            comps = identify_components(q.text, self.table, self.llm, max_components=s.max_components,
+                                        mode=self.mode)
+            rec["components"] = [c.to_dict() for c in comps]
+
         with trace.stage("2_broad_retrieval") as rec:
-            chunks = Retriever(settings.db_path, settings.device).search(
-                query, k=settings.broad_k, release=settings.release_filter)
-            rec["chunks"] = [{"id": c.id, "citation": c.citation, "score": c.score,
-                              "matched_by": c.matched_by, "context": c.context} for c in chunks]
+            if broad is None:
+                broad = self.retriever.search(q.text, k=s.broad_k, release=s.release_filter)
+            rec["n_chunks"] = len(broad)
+            rec["top10"] = [c.brief() for c in broad[:10]]
 
-    # TODO Stage 3: assigner.assign(chunks, comps) -> ~5 chunks per component
-    # TODO Stage 4: experts.build/run per component
-    # TODO Stage 5: aggregator
-    trace.llm_usage = llm.usage.totals()
-    return trace
+        with trace.stage("3_assign") as rec:
+            assignments = assign(q.text, comps, broad, self.llm, self.retriever,
+                                 per_component=s.chunks_per_expert, release=s.release_filter,
+                                 workers=self.workers)
+            rec["assignments"] = [a.to_trace() for a in assignments]
+
+        with trace.stage("4_experts") as rec:
+            experts = run_experts(self.llm, q, assignments, workers=self.workers)
+            rec["experts"] = experts
+
+        with trace.stage("5_aggregate") as rec:
+            pred = aggregate(self.llm, q, experts)
+            rec["prediction"] = pred.to_dict()
+
+        calls = self.llm.usage.calls[n_calls:]
+        trace.llm_usage = {"calls": len(calls), "cached_calls": sum(c.cached for c in calls),
+                           "input_tokens": sum(c.input_tokens for c in calls),
+                           "output_tokens": sum(c.output_tokens for c in calls)}
+        return pred, trace
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -56,7 +87,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--think", nargs="?", const="low", choices=["low", "medium", "high"],
                     help="Ollama: let Qwen reason first (default level: low; slower)")
     args = ap.parse_args(argv)
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
+    logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
     os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
     settings = Settings()
@@ -74,17 +105,35 @@ def main(argv: list[str] | None = None) -> None:
         settings.max_components = 5
     if args.max_components:
         settings.max_components = args.max_components
-    trace = run(args.query, settings, mode=args.mode, retrieval=not args.no_retrieval)
+
+    q = Question(id="cli", text=args.query, format="open")
+    if args.no_retrieval:
+        llm = make_llm(settings)
+        trace = Trace(q.text, config={k: str(v) for k, v in asdict(settings).items()} | {"mode": args.mode})
+        with trace.stage("1_components") as rec:
+            comps = identify_components(q.text, ComponentTable.load(settings.component_table), llm,
+                                        max_components=settings.max_components, mode=args.mode)
+            rec["components"] = [c.to_dict() for c in comps]
+        trace.llm_usage = llm.usage.totals()
+    else:
+        t0 = time.perf_counter()
+        _, trace = PseudoMoE(settings, mode=args.mode).answer(q)
+        trace.stages["total_seconds"] = {"seconds": round(time.perf_counter() - t0, 1)}
 
     print("\nComponents:")
     for c in trace.stages["1_components"]["components"]:
         flag = "" if c["in_table"] else "  [not in table]"
         print(f"  - {c['name']} ({c['category']}, {c['confidence']}): {c['reason']}{flag}")
-    if "2_broad_retrieval" in trace.stages:
-        chunks = trace.stages["2_broad_retrieval"]["chunks"]
-        print(f"\nRetrieved {len(chunks)} chunks; top 5:")
-        for ch in chunks[:5]:
-            print(f"  - {ch['citation']}  {ch['context'][:100]}")
+    if "3_assign" in trace.stages:
+        print("\nCrib sheets:")
+        for a in trace.stages["3_assign"]["assignments"]:
+            fb = " (fallback search)" if a["used_fallback"] else ""
+            print(f"  - {a['component']}: {', '.join(x['citation'] for x in a['selected']) or 'none'}{fb}")
+        print("\nAnswer:\n" + trace.stages["5_aggregate"]["prediction"]["answer_text"])
+        dis = trace.stages["5_aggregate"]["prediction"]["detail"].get("disagreements")
+        if dis:
+            print("\nExpert disagreements:\n" + "\n".join(f"  - {d}" for d in dis))
+        print("\nStage times: " + ", ".join(f"{k}={v['seconds']}s" for k, v in trace.stages.items()))
     path = trace.save(settings.trace_dir)
     print(f"\nTrace: {path}")
 

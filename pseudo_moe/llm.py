@@ -127,14 +127,21 @@ class OllamaLLM:
                    max_tokens: int = 16000) -> T:
         t0 = time.perf_counter()
         num_predict = max_tokens + (self.think_budget if self.think else 0)
-        resp = self.client.chat(
-            model=self.model,
-            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-            format=schema.model_json_schema(),
-            think=self.think,
-            options={"num_ctx": self.num_ctx, "num_predict": num_predict, "temperature": self.temperature},
-            keep_alive=self.keep_alive,
-        )
+        options = {"num_ctx": self.num_ctx, "num_predict": num_predict, "temperature": self.temperature}
+        for attempt in range(2):
+            resp = self.client.chat(
+                model=self.model,
+                messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+                format=schema.model_json_schema(),
+                think=self.think,
+                options=options,
+                keep_alive=self.keep_alive,
+            )
+            if resp.done_reason != "length":
+                break
+            # Occasional runaway/looping explanations: retry once with more room and a repeat penalty.
+            num_predict *= 2
+            options = options | {"num_predict": num_predict, "repeat_penalty": 1.15}
         self.usage.calls.append(CallRecord(
             stage=stage, model=self.model,
             input_tokens=resp.prompt_eval_count or 0, output_tokens=resp.eval_count or 0,

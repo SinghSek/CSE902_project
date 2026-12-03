@@ -8,3 +8,6 @@ __pycache__/
 __MACOSX/
 /data/3gpp_index/
 /.llm_cache/
+/cse902_project_QAData/
+/results/
+/report/
