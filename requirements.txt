@@ -1,0 +1,14 @@
+# Indexing / retrieval (install torch for your platform first: https://pytorch.org)
+torch
+sentence-transformers>=3.3
+pymupdf
+pymupdf4llm
+lancedb
+pyarrow
+tqdm
+numpy
+# Pipeline
+anthropic>=2.16
+pydantic>=2
+# Dev
+pytest

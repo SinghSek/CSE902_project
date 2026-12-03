@@ -1060,32 +1060,42 @@ def _fts_query_text(q: str) -> str:
 
 
 def build_where(args) -> str | None:
+    return build_where_from(args.spec, args.release, args.clause)
+
+
+def build_where_from(spec: list[str] | None = None, release: list[int] | None = None,
+                     clause: str | None = None) -> str | None:
+    """SQL filter for the chunks table; usable without argparse (see build_where)."""
     conds = []
-    if args.spec:
-        conds.append("(" + " OR ".join(f"spec = {_sql_str(s)}" for s in args.spec) + ")")
-    if args.release:
-        conds.append("(" + " OR ".join(f"release = {int(r)}" for r in args.release) + ")")
-    if args.clause:
-        conds.append(f"clause LIKE {_sql_str(args.clause + '%')}")
+    if spec:
+        conds.append("(" + " OR ".join(f"spec = {_sql_str(s)}" for s in spec) + ")")
+    if release:
+        conds.append("(" + " OR ".join(f"release = {int(r)}" for r in release) + ")")
+    if clause:
+        conds.append(f"clause LIKE {_sql_str(clause + '%')}")
     return " AND ".join(conds) if conds else None
 
 
-def cmd_search(args) -> None:
-    db_path = Path(args.db).expanduser().resolve()
+def load_search_model(db_path: Path, device: str = "auto"):
+    """Load index metadata, the matching query embedder and the chunks table."""
     meta = load_index_meta(db_path)
     if not meta:
         raise SystemExit(f"No index metadata in {db_path}. Run `index` first.")
     preset_name = meta.get("preset", "")
     preset = PRESETS.get(preset_name) or ModelPreset(meta["model"], meta["dim"], meta.get("query_prompt", ""))
-    device = pick_device(args.device)
     dim = meta["dim"] if meta["dim"] != preset.dim else None
-    model = load_embedder(preset, device, dim, max_seq=512)
+    model = load_embedder(preset, pick_device(device), dim, max_seq=512)
     _, tbl = open_table(db_path, meta["dim"], create=False)
+    return meta, preset, model, tbl
 
-    where = build_where(args)
-    pool = max(args.k * 4, 20)
 
-    qvec = encode(model, [meta.get("query_prompt", preset.query_prompt) + args.query], 1)[0]
+def hybrid_search(tbl, model, meta: dict, preset: ModelPreset, query: str, pool: int,
+                  where: str | None = None, hybrid: bool = True) -> list[dict]:
+    """Vector + BM25 search fused with reciprocal-rank fusion.
+
+    Returns entries {"hit": row, "score": float, "via": ["vec", "fts"]}, best first.
+    """
+    qvec = encode(model, [meta.get("query_prompt", preset.query_prompt) + query], 1)[0]
     vq = _apply_metric(tbl.search(qvec, vector_column_name="vector"), "cosine").limit(pool)
     if where:
         try:
@@ -1095,23 +1105,31 @@ def cmd_search(args) -> None:
     vec_hits = vq.to_list()
 
     fts_hits = []
-    if not args.no_hybrid:
+    if hybrid:
         try:
-            fq = tbl.search(_fts_query_text(args.query), query_type="fts").limit(pool)
+            fq = tbl.search(_fts_query_text(query), query_type="fts").limit(pool)
             if where:
                 fq = fq.where(where)
             fts_hits = fq.to_list()
         except Exception as e:
             log.debug("FTS unavailable: %s", e)
 
-    # Reciprocal-rank fusion
     fused: dict[str, dict] = {}
     for hits, label in ((vec_hits, "vec"), (fts_hits, "fts")):
         for rank, h in enumerate(hits):
             e = fused.setdefault(h["id"], {"hit": h, "score": 0.0, "via": []})
             e["score"] += 1.0 / (60 + rank)
             e["via"].append(label)
-    ranked = sorted(fused.values(), key=lambda e: e["score"], reverse=True)
+    return sorted(fused.values(), key=lambda e: e["score"], reverse=True)
+
+
+def cmd_search(args) -> None:
+    db_path = Path(args.db).expanduser().resolve()
+    meta, preset, model, tbl = load_search_model(db_path, args.device)
+    device = pick_device(args.device)
+    where = build_where(args)
+    pool = max(args.k * 4, 20)
+    ranked = hybrid_search(tbl, model, meta, preset, args.query, pool, where, hybrid=not args.no_hybrid)
 
     if args.rerank and ranked:
         from sentence_transformers import CrossEncoder

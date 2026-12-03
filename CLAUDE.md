@@ -1,0 +1,78 @@
+# CLAUDE.md
+
+CSE 902 course project: **Pseudo-Mixture of Experts through Knowledge-Informed Adaptive Retrieval**,
+applied to 3GPP (5G) specifications. Builds on the DeepSpecs idea. The proposal is in
+`Project Proposal Document.pdf`.
+
+The idea: no fine-tuned experts. An orchestrator LLM picks the system components a query
+involves. Each component gets a temporary **pseudo-expert**: an LLM whose system prompt is a
+crib sheet of about 5 retrieved spec chunks about that component.
+
+## Pipeline (from the whiteboard design)
+
+| Stage | Module | Status |
+|---|---|---|
+| 1. Component ID: query + component table → LLM → component list | `pseudo_moe/orchestrator.py` | done (`single` and `two_hop` modes) |
+| 2. Broad retrieval: query → hybrid RAG → about 100 chunks | `pseudo_moe/retrieval.py` | done, not yet run against the moved DB |
+| 3. Filter: 100 chunks → about 5 per component, LLM judges by **component description, not chunk metadata** | `pseudo_moe/assigner.py` | TODO |
+| 4. Pseudo-experts: one system prompt (crib sheet) per component, run in parallel | `pseudo_moe/experts.py` | TODO |
+| 5. Aggregator: merge expert answers or return them per component; list disagreements | `pseudo_moe/aggregator.py` | TODO |
+| Evaluation: baselines (no-RAG LLM, naive RAG top-5, naive RAG with the **same chunk budget**), ablations, conflict finding | `eval/` | TODO |
+
+Planned additions for Stage 3: a fallback search per component (query + component name +
+description) when a component gets fewer than about 2 good chunks, and an optional
+embedding pre-filter before the LLM pass.
+
+## Layout
+
+- `Embeddings/Embed.py`: PDF → chunks → Qwen3 embeddings → LanceDB (+ BM25). Also the
+  `search` CLI. `load_search_model`, `hybrid_search` and `build_where_from` are the library
+  entry points that `pseudo_moe/retrieval.py` uses. Keep the CLI and the library on the same code.
+- `Component_table/3gpp_quickref.{csv,json,md}`: 331 components, columns
+  `component, category, description`. Categories: Network entity (104), Interface (79),
+  Protocol (48), Procedure (100). The CSV is the source used in code.
+- `pseudo_moe/`: the agentic pipeline. `config.py` (settings from env vars), `llm.py`
+  (LLM interface + `ClaudeLLM` + `FakeLLM`), `components.py`, `orchestrator.py`,
+  `retrieval.py`, `trace.py`, `pipeline.py` (CLI).
+- `scripts/fetch-release-pdfs/`: Rel-18 PDF downloader + scraped URL list.
+- `data/`: index and PDFs. **Large; do not commit new data files.**
+- `runs/`: JSON traces written by the pipeline (gitignored).
+
+## Index / DB
+
+- The LanceDB index is directory `3gpp_index/` with `chunks.lance/` and `index_meta.json`.
+  Model: `Qwen/Qwen3-Embedding-4B`, dim 2560. About 105.8k chunks from 486 specs.
+- **The DB location is not fixed.** Set `PSEUDO_MOE_DB=/path/to/3gpp_index`
+  (default: `data/3gpp_index`). Never hard-code paths. `source_path` in the index holds
+  the indexer's machine paths and is informational only; chunk text is stored in the DB.
+- Query embedding loads the 4B model (about 8 GB fp16). Load it once per process (`Retriever`).
+- Mixed releases: 23.501 is v16.6.0 and 23.167 is v17.2.0, alongside Rel-18 specs. Use
+  `--release` / `Settings.release_filter` or remove duplicates per spec so experts don't get conflicting versions.
+
+## Commands
+
+```bash
+conda activate cse902-project
+pip install -r requirements.txt
+
+python -m pytest -q tests                                 # offline, no DB, no API
+python -m pseudo_moe.pipeline "question" --no-retrieval   # Stage 1 only (needs LLM creds)
+PSEUDO_MOE_DB=/path/to/3gpp_index python -m pseudo_moe.pipeline "question" --release 18
+python Embeddings/Embed.py search "SUCI concealment" --db /path/to/3gpp_index -k 5
+```
+
+LLM credentials: `ant auth login`, or set `ANTHROPIC_API_KEY`. Default model is `claude-opus-5-5`
+(`PSEUDO_MOE_LLM`, `PSEUDO_MOE_EFFORT` to override).
+
+## Conventions
+
+- Every LLM call goes through `LLM.structured(system=..., user=..., schema=PydanticModel, stage=...)`.
+  It returns a validated object and records tokens and latency by stage. Write new stages
+  against the `LLM` interface and test them with `FakeLLM`. Tests must stay offline.
+- Put long, stable prompt content (component table, chunk lists) in `system` and the
+  per-query part in `user`, so prompt caching works. Keep table order stable.
+- Match LLM-produced component names to the table with `ComponentTable.resolve`; never trust raw names.
+- Every stage writes its inputs and outputs into the `Trace` (`with trace.stage("n_name") as rec:`).
+  Evaluation reads these traces.
+- The whiteboard numbers (`max_components=8`, `broad_k=100`, `chunks_per_expert=5`) live in
+  `Settings`. Treat them as experiment parameters, not constants.

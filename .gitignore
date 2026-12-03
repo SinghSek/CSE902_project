@@ -1,2 +1,9 @@
 /data/specs/rel18_pdfs/
 /data/3gpp_index/chunks.lance/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+/runs/
+.DS_Store
+__MACOSX/

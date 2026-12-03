@@ -1,0 +1,61 @@
+"""Stage 2: broad ("naive") retrieval over the LanceDB index.
+
+Wraps the hybrid search in Embeddings/Embed.py, loading the embedder once and
+returning typed Chunk objects. The DB location comes from Settings.db_path
+(env PSEUDO_MOE_DB).
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from Embeddings import Embed
+
+
+@dataclass
+class Chunk:
+    id: str
+    spec: str
+    version: str
+    release: int
+    clause: str
+    clause_title: str
+    section_path: str
+    context: str          # header prepended at embed time (spec | clause path)
+    text: str
+    source_file: str
+    page_start: int
+    page_end: int
+    score: float = 0.0
+    matched_by: list[str] = field(default_factory=list)
+
+    @property
+    def citation(self) -> str:
+        return f"TS {self.spec} v{self.version} §{self.clause}"
+
+    @classmethod
+    def from_hit(cls, entry: dict) -> "Chunk":
+        h = entry["hit"]
+        return cls(id=h["id"], spec=h["spec"], version=h["version"], release=h["release"],
+                   clause=h["clause"], clause_title=h["clause_title"], section_path=h["section_path"],
+                   context=h["context"], text=h["text"], source_file=h["source_file"],
+                   page_start=h["page_start"], page_end=h["page_end"],
+                   score=entry["score"], matched_by=list(entry["via"]))
+
+
+class Retriever:
+    def __init__(self, db_path: str | Path, device: str = "auto"):
+        self.db_path = Path(db_path).expanduser().resolve()
+        if not (self.db_path / Embed.META_FILE).exists():
+            raise FileNotFoundError(
+                f"No index at {self.db_path} (missing {Embed.META_FILE}). "
+                "Set PSEUDO_MOE_DB to the directory holding chunks.lance/ and index_meta.json.")
+        self.meta, self.preset, self.model, self.tbl = Embed.load_search_model(self.db_path, device)
+
+    def search(self, query: str, k: int = 100, *, spec: list[str] | None = None,
+               release: list[int] | None = None, clause: str | None = None,
+               hybrid: bool = True) -> list[Chunk]:
+        where = Embed.build_where_from(spec, release, clause)
+        ranked = Embed.hybrid_search(self.tbl, self.model, self.meta, self.preset, query,
+                                     pool=max(k * 2, 20), where=where, hybrid=hybrid)
+        return [Chunk.from_hit(e) for e in ranked[:k]]
