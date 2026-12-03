@@ -192,6 +192,9 @@ def main() -> None:
     ap.add_argument("--skip-pmoe", action="store_true")
     ap.add_argument("--no-judge", action="store_true")
     ap.add_argument("--no-report", action="store_true")
+    ap.add_argument("--retry-errors-only", action="store_true",
+                    help="Pseudo-MoE: only redo questions whose earlier attempt failed (baselines always "
+                         "redo only missing/failed pairs)")
     args = ap.parse_args()
 
     out = Path(args.out)
@@ -232,9 +235,15 @@ def main() -> None:
         log.info("baselines done in %.1f min", (time.time() - t0) / 60)
     if not args.skip_pmoe:
         pmoe = PseudoMoE(settings, llm=llm, retriever=retriever, workers=args.workers)
-        run_pmoe(order, pmoe, store, broad_cache, deadline, out)
+        pm_order = order
+        if args.retry_errors_only:
+            tried = {json.loads(l)["qid"] for l in (out / "results.jsonl").open()
+                     if '"pmoe"' in l and json.loads(l)["system"] == "pmoe"}
+            pm_order = [q for q in order if q.id in tried]
+        run_pmoe(pm_order, pmoe, store, broad_cache, deadline, out)
         log.info("Pseudo-MoE phase finished")
-    (out / "llm_usage.json").write_text(json.dumps(llm.usage.totals(), indent=2))
+    usage_file = out / ("llm_usage_retry.json" if args.retry_errors_only else "llm_usage.json")
+    usage_file.write_text(json.dumps(llm.usage.totals(), indent=2))
 
     if not args.no_judge:
         from judge import run_judging

@@ -136,6 +136,19 @@ def compute(out: Path) -> dict:
         vals = [rub[s][q] for q in open_paired if q in rub[s]]
         m["rubric"][s] = {"n": len(vals), "mean": statistics.mean(vals) if vals else float("nan"),
                           "ci": bootstrap_ci([float(v) for v in vals])}
+    # paired rubric differences (bootstrap over questions scored for both systems)
+    m["rubric_diff"] = {}
+    for a, b in [("rag5", "norag"), ("rag25", "norag"), ("pmoe", "norag"), ("pmoe", "rag5"), ("pmoe", "rag25")]:
+        d = [float(rub[a][q] - rub[b][q]) for q in open_paired if q in rub[a] and q in rub[b]]
+        m["rubric_diff"][f"{a}-{b}"] = {"n": len(d), "mean": statistics.mean(d) if d else float("nan"),
+                                        "ci": bootstrap_ci(d)}
+
+    # MCQ accuracy by number of components Stage 1 selected (single vs. multi-component questions)
+    m["by_ncomp"] = {}
+    for label, test in [("single", lambda k: k == 1), ("multi", lambda k: k >= 2)]:
+        ids = [q for q in paired if test(len(res[(q, "pmoe")]["components"]))]
+        m["by_ncomp"][label] = {"n": len(ids), **{s: (sum(res[(q, s)]["correct"] for q in ids) / len(ids)
+                                                      if ids else float("nan")) for s in ORDER}}
 
     # Pseudo-MoE pipeline statistics
     pm = [res[(q, "pmoe")] for q in sample["order"] if (q, "pmoe") in res]
@@ -179,11 +192,11 @@ def figures(m: dict, fig_dir: Path) -> list[str]:
         lo = [100 * (m["mcq"][s]["acc_paired"] - m["mcq"][s]["ci_paired"][0]) for s in ORDER]
         hi = [100 * (m["mcq"][s]["ci_paired"][1] - m["mcq"][s]["acc_paired"]) for s in ORDER]
         ax.bar(xs, acc, yerr=[lo, hi], capsize=3, color=[colors[s] for s in ORDER], width=0.62)
-        for x, a in zip(xs, acc):
-            ax.text(x, a + 1.5, f"{a:.1f}", ha="center", va="bottom", fontsize=7)
+        for x, a, h in zip(xs, acc, hi):     # label above the CI whisker so they don't overlap
+            ax.text(x, a + h + 1.5, f"{a:.1f}", ha="center", va="bottom", fontsize=7)
         ax.set_xticks(list(xs), [SYS_SHORT[s] for s in ORDER])
         ax.set_ylabel("Accuracy (%)")
-        ax.set_ylim(0, 105)
+        ax.set_ylim(0, 108)
         ax.set_title(f"TeleQnA Rel-18 (n={m['mcq_paired_n']}, 95% Wilson CI)", fontsize=8)
         fig.tight_layout()
         fig.savefig(fig_dir / "mcq_accuracy.pdf")
@@ -198,8 +211,8 @@ def figures(m: dict, fig_dir: Path) -> list[str]:
         hi = [m["winrate"][s]["ci"][1] - m["winrate"][s]["rate"] for s in ss]
         ax.barh(range(3), rate, xerr=[lo, hi], capsize=3, color=[colors[s] for s in ss], height=0.6)
         ax.axvline(50, color="black", lw=0.8, ls="--")
-        for y, r in enumerate(rate):
-            ax.text(min(r + 2, 98), y, f"{r:.1f}", va="center", fontsize=7)
+        for y, (r, h) in enumerate(zip(rate, hi)):   # label right of the CI whisker
+            ax.text(min(r + h + 2, 92), y, f"{r:.1f}", va="center", fontsize=7)
         ax.set_yticks(range(3), [SYS_SHORT[s] for s in ss])
         ax.set_xlim(0, 100)
         ax.set_xlabel("Win rate vs. No-RAG (%)")
@@ -268,6 +281,23 @@ def macros(m: dict) -> str:
         out += d("majAcc", pct(m["votes"]["majority_acc"])) + d("aggAcc", pct(m["votes"]["aggregator_acc"]))
         out += d("unanFrac", pct(m["votes"]["unanimous_frac"]))
         out += d("disagreeFrac", pct(m.get("disagreement_frac", float("nan"))))
+    tags = {"norag": "NoRag", "rag5": "RagFive", "rag25": "RagTwentyFive", "pmoe": "Pmoe"}
+    for key, x in m.get("rubric_diff", {}).items():
+        a, b = key.split("-")
+        name = f"rd{tags[a]}{tags[b]}"
+        out += d(name, f"${x['mean']:+.2f}$" if x["n"] else "--")
+        out += d(name + "CI", f"$[{x['ci'][0]:+.2f}, {x['ci'][1]:+.2f}]$" if x["n"] else "--")
+    for label, tag in [("single", "Single"), ("multi", "Multi")]:
+        x = m.get("by_ncomp", {}).get(label)
+        if x:
+            out += d(f"n{tag}", x["n"])
+            for s in ORDER:
+                out += d(f"acc{tag}{tags[s]}", pct(x[s]))
+    for s, tag in [("norag", "NoRag"), ("rag5", "RagFive"), ("rag25", "RagTwentyFive")]:
+        mc = m["mcnemar"].get(s)
+        if mc:   # McNemar Pseudo-MoE vs. baseline: p-value and discordant counts
+            out += d(f"p{tag}", fmt_p(mc["p"])) + d(f"pmoeOnly{tag}", mc["pmoe_only"])
+            out += d(f"baseOnly{tag}", mc["base_only"])
     for s in ["norag", "rag5", "rag25"]:
         out += d(f"sec{ {'norag': 'NoRag', 'rag5': 'RagFive', 'rag25': 'RagTwentyFive'}[s] }",
                  f"{m['baseline_seconds'][s]:.1f}")
