@@ -137,11 +137,13 @@ class OllamaLLM:
                 options=options,
                 keep_alive=self.keep_alive,
             )
-            if resp.done_reason != "length":
+            if resp.done_reason != "length" or attempt == 1:
                 break
-            # Occasional runaway/looping explanations: retry once with more room and a repeat penalty.
+            # Occasional runaway/looping explanations: retry once with more room, a repeat penalty
+            # and some sampling temperature (greedy decoding tends to re-enter the same loop).
             num_predict *= 2
-            options = options | {"num_predict": num_predict, "repeat_penalty": 1.15}
+            options = options | {"num_predict": num_predict, "repeat_penalty": 1.15,
+                                 "temperature": max(self.temperature, 0.6)}
         self.usage.calls.append(CallRecord(
             stage=stage, model=self.model,
             input_tokens=resp.prompt_eval_count or 0, output_tokens=resp.eval_count or 0,
