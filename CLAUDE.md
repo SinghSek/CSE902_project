@@ -13,7 +13,7 @@ crib sheet of about 5 retrieved spec chunks about that component.
 | Stage | Module | Status |
 |---|---|---|
 | 1. Component ID: query + component table → LLM → component list | `pseudo_moe/orchestrator.py` | done (`single` and `two_hop` modes) |
-| 2. Broad retrieval: query → hybrid RAG → about 100 chunks | `pseudo_moe/retrieval.py` | done, not yet run against the moved DB |
+| 2. Broad retrieval: query → hybrid RAG → about 100 chunks | `pseudo_moe/retrieval.py` | done; DB verified (105,805 rows), Retriever not yet run end-to-end |
 | 3. Filter: 100 chunks → about 5 per component, LLM judges by **component description, not chunk metadata** | `pseudo_moe/assigner.py` | TODO |
 | 4. Pseudo-experts: one system prompt (crib sheet) per component, run in parallel | `pseudo_moe/experts.py` | TODO |
 | 5. Aggregator: merge expert answers or return them per component; list disagreements | `pseudo_moe/aggregator.py` | TODO |
@@ -35,18 +35,21 @@ embedding pre-filter before the LLM pass.
   (LLM interface + `ClaudeLLM` + `FakeLLM`), `components.py`, `orchestrator.py`,
   `retrieval.py`, `trace.py`, `pipeline.py` (CLI).
 - `scripts/fetch-release-pdfs/`: Rel-18 PDF downloader + scraped URL list.
-- `data/`: index and PDFs. **Large; do not commit new data files.**
+- `data/3gpp_index/`: the LanceDB index (about 1.1 GB). **Not in git** (gitignored); share it outside
+  the repo. `data/specs/rel18_pdfs/` (source PDFs) is gitignored too. Never commit DB files.
 - `runs/`: JSON traces written by the pipeline (gitignored).
 
 ## Index / DB
 
 - The LanceDB index is directory `3gpp_index/` with `chunks.lance/` and `index_meta.json`.
   Model: `Qwen/Qwen3-Embedding-4B`, dim 2560. About 105.8k chunks from 486 specs.
-- **The DB location is not fixed.** Set `PSEUDO_MOE_DB=/path/to/3gpp_index`
-  (default: `data/3gpp_index`). Never hard-code paths. `source_path` in the index holds
+- Default location is `data/3gpp_index` (local, untracked). Override with `PSEUDO_MOE_DB=/path/to/3gpp_index`
+  for a copy elsewhere. Never hard-code paths.
+- LanceDB warns about 486 small fragments; `optimize()` would compact them but rewrites the data files.
+- `source_path` in the index holds
   the indexer's machine paths and is informational only; chunk text is stored in the DB.
 - Query embedding loads the 4B model (about 8 GB fp16). Load it once per process (`Retriever`).
-- Mixed releases: 23.501 is v16.6.0 and 23.167 is v17.2.0, alongside Rel-18 specs. Use
+- Duplicate releases: 23.501 is indexed as v16.6.0 **and** v18.12.0, and 23.167 as v17.2.0 **and** v18.2.0. Use
   `--release` / `Settings.release_filter` or remove duplicates per spec so experts don't get conflicting versions.
 
 ## Commands
@@ -57,8 +60,8 @@ pip install -r requirements.txt
 
 python -m pytest -q tests                                 # offline, no DB, no API
 python -m pseudo_moe.pipeline "question" --no-retrieval   # Stage 1 only (needs LLM creds)
-PSEUDO_MOE_DB=/path/to/3gpp_index python -m pseudo_moe.pipeline "question" --release 18
-python Embeddings/Embed.py search "SUCI concealment" --db /path/to/3gpp_index -k 5
+python -m pseudo_moe.pipeline "question" --release 18     # full Stages 1-2
+python Embeddings/Embed.py search "SUCI concealment" --db data/3gpp_index -k 5
 ```
 
 LLM credentials: `ant auth login`, or set `ANTHROPIC_API_KEY`. Default model is `claude-opus-5-5`
