@@ -96,6 +96,62 @@ class ClaudeLLM:
         return resp.parsed_output
 
 
+class OllamaLLM:
+    """Local model served by Ollama (default: Qwen). Structured output via Ollama's
+    JSON-schema `format`, validated again with Pydantic.
+
+    num_ctx matters: Ollama's default context is small, and the Stage 1 prompt holds
+    the full 331-row component table (~10k tokens). Set it well above the prompt size.
+    """
+
+    def __init__(self, model: str = "qwen3.6:35b", host: str | None = None, num_ctx: int = 32768,
+                 think: bool | str = False, temperature: float = 0.0, keep_alive: str = "30m",
+                 think_budget: int = 16000):
+        import ollama
+        self.client = ollama.Client(host=host)
+        self.model = model
+        self.num_ctx = num_ctx
+        self.think = think            # False, True, or "low" / "medium" / "high"
+        # Greedy decoding makes Qwen's reasoning repetitive; use Qwen's recommended 0.6 when thinking.
+        self.temperature = 0.6 if think else temperature
+        self.keep_alive = keep_alive
+        self.think_budget = think_budget  # extra num_predict room: reasoning tokens count against it
+        self.usage = Usage()
+
+    def structured(self, *, system: str, user: str, schema: type[T], stage: str,
+                   max_tokens: int = 16000) -> T:
+        t0 = time.perf_counter()
+        num_predict = max_tokens + (self.think_budget if self.think else 0)
+        resp = self.client.chat(
+            model=self.model,
+            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+            format=schema.model_json_schema(),
+            think=self.think,
+            options={"num_ctx": self.num_ctx, "num_predict": num_predict, "temperature": self.temperature},
+            keep_alive=self.keep_alive,
+        )
+        self.usage.calls.append(CallRecord(
+            stage=stage, model=self.model,
+            input_tokens=resp.prompt_eval_count or 0, output_tokens=resp.eval_count or 0,
+            seconds=time.perf_counter() - t0,
+        ))
+        if (resp.prompt_eval_count or 0) >= self.num_ctx:
+            raise RuntimeError(f"{stage}: prompt filled the {self.num_ctx}-token context; raise num_ctx")
+        if resp.done_reason == "length":
+            raise RuntimeError(f"{stage}: output truncated at num_predict={num_predict}")
+        return schema.model_validate_json(resp.message.content)
+
+
+def make_llm(settings) -> LLM:
+    """Build the backend named by settings.llm_backend ("ollama" or "claude")."""
+    if settings.llm_backend == "ollama":
+        return OllamaLLM(settings.ollama_model, settings.ollama_host, settings.ollama_num_ctx,
+                         think=settings.ollama_think)
+    if settings.llm_backend == "claude":
+        return ClaudeLLM(settings.claude_model, settings.claude_effort)
+    raise ValueError(f"unknown llm_backend {settings.llm_backend!r}")
+
+
 class FakeLLM:
     """Test double: `responder(stage, system, user, schema)` returns the schema instance."""
 

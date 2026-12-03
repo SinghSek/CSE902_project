@@ -12,7 +12,7 @@ crib sheet of about 5 retrieved spec chunks about that component.
 
 | Stage | Module | Status |
 |---|---|---|
-| 1. Component ID: query + component table → LLM → component list | `pseudo_moe/orchestrator.py` | done (`single` and `two_hop` modes) |
+| 1. Component ID: query + component table → LLM → component list | `pseudo_moe/orchestrator.py` | done (`single` and `two_hop` modes); run with local Qwen, about 25 s per query |
 | 2. Broad retrieval: query → hybrid RAG → about 100 chunks | `pseudo_moe/retrieval.py` | done; DB verified (105,805 rows), Retriever not yet run end-to-end |
 | 3. Filter: 100 chunks → about 5 per component, LLM judges by **component description, not chunk metadata** | `pseudo_moe/assigner.py` | TODO |
 | 4. Pseudo-experts: one system prompt (crib sheet) per component, run in parallel | `pseudo_moe/experts.py` | TODO |
@@ -59,13 +59,27 @@ conda activate cse902-project
 pip install -r requirements.txt
 
 python -m pytest -q tests                                 # offline, no DB, no API
-python -m pseudo_moe.pipeline "question" --no-retrieval   # Stage 1 only (needs LLM creds)
+python -m pseudo_moe.pipeline "question" --no-retrieval   # Stage 1 only (needs Ollama running)
 python -m pseudo_moe.pipeline "question" --release 18     # full Stages 1-2
 python Embeddings/Embed.py search "SUCI concealment" --db data/3gpp_index -k 5
 ```
 
-LLM credentials: `ant auth login`, or set `ANTHROPIC_API_KEY`. Default model is `claude-opus-5-5`
-(`PSEUDO_MOE_LLM`, `PSEUDO_MOE_EFFORT` to override).
+### LLM backend
+
+Default: **local Qwen via Ollama** (`PSEUDO_MOE_BACKEND=ollama`, model `qwen3.6:35b`).
+- Needs Ollama **>= 0.40** (0.18 can't pull qwen3.6). The `/Applications` copy on the shared Mac is
+  0.18 and root-owned, so 0.40.19 runs from `~/Applications/Ollama.app`:
+  `~/Applications/Ollama.app/Contents/Resources/ollama serve` (logs: `~/.ollama/logs/`).
+- Context window is set explicitly (`PSEUDO_MOE_NUM_CTX`, default 32768). Ollama's default is too
+  small for the full component table, and an overflow is silently truncated (the backend raises if it fills up).
+- Thinking is **off by default**. `--think [low|medium|high]` / `PSEUDO_MOE_THINK=low` turns it on.
+  Measured on Stage 1 (M1 Max, warm model): off takes about 25 s and was correct on the test
+  questions after the "include named components" rule. `low` takes about 50 s. Plain on
+  (`PSEUDO_MOE_THINK=1`) over-deliberates and ran past 20k tokens without answering.
+  Thinking tokens count against `num_predict`; the backend adds `think_budget` headroom.
+- Other models: `--model qwen3.8:27b`, or `PSEUDO_MOE_OLLAMA_MODEL`.
+
+Alternative: `--backend claude` (`claude-opus-5-5`; credentials from `ant auth login` or `ANTHROPIC_API_KEY`).
 
 ## Conventions
 

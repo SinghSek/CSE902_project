@@ -61,6 +61,8 @@ consulted to answer it fully. Each chosen component becomes a dedicated expert t
 reads spec passages about that component only.
 
 Rules:
+- Always include every component the question names or directly asks about. If it
+  asks "which interface/protocol/procedure ...", include the one that answers it.
 - Choose the smallest set that covers the question; at most {max_components}.
   Include components the question does not name but that a 3GPP engineer would
   know take part (e.g. AUSF and UDM for a question about 5G authentication).

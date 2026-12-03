@@ -12,14 +12,14 @@ from dataclasses import asdict
 
 from .components import ComponentTable
 from .config import Settings
-from .llm import ClaudeLLM
+from .llm import make_llm
 from .orchestrator import identify_components
 from .trace import Trace
 
 
 def run(query: str, settings: Settings, *, mode: str = "single", retrieval: bool = True) -> Trace:
     table = ComponentTable.load(settings.component_table)
-    llm = ClaudeLLM(settings.llm_model, settings.llm_effort)
+    llm = make_llm(settings)
     trace = Trace(query, config={k: str(v) for k, v in asdict(settings).items()} | {"mode": mode})
 
     with trace.stage("1_components") as rec:
@@ -47,6 +47,10 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--mode", choices=["single", "two_hop"], default="single")
     ap.add_argument("--no-retrieval", action="store_true", help="Run Stage 1 only (no DB needed)")
     ap.add_argument("--release", type=int, action="append", help="Only use chunks from this release")
+    ap.add_argument("--backend", choices=["ollama", "claude"], help="Override PSEUDO_MOE_BACKEND")
+    ap.add_argument("--model", help="Model name for the chosen backend")
+    ap.add_argument("--think", nargs="?", const="low", choices=["low", "medium", "high"],
+                    help="Ollama: let Qwen reason first (default level: low; slower)")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
     os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
@@ -54,6 +58,12 @@ def main(argv: list[str] | None = None) -> None:
     settings = Settings()
     if args.release:
         settings.release_filter = args.release
+    if args.backend:
+        settings.llm_backend = args.backend
+    if args.model:
+        setattr(settings, "ollama_model" if settings.llm_backend == "ollama" else "claude_model", args.model)
+    if args.think:
+        settings.ollama_think = args.think
     trace = run(args.query, settings, mode=args.mode, retrieval=not args.no_retrieval)
 
     print("\nComponents:")
