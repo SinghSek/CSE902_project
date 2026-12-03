@@ -68,8 +68,15 @@ python Embeddings/Embed.py search "SUCI concealment" --db data/3gpp_index -k 5
 
 Default: **local Qwen via Ollama** (`PSEUDO_MOE_BACKEND=ollama`, model `qwen3.6:35b`).
 - Needs Ollama **>= 0.40** (0.18 can't pull qwen3.6). The `/Applications` copy on the shared Mac is
-  0.18 and root-owned, so 0.40.19 runs from `~/Applications/Ollama.app`:
-  `~/Applications/Ollama.app/Contents/Resources/ollama serve` (logs: `~/.ollama/logs/`).
+  0.18 and owned by another account, so 0.40.19 runs from `~/Applications/Ollama.app`.
+- `~/.zshrc` has `alias ollama="$HOME/Applications/Ollama.app/Contents/Resources/ollama"`, so
+  `ollama` in an interactive terminal is the new version. **Aliases don't apply in scripts or
+  non-interactive shells** (including Claude Code's Bash tool). There, `ollama` on PATH is still the
+  old 0.18 binary (`/usr/local/bin/ollama`). Use the full path, or just talk to the server over HTTP
+  as the Python client does. Check with `ollama --version` (should print 0.40.19).
+- Start the server: `ollama serve` (logs: `~/.ollama/logs/`). It is not set to start at login,
+  so after a reboot start it again before running the pipeline. Check: `curl localhost:11434/api/version`.
+  Don't launch `/Applications/Ollama.app`; it starts the old 0.18 server on the same port.
 - Context window is set explicitly (`PSEUDO_MOE_NUM_CTX`, default 32768). Ollama's default is too
   small for the full component table, and an overflow is silently truncated (the backend raises if it fills up).
 - Thinking is **off by default**. `--think [low|medium|high]` / `PSEUDO_MOE_THINK=low` turns it on.
