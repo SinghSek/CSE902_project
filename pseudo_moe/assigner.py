@@ -23,11 +23,13 @@ from .llm import LLM
 from .orchestrator import IdentifiedComponent
 from .retrieval import Chunk, Retriever
 
+# Embedding instruction for component descriptions
 COMPONENT_INSTRUCTION = ("Given a 3GPP system component and its description, retrieve specification "
                          "passages that specify this component's behaviour")
 MAX_CHARS_PER_CHUNK = 1500   # bound prompt size; chunks are <=512 tokens anyway
 
 
+# LLM judge output schema
 class ChunkScore(BaseModel):
     index: int = Field(description="Candidate number as shown, e.g. 3 for [3]")
     relevance: int = Field(description="0 = unrelated, 1 = mentions it, 2 = useful, 3 = directly answers for this component")
@@ -37,6 +39,7 @@ class ChunkJudgement(BaseModel):
     scores: list[ChunkScore]
 
 
+# Judge prompt (fixed, so it is cached)
 JUDGE_SYSTEM = """You select specification passages for a domain expert.
 The expert is responsible for exactly one 3GPP system component and will answer one
 question using only the passages you select. Score every candidate passage:
@@ -47,6 +50,7 @@ question using only the passages you select. Score every candidate passage:
 Judge by the component's description and the passage content. Return a score for every candidate."""
 
 
+# Stage 3 result for one component
 @dataclass
 class Assignment:
     component: IdentifiedComponent
@@ -62,6 +66,7 @@ class Assignment:
                 "candidates": self.candidates}
 
 
+# Numbered candidate list for the judge prompt
 def _render_candidates(chunks: list[Chunk]) -> str:
     parts = []
     for i, c in enumerate(chunks, 1):
@@ -70,6 +75,7 @@ def _render_candidates(chunks: list[Chunk]) -> str:
     return "\n\n".join(parts)
 
 
+# Chunk embeddings as a matrix, embedding any that lack a stored vector
 def _chunk_matrix(chunks: list[Chunk], retriever: Retriever) -> np.ndarray:
     missing = [i for i, c in enumerate(chunks) if c.vector is None]
     if missing:   # FTS-only rows may lack vectors: embed their stored text document-side
@@ -86,11 +92,13 @@ def prefilter(components: list[IdentifiedComponent], chunks: list[Chunk], retrie
     """Top `candidates` chunks per component by cosine(component description, chunk)."""
     if not chunks or not components:
         return [[] for _ in components]
+    # Cosine of each component description against every chunk
     mat = _chunk_matrix(chunks, retriever)
     texts = [f"{c.name} ({c.category}): {c.description}. Question context: {query}" for c in components]
     qv = retriever.embed_queries(texts, COMPONENT_INSTRUCTION)
     sims = qv @ mat.T
     out = []
+    # Top candidates per component
     for row in sims:
         order = np.argsort(-row)[:candidates]
         out.append([(chunks[j], float(row[j])) for j in order])
@@ -98,12 +106,14 @@ def prefilter(components: list[IdentifiedComponent], chunks: list[Chunk], retrie
 
 
 def judge(llm: LLM, query: str, comp: IdentifiedComponent, cands: list[Chunk]) -> list[int]:
+    # Ask the LLM to score each candidate
     if not cands:
         return []
     user = (f"Component: {comp.name} ({comp.category}): {comp.description}\n"
             f"Question: {query}\n\nCandidate passages:\n\n{_render_candidates(cands)}")
     res = llm.structured(system=JUDGE_SYSTEM, user=user, schema=ChunkJudgement,
                          stage="assigner.judge", max_tokens=1500)
+    # Map scores back to candidates; ignore bad indices, clamp to 0-3
     scores = [0] * len(cands)
     for s in res.scores:
         if 1 <= s.index <= len(cands):
@@ -114,14 +124,17 @@ def judge(llm: LLM, query: str, comp: IdentifiedComponent, cands: list[Chunk]) -
 def assign(query: str, components: list[IdentifiedComponent], chunks: list[Chunk], llm: LLM,
            retriever: Retriever, *, per_component: int = 5, candidates: int = 10, min_good: int = 2,
            release: list[int] | None = None, workers: int = 4) -> list[Assignment]:
+    # Pre-filter all components in one embedding call
     pre = prefilter(components, chunks, retriever, query, candidates)
 
+    # Per component: judge, maybe fall back, keep the best
     def work(i: int) -> Assignment:
         comp = components[i]
         cands = [c for c, _ in pre[i]]
         sims = {c.id: s for c, s in pre[i]}
         scores = judge(llm, query, comp, cands)
         used_fb = False
+        # Fallback: targeted search when too few good candidates
         if sum(s >= 2 for s in scores) < min_good:
             seen = {c.id for c in cands}
             extra = [c for c in retriever.search(f"{comp.name}: {comp.description}. {query}", k=candidates,
@@ -130,6 +143,7 @@ def assign(query: str, components: list[IdentifiedComponent], chunks: list[Chunk
                 used_fb = True
                 scores += judge(llm, query, comp, extra)
                 cands += extra
+        # Rank by score, then cosine; keep up to per_component with score >= 1
         ranked = sorted(range(len(cands)), key=lambda j: (-scores[j], -sims.get(cands[j].id, 0.0)))
         keep = [j for j in ranked if scores[j] >= 1][:per_component]
         return Assignment(
@@ -138,5 +152,6 @@ def assign(query: str, components: list[IdentifiedComponent], chunks: list[Chunk
             candidates=[{"citation": c.citation, "relevance": s, "cosine": round(sims.get(c.id, 0.0), 4)}
                         for c, s in zip(cands, scores)])
 
+    # Components run in parallel
     with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
         return list(ex.map(work, range(len(components))))

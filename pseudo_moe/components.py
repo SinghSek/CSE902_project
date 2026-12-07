@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
+# One table row
 @dataclass(frozen=True)
 class Component:
     name: str
@@ -27,13 +28,16 @@ def _norm(s: str) -> str:
     return re.sub(r"[\s\-_/]+", "", s).lower()
 
 
+# The full table, with name lookup
 class ComponentTable:
     def __init__(self, components: list[Component]):
         self.components = components
+        # Index by normalised name; first row wins on duplicates
         self._by_norm: dict[str, Component] = {}
         for c in components:
             self._by_norm.setdefault(_norm(c.name), c)
 
+    # Read the CSV, skipping rows without a name
     @classmethod
     def load(cls, path: str | Path) -> "ComponentTable":
         with open(path, newline="", encoding="utf-8") as f:
@@ -58,8 +62,10 @@ class ComponentTable:
 
     def resolve(self, name: str, cutoff: float = 0.85) -> Component | None:
         """Map an LLM-produced name onto a table row (exact, normalised, then fuzzy)."""
+        # Exact/normalised match first
         key = _norm(name)
         if key in self._by_norm:
             return self._by_norm[key]
+        # Then fuzzy match
         match = difflib.get_close_matches(key, list(self._by_norm), n=1, cutoff=cutoff)
         return self._by_norm[match[0]] if match else None

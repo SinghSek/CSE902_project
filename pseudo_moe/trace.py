@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 
+# One query's record: config, per-stage inputs/outputs, LLM usage
 @dataclass
 class Trace:
     query: str
@@ -21,6 +22,7 @@ class Trace:
     llm_usage: dict = field(default_factory=dict)
     started: str = field(default_factory=lambda: datetime.now().isoformat(timespec="seconds"))
 
+    # Time a stage and store whatever the block puts in rec
     @contextmanager
     def stage(self, name: str):
         rec: dict[str, Any] = {}
@@ -31,6 +33,7 @@ class Trace:
             rec["seconds"] = round(time.perf_counter() - t0, 3)
             self.stages[name] = rec
 
+    # Write as results/<name>/trace_<timestamp>.json
     def save(self, out_dir: Path) -> Path:
         out_dir.mkdir(parents=True, exist_ok=True)
         path = out_dir / f"trace_{datetime.now():%Y%m%d_%H%M%S}.json"

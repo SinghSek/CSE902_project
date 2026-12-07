@@ -5,6 +5,7 @@ from pseudo_moe.config import Settings
 from pseudo_moe.llm import CachedLLM, FakeLLM, OllamaLLM, make_llm
 
 
+# Two schemas that differ, to test schema-keyed caching
 class A(BaseModel):
     x: int
 
@@ -14,6 +15,7 @@ class B(BaseModel):
     y: str = ""
 
 
+# FakeLLM that returns its call count, plus the counter
 def _counter():
     n = {"calls": 0}
 
@@ -24,6 +26,7 @@ def _counter():
 
 
 def test_identical_request_is_served_from_disk(tmp_path):
+    # Second identical call is a hit
     inner, n = _counter()
     llm = CachedLLM(inner, tmp_path, tag="m1")
     first = llm.structured(system="s", user="u", schema=A, stage="t")
@@ -36,6 +39,7 @@ def test_identical_request_is_served_from_disk(tmp_path):
 
 
 def test_any_change_misses(tmp_path):
+    # Each change below is a new key
     inner, n = _counter()
     llm = CachedLLM(inner, tmp_path, tag="m1")
     llm.structured(system="s", user="u", schema=A, stage="t")
@@ -47,6 +51,7 @@ def test_any_change_misses(tmp_path):
 
 
 def test_make_llm_cache_is_opt_in(tmp_path):
+    # Off -> raw backend; on -> wrapped
     assert isinstance(make_llm(Settings(llm_cache=False)), OllamaLLM)
     cached = make_llm(Settings(llm_cache=True, llm_cache_dir=tmp_path))
     assert isinstance(cached, CachedLLM) and "qwen" in cached.tag

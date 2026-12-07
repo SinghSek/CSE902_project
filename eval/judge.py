@@ -19,11 +19,13 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+# Systems compared pairwise against norag, and all systems with open answers
 log = logging.getLogger("eval")
 SYSTEMS_VS_BASE = ["rag5", "rag25", "pmoe"]
 ALL_OPEN_SYSTEMS = ["norag", "rag5", "rag25", "pmoe"]
 
 
+# Judge output schemas
 class PairVerdict(BaseModel):
     reasoning: str = Field(description="At most 3 sentences")
     winner: Literal["A", "B", "tie"]
@@ -34,18 +36,21 @@ class RubricScore(BaseModel):
     score: int = Field(description="0-5")
 
 
+# Pairwise prompt
 PAIR_SYSTEM = """You are an expert 3GPP/telecom engineer grading answers to a technical question.
 You are given the question, a reference answer written by a human expert, and two candidate
 answers. Decide which candidate answers the question better: technically correct and consistent
 with the reference, covering its key points, without errors. Length alone is not quality.
 Answer "tie" only if they are equally good."""
 
+# Rubric prompt
 RUBRIC_SYSTEM = """You are an expert 3GPP/telecom engineer grading an answer against a reference answer.
 Score 0-5: 5 = fully correct and covers all key points of the reference; 4 = correct, minor
 omissions; 3 = mostly correct, some gaps; 2 = partially correct with notable errors or gaps;
 1 = mostly incorrect; 0 = wrong or irrelevant."""
 
 
+# (qid, system) -> open answer, skipping failed rows
 def _load_answers(out: Path) -> dict[tuple[str, str], str]:
     ans = {}
     for line in (out / "results.jsonl").open():
@@ -56,12 +61,14 @@ def _load_answers(out: Path) -> dict[tuple[str, str], str]:
 
 
 def run_judging(out: Path, llm, open_questions, workers: int = 4) -> None:
+    # Resume: skip judgments already written
     path = out / "judgments.jsonl"
     done = set()
     if path.exists():
         for line in path.open():
             r = json.loads(line)
             done.add((r["kind"], r["qid"], r["system"], r.get("order", "")))
+    # Build the job list: pairs in both orders, plus a rubric per answer
     ans = _load_answers(out)
     lock = threading.Lock()
     jobs = []
@@ -77,8 +84,10 @@ def run_judging(out: Path, llm, open_questions, workers: int = 4) -> None:
     log.info("judging: %d calls", len(jobs))
 
     def one(job):
+        # Run one judgment and append it
         kind, q, s, order = job
         try:
+            # Pairwise: system vs. norag in the given order
             if kind == "pair":
                 a, b = (ans[(q.id, s)], ans[(q.id, "norag")]) if order == "sys_first" else \
                        (ans[(q.id, "norag")], ans[(q.id, s)])
@@ -86,11 +95,13 @@ def run_judging(out: Path, llm, open_questions, workers: int = 4) -> None:
                         f"Answer A:\n{a}\n\nAnswer B:\n{b}")
                 v = llm.structured(system=PAIR_SYSTEM, user=user, schema=PairVerdict, stage="judge.pair",
                                    max_tokens=1200)
+                # Convert the verdict to the system's score (win 1, tie 0.5, loss 0)
                 sys_label = "A" if order == "sys_first" else "B"
                 value = 0.5 if v.winner == "tie" else float(v.winner == sys_label)
                 rec = {"kind": "pair", "qid": q.id, "system": s, "order": order, "winner": v.winner,
                        "system_score": value, "reasoning": v.reasoning}
             else:
+                # Rubric: score one answer 0-5
                 user = f"Question: {q.text}\n\nReference answer: {q.answer}\n\nAnswer to grade:\n{ans[(q.id, s)]}"
                 v = llm.structured(system=RUBRIC_SYSTEM, user=user, schema=RubricScore, stage="judge.rubric",
                                    max_tokens=1000)
@@ -99,10 +110,12 @@ def run_judging(out: Path, llm, open_questions, workers: int = 4) -> None:
         except Exception as e:
             log.error("judge %s %s %s failed: %r", kind, q.id, s, e)
             return
+        # Append under a lock (parallel workers)
         with lock:
             with path.open("a") as f:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
+    # Judge in parallel
     with ThreadPoolExecutor(max_workers=workers) as ex:
         list(ex.map(one, jobs))
     log.info("judging done")

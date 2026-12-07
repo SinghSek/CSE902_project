@@ -13,6 +13,7 @@ from pathlib import Path
 from Embeddings import Embed
 
 
+# One retrieved spec chunk
 @dataclass
 class Chunk:
     id: str
@@ -31,10 +32,12 @@ class Chunk:
     matched_by: list[str] = field(default_factory=list)
     vector: list[float] | None = field(default=None, repr=False)   # normalised doc embedding
 
+    # e.g. 'TS 23.501 v18.12.0 §5.2'
     @property
     def citation(self) -> str:
         return f"TS {self.spec} v{self.version} §{self.clause}"
 
+    # Build from an Embed.hybrid_search result
     @classmethod
     def from_hit(cls, entry: dict) -> "Chunk":
         h = entry["hit"]
@@ -51,8 +54,10 @@ class Chunk:
                 "matched_by": self.matched_by, "context": self.context}
 
 
+# Loads the embedder and table once; used by Stages 2 and 3
 class Retriever:
     def __init__(self, db_path: str | Path, device: str = "auto"):
+        # Check the index exists before the 8 GB model load
         self.db_path = Path(db_path).expanduser().resolve()
         if not (self.db_path / Embed.META_FILE).exists():
             raise FileNotFoundError(
@@ -64,10 +69,12 @@ class Retriever:
     def search(self, query: str, k: int = 100, *, spec: list[str] | None = None,
                release: list[int] | None = None, clause: str | None = None,
                hybrid: bool = True) -> list[Chunk]:
+        # Filters to a LanceDB where-clause, then hybrid (dense + BM25) search
         where = Embed.build_where_from(spec, release, clause)
         with self._lock:
             ranked = Embed.hybrid_search(self.tbl, self.model, self.meta, self.preset, query,
                                          pool=max(k * 2, 20), where=where, hybrid=hybrid)
+        # Keep the top k
         return [Chunk.from_hit(e) for e in ranked[:k]]
 
     def embed_queries(self, texts: list[str], instruction: str | None = None):

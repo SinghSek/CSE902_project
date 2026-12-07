@@ -76,6 +76,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Callable, Iterable
 
+# Logger, table name and metadata file name
 log = logging.getLogger("embed_3gpp")
 
 TABLE_NAME = "chunks"
@@ -92,6 +93,7 @@ QWEN_QUERY_PROMPT = (
 
 
 @dataclass(frozen=True)
+# Embedding model settings
 class ModelPreset:
     hf_id: str
     dim: int
@@ -103,6 +105,7 @@ class ModelPreset:
     note: str = ""
 
 
+# Supported models
 PRESETS: dict[str, ModelPreset] = {
     "qwen3-0.6b": ModelPreset("Qwen/Qwen3-Embedding-0.6B", 1024, QWEN_QUERY_PROMPT,
                               left_padding=True, note="default; ~1.2 GB fp16"),
@@ -118,6 +121,7 @@ PRESETS: dict[str, ModelPreset] = {
                           note="multilingual baseline"),
 }
 
+# Cross-encoder used by --rerank
 DEFAULT_RERANKER = "BAAI/bge-reranker-v2-m3"
 
 # ---------------------------------------------------------------------------
@@ -186,6 +190,7 @@ HEADER_RES = [
 ] # Search for the Headers
 FOOTER_RE = re.compile(r"^(?:(?:Release\s+\d+|3GPP|ETSI)\s*)+(?:\d{1,4})?$|^\d{1,4}$") # Search for the Footer
 
+# Clause headings, annex headings, TOC lines
 CLAUSE_RE = re.compile(
     r"^(?P<num>(?:\d{1,2}|[A-Z]{1,2})(?:\.\d{1,3}){0,8})\.?\s+(?P<title>\S.{0,200})$"
 ) # Get the clause number, title, etc.
@@ -197,6 +202,7 @@ TOC_LINE_RE = re.compile(
     r"^(?:(?:\d{1,2}|[A-Z]{1,2})(?:\.\d{1,3})*|Annex\s+[A-Z]{1,2}\b.*|Foreword|Introduction)"
     r"\s+.{1,220}?[\s.…]+\d{1,4}$"
 )
+# Boilerplate sections to drop
 SKIP_TITLE_RE = re.compile(
     r"^(?:Foreword|Intellectual Property Rights|Modal verbs terminology|Legal Notice|"
     r"Contents|Change history|Change History|Document history)\b",
@@ -234,16 +240,19 @@ SERIES_LABELS_RE = re.compile(
 # Text helpers
 # ---------------------------------------------------------------------------
 
+# Markdown emphasis and odd whitespace
 _MD_EMPH_RE = re.compile(r"(\*\*|__|(?<!\w)_(?=\S)|(?<=\S)_(?!\w)|`)")
 _WS_RE = re.compile(r"[ \t  ​]+")
 
 
+# Strip emphasis and soft hyphens; collapse whitespace
 def clean_inline(text: str) -> str:
     text = _MD_EMPH_RE.sub("", text)
     text = text.replace("­", "")   # soft hyphen
     return _WS_RE.sub(" ", text).strip()
 
 
+# Blank lines, page footers and running headers
 def is_header_footer(line: str) -> bool:
     s = line.strip()
     if not s:
@@ -271,6 +280,7 @@ def join_wrapped(lines: Iterable[str]) -> str:
     return out
 
 
+# SHA-256 of a file, for incremental indexing
 def file_sha256(path: Path, bufsize: int = 1 << 20) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -283,6 +293,7 @@ def file_sha256(path: Path, bufsize: int = 1 << 20) -> str:
 # PDF extraction (runs in worker processes)
 # ---------------------------------------------------------------------------
 
+# PyMuPDF import (new or old package name)
 def _import_pymupdf():
     try:
         import pymupdf  # PyMuPDF >= 1.24
@@ -308,6 +319,7 @@ def extract_units_pymupdf4llm(path: str, margin: float, ocr: bool = False) -> tu
         except TypeError:   # older/newer signature differences
             chunks = pymupdf4llm.to_markdown(path, page_chunks=True)
 
+    # Per page: raw lines (for TOC detection) and paragraph units
     pages_units: list[list[Unit]] = []
     pages_raw: list[list[str]] = []
     for idx, ch in enumerate(chunks):
@@ -316,6 +328,7 @@ def extract_units_pymupdf4llm(path: str, margin: float, ocr: bool = False) -> tu
         raw_lines = [clean_inline(l.lstrip("#").strip()) for l in md.splitlines()]
         pages_raw.append([l for l in raw_lines if l])
 
+        # Units, the paragraph being built, the table being built
         units: list[Unit] = []
         para: list[str] = []
         table: list[str] = []
@@ -344,6 +357,7 @@ def extract_units_pymupdf4llm(path: str, margin: float, ocr: bool = False) -> tu
                     units.append(Unit(pno, "\n".join(rows), is_table=True))
                 table.clear()
 
+        # Classify each Markdown line
         for line in md.splitlines():
             s = line.strip()
             # Check for table
@@ -372,6 +386,7 @@ def extract_units_pymupdf4llm(path: str, margin: float, ocr: bool = False) -> tu
                 units.append(Unit(pno, cs))
                 continue
             para.append(s)
+        # Close whatever is still open at page end
         flush_para()
         flush_table()
         pages_units.append(units)
@@ -379,6 +394,7 @@ def extract_units_pymupdf4llm(path: str, margin: float, ocr: bool = False) -> tu
 
 
 def extract_units_pymupdf(path: str, margin: float) -> tuple[list[list[Unit]], list[list[str]]]:
+    # Plain PyMuPDF fallback: text blocks, headers/footers clipped by margin
     pymupdf = _import_pymupdf()
     pages_units: list[list[Unit]] = []
     pages_raw: list[list[str]] = []
@@ -407,6 +423,7 @@ def extract_units_pymupdf(path: str, margin: float) -> tuple[list[list[Unit]], l
 # Metadata
 # ---------------------------------------------------------------------------
 
+# 3GPP filename version chars are base-36 ('i50' -> 18.5.0)
 def _version_from_chars(chars: str) -> str:
     return ".".join(str(int(c, 36)) for c in chars)
 
@@ -415,6 +432,7 @@ def extract_meta(first_pages_text: str, filename: str) -> DocMeta:
     m = DocMeta()
     text = first_pages_text
 
+    # Title-page metadata (3GPP, ETSI, ETSI 'version ... Release')
     if g := META_3GPP_RE.search(text):
         m.doc_type, m.spec, m.version, m.date = g.group(1), g.group(2), g.group(3), g.group(4)
     elif g := META_ETSI_RE.search(text):
@@ -439,6 +457,7 @@ def extract_meta(first_pages_text: str, filename: str) -> DocMeta:
             num = g.group(1)
             m.spec = m.spec or f"{num[:2]}.{num[2:]}" + (f"-{g.group(2)}" if g.group(2) else "")
             m.version = m.version or _version_from_chars(g.group(3) + g.group(4) + g.group(5))
+    # Release from the major version
     if m.release is None and m.version:
         major = int(m.version.split(".")[0])
         if 8 <= major <= 30:            # V18.x.y == Rel-18 for modern specs
@@ -472,6 +491,7 @@ def _extract_spec_title(text: str) -> str:
 # ---------------------------------------------------------------------------
 
 def is_toc_page(raw_lines: list[str]) -> bool:
+    # TOC page: 'Contents' heading or mostly TOC lines
     if not raw_lines:
         return False
     if any(l.strip().lower() in ("contents", "table of contents") for l in raw_lines[:8]):
@@ -481,6 +501,7 @@ def is_toc_page(raw_lines: list[str]) -> bool:
 
 
 def _clause_key(num: str) -> tuple[int, ...]:
+    # Sortable key for clause numbers
     key = []
     for p in num.split("."):
         if p.isdigit():
@@ -492,12 +513,14 @@ def _clause_key(num: str) -> tuple[int, ...]:
 
 def _parse_heading(text: str) -> tuple[str, str] | None:
     """Return (clause, title) if `text` looks like a clause or annex heading."""
+    # Reject multi-line or long text
     if "\n" in text or len(text) > 220:
         return None
     if a := ANNEX_RE.match(text):
         letter = a.group("letter").upper()
         title = a.group("title").strip()
         return letter, (f"Annex {letter} ({a.group('kind').lower()})" + (f": {title}" if title else ""))
+    # Numbered clause; reject false positives
     m = CLAUSE_RE.match(text)
     if not m:
         return None
@@ -522,6 +545,7 @@ def sectionize(pages_units: list[list[Unit]], pages_raw: list[list[str]],
     """Rebuild the clause tree and return body sections in document order."""
 
     def run(require_scope: bool) -> list[Section]:
+        # One parsing pass; require_scope waits for '1 Scope'
         sections: list[Section] = []
         stack: list[tuple[str, str, bool]] = []     # (clause, title, skip)
         current: Section | None = None
@@ -531,6 +555,7 @@ def sectionize(pages_units: list[list[Unit]], pages_raw: list[list[str]],
         pending_annex: tuple[str, str] | None = None
 
         def open_section(num: str, title: str):
+            # Start a section; skip it (and its children) if boilerplate
             nonlocal current, current_skip, stack, last_key
             stack = [s for s in stack if num.startswith(s[0] + ".")]
             parent_skip = any(s[2] for s in stack)
@@ -542,6 +567,7 @@ def sectionize(pages_units: list[list[Unit]], pages_raw: list[list[str]],
             sections.append(current) if not skip else None
             last_key = _clause_key(num)
 
+        # Walk every unit of every non-TOC page
         for page_idx, units in enumerate(pages_units):
             raw = pages_raw[page_idx] if page_idx < len(pages_raw) else []
             if is_toc_page(raw):
@@ -559,6 +585,7 @@ def sectionize(pages_units: list[list[Unit]], pages_raw: list[list[str]],
                     continue
                 pending_annex = None
 
+                # Is this unit a heading?
                 h = None if u.is_table else _parse_heading(text)
 
                 # Body "1 Scope" (re)starts the document; this also recovers from TOC false starts.
@@ -572,6 +599,7 @@ def sectionize(pages_units: list[list[Unit]], pages_raw: list[list[str]],
                 if not started:
                     continue
 
+                # Accept a heading only if it fits the clause order and hierarchy
                 if h:
                     num, title = h
                     key = _clause_key(num)
@@ -600,10 +628,12 @@ def sectionize(pages_units: list[list[Unit]], pages_raw: list[list[str]],
                         open_section(num, title)
                         continue
 
+                # Otherwise it is body text of the current section
                 if current is not None and not current_skip:
                     current.paras.append((u.page, text))
         return [s for s in sections if s.paras]
 
+    # Anchored pass first, then unanchored
     secs = run(require_scope=True)
     if not secs:
         log.debug("No '1 Scope' clause found; falling back to unanchored parsing")
@@ -621,6 +651,7 @@ def sectionize(pages_units: list[list[Unit]], pages_raw: list[list[str]],
 
 def parse_document(path: str, parser: str, margin: float, keep_boilerplate: bool, ocr: bool = False) -> dict:
     t0 = time.time()
+    # Extract units with the chosen parser
     try:
         if parser == "pymupdf4llm":
             try:
@@ -649,6 +680,7 @@ def parse_document(path: str, parser: str, margin: float, keep_boilerplate: bool
 # Chunking
 # ---------------------------------------------------------------------------
 
+# Sentence boundary for splitting long paragraphs
 _SENT_SPLIT_RE = re.compile(r"(?<=[.;:])\s+(?=[A-Z0-9(\-])")
 
 
@@ -658,6 +690,7 @@ def _split_long(text: str, count: Callable[[str], int], max_tokens: int) -> list
         return [text]
     seps = text.split("\n") if "\n" in text else _SENT_SPLIT_RE.split(text)
     joiner = "\n" if "\n" in text else " "
+    # No separators: halve by words
     if len(seps) == 1:
         words = text.split(" ")
         if len(words) == 1:
@@ -665,6 +698,7 @@ def _split_long(text: str, count: Callable[[str], int], max_tokens: int) -> list
         mid = len(words) // 2
         return (_split_long(" ".join(words[:mid]), count, max_tokens)
                 + _split_long(" ".join(words[mid:]), count, max_tokens))
+    # Greedily pack separators up to max_tokens
     out, buf = [], ""
     for s in seps:
         cand = f"{buf}{joiner}{s}" if buf else s
@@ -684,6 +718,7 @@ def _split_long(text: str, count: Callable[[str], int], max_tokens: int) -> list
 
 
 def section_header(meta: DocMeta, sec: dict, max_levels: int = 3) -> str:
+    # '<spec label> | <last 3 clause levels>'
     path = sec["path"][-max_levels:]
     crumbs = " > ".join(f"{c} {t}".strip() if not t.startswith("Annex") else t for c, t in path)
     return f"{meta.label} | {crumbs}" if crumbs else meta.label
@@ -691,12 +726,14 @@ def section_header(meta: DocMeta, sec: dict, max_levels: int = 3) -> str:
 
 def chunk_section(sec: dict, header: str, count: Callable[[str], int],
                   max_tokens: int, overlap: int) -> list[dict]:
+    # Token budget left after the header; split oversized paragraphs
     budget = max(64, max_tokens - count(header) - 4)
     pieces: list[tuple[int, str, int]] = []      # (page, text, tokens)
     for page, text in sec["paras"]:
         for p in _split_long(text, count, budget):
             pieces.append((page, p, count(p)))
 
+    # Pack paragraphs into chunks
     chunks: list[dict] = []
     buf: list[tuple[int, str, int]] = []
     buf_tok = 0
@@ -729,6 +766,7 @@ def chunk_section(sec: dict, header: str, count: Callable[[str], int],
 
 def build_records(parsed: dict, count: Callable[[str], int], preset: ModelPreset,
                   max_tokens: int, overlap: int, file_sha: str) -> list[dict]:
+    # One DB record per chunk, with metadata and the text to embed
     meta = DocMeta(**parsed["meta"])
     src = parsed["path"]
     records = []
@@ -736,6 +774,7 @@ def build_records(parsed: dict, count: Callable[[str], int], preset: ModelPreset
     for sec in parsed["sections"]:
         header = section_header(meta, sec)
         for ch in chunk_section(sec, header, count, max_tokens, overlap):
+            # Text to embed: header + body (style depends on the model)
             if preset.doc_style == "gemma":
                 embed_text = f"title: {header} | text: {ch['text']}"
             else:
@@ -762,6 +801,7 @@ def build_records(parsed: dict, count: Callable[[str], int], preset: ModelPreset
 # ---------------------------------------------------------------------------
 
 def pick_device(requested: str) -> str:
+    # auto: CUDA, then MPS, then CPU
     if requested != "auto":
         return requested
     import torch
@@ -776,6 +816,7 @@ def load_embedder(preset: ModelPreset, device: str, dim: int | None, max_seq: in
     import torch
     from sentence_transformers import SentenceTransformer
 
+    # Pick dtype per device
     if device == "cuda":
         dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else (
             torch.float16 if preset.fp16_ok else torch.float32)
@@ -784,6 +825,7 @@ def load_embedder(preset: ModelPreset, device: str, dim: int | None, max_seq: in
     else:
         dtype = torch.float32
 
+    # Flash attention on CUDA if installed
     model_kwargs: dict = {"torch_dtype": dtype}
     if device == "cuda" and dtype in (torch.float16, torch.bfloat16):
         try:
@@ -795,6 +837,7 @@ def load_embedder(preset: ModelPreset, device: str, dim: int | None, max_seq: in
 
     log.info("Loading %s on %s (%s)%s", preset.hf_id, device, str(dtype).replace("torch.", ""),
              f", truncate_dim={dim}" if dim else "")
+    # Load; retry without custom attention if unsupported
     try:
         model = SentenceTransformer(preset.hf_id, device=device, model_kwargs=model_kwargs,
                                     tokenizer_kwargs=tokenizer_kwargs, truncate_dim=dim)
@@ -808,6 +851,7 @@ def load_embedder(preset: ModelPreset, device: str, dim: int | None, max_seq: in
 
 
 def make_token_counter(tokenizer) -> Callable[[str], int]:
+    # Token counter for chunk sizing
     if tokenizer is None:
         return lambda s: max(1, len(s) // 4)          # rough fallback (dry runs only)
     # verbose=False: we only measure length here (long paragraphs get split afterwards),
@@ -816,6 +860,7 @@ def make_token_counter(tokenizer) -> Callable[[str], int]:
 
 
 def encode(model, texts: list[str], batch_size: int):
+    # Normalised float32 embeddings
     import numpy as np
     vecs = model.encode(texts, batch_size=batch_size, normalize_embeddings=True,
                         convert_to_numpy=True, show_progress_bar=False)
@@ -826,10 +871,12 @@ def encode(model, texts: list[str], batch_size: int):
 # Storage (LanceDB)
 # ---------------------------------------------------------------------------
 
+# Quote a string for a LanceDB filter
 def _sql_str(s: str) -> str:
     return "'" + s.replace("'", "''") + "'"
 
 
+# Table schema
 def arrow_schema(dim: int):
     import pyarrow as pa
     return pa.schema([
@@ -843,6 +890,7 @@ def arrow_schema(dim: int):
     ])
 
 
+# Records + vectors -> Arrow table
 def to_arrow(records: list[dict], vectors, dim: int):
     import pyarrow as pa
     schema = arrow_schema(dim)
@@ -856,6 +904,7 @@ def to_arrow(records: list[dict], vectors, dim: int):
     return pa.Table.from_pydict(cols, schema=schema)
 
 
+# Open the chunks table, creating it if allowed
 def open_table(db_path: Path, dim: int, create: bool):
     import lancedb
     db = lancedb.connect(str(db_path))
@@ -867,6 +916,7 @@ def open_table(db_path: Path, dim: int, create: bool):
     return db, db.create_table(TABLE_NAME, schema=arrow_schema(dim))
 
 
+# index_meta.json: model, dim, query prompt, per-file hashes
 def load_index_meta(db_path: Path) -> dict:
     p = db_path / META_FILE
     if p.exists():
@@ -875,12 +925,14 @@ def load_index_meta(db_path: Path) -> dict:
 
 
 def save_index_meta(db_path: Path, meta: dict) -> None:
+    # Atomic write
     db_path.mkdir(parents=True, exist_ok=True)
     tmp = db_path / (META_FILE + ".tmp")
     tmp.write_text(json.dumps(meta, indent=2))
     tmp.replace(db_path / META_FILE)
 
 
+# BM25 index for hybrid search
 def build_fts_index(tbl) -> None:
     try:
         tbl.create_fts_index("text", replace=True)
@@ -894,6 +946,7 @@ def build_fts_index(tbl) -> None:
 # ---------------------------------------------------------------------------
 
 def discover_pdfs(inputs: list[str]) -> list[Path]:
+    # Collect PDFs from files and directories; dedupe
     files: list[Path] = []
     for inp in inputs:
         p = Path(inp).expanduser()
@@ -912,6 +965,7 @@ def discover_pdfs(inputs: list[str]) -> list[Path]:
     return out
 
 
+# tqdm if available
 def _progress(iterable, total: int, desc: str):
     try:
         from tqdm import tqdm
@@ -921,6 +975,7 @@ def _progress(iterable, total: int, desc: str):
 
 
 def cmd_index(args) -> None:
+    # Model preset and input files
     preset = PRESETS[args.model] if args.model in PRESETS else ModelPreset(args.model, 0)
     files = discover_pdfs(args.inputs)
     if not files:
@@ -962,6 +1017,7 @@ def cmd_index(args) -> None:
     meta.setdefault("query_prompt", preset.query_prompt)
     meta.setdefault("files", {})
 
+    # Only files whose hash changed
     todo: list[tuple[Path, str]] = []
     for f in files:
         sha = file_sha256(f)
@@ -972,16 +1028,19 @@ def cmd_index(args) -> None:
     if not todo:
         return
 
+    # Open the table
     tbl = None
     if not args.dry_run:
         _, tbl = open_table(db_path, dim, create=True)
         save_index_meta(db_path, meta)
 
+    # Optional chunk dump; counters
     dump = open(args.dump_chunks, "w", encoding="utf-8") if args.dump_chunks else None
     total_chunks, failures, t_start = 0, [], time.time()
     sha_by_path = {str(f): sha for f, sha in todo}
     parse_args = (args.parser, args.margin, args.keep_boilerplate, args.ocr)
 
+    # Chunk, embed and store one parsed PDF
     def handle(parsed: dict):
         nonlocal total_chunks
         path = parsed["path"]
@@ -1013,6 +1072,7 @@ def cmd_index(args) -> None:
                  parsed["n_pages"], len(parsed["sections"]), len(records))
 
     try:
+        # Parse sequentially or in worker processes
         if args.workers <= 0:
             for f, _ in _progress(todo, len(todo), "PDFs"):
                 handle(parse_document(str(f), *parse_args))
@@ -1026,6 +1086,7 @@ def cmd_index(args) -> None:
         if dump:
             dump.close()
 
+    # Rebuild BM25 (and optionally ANN) indexes
     if tbl is not None and total_chunks:
         build_fts_index(tbl)
         n_rows = tbl.count_rows()
@@ -1036,6 +1097,7 @@ def cmd_index(args) -> None:
             except Exception as e:
                 log.warning("ANN index build failed (brute-force search still works): %s", e)
 
+    # Summary
     dt = time.time() - t_start
     log.info("Done: %d chunks from %d file(s) in %.1fs%s", total_chunks, len(todo) - len(failures), dt,
              f"; {len(failures)} failed" if failures else "")
@@ -1047,6 +1109,7 @@ def cmd_index(args) -> None:
 # `search` command
 # ---------------------------------------------------------------------------
 
+# LanceDB API differences across versions
 def _apply_metric(q, metric: str):
     for name in ("distance_type", "metric"):
         if hasattr(q, name):
@@ -1059,6 +1122,7 @@ def _fts_query_text(q: str) -> str:
     return re.sub(r"[\"'():^~*\[\]{}!\\/]+", " ", q).strip()
 
 
+# Filter from CLI args
 def build_where(args) -> str | None:
     return build_where_from(args.spec, args.release, args.clause)
 
@@ -1066,6 +1130,7 @@ def build_where(args) -> str | None:
 def build_where_from(spec: list[str] | None = None, release: list[int] | None = None,
                      clause: str | None = None) -> str | None:
     """SQL filter for the chunks table; usable without argparse (see build_where)."""
+    # OR within a field, AND across fields
     conds = []
     if spec:
         conds.append("(" + " OR ".join(f"spec = {_sql_str(s)}" for s in spec) + ")")
@@ -1078,6 +1143,7 @@ def build_where_from(spec: list[str] | None = None, release: list[int] | None = 
 
 def load_search_model(db_path: Path, device: str = "auto"):
     """Load index metadata, the matching query embedder and the chunks table."""
+    # Preset from the index metadata, so queries match how documents were embedded
     meta = load_index_meta(db_path)
     if not meta:
         raise SystemExit(f"No index metadata in {db_path}. Run `index` first.")
@@ -1095,6 +1161,7 @@ def hybrid_search(tbl, model, meta: dict, preset: ModelPreset, query: str, pool:
 
     Returns entries {"hit": row, "score": float, "via": ["vec", "fts"]}, best first.
     """
+    # Dense search
     qvec = encode(model, [meta.get("query_prompt", preset.query_prompt) + query], 1)[0]
     vq = _apply_metric(tbl.search(qvec, vector_column_name="vector"), "cosine").limit(pool)
     if where:
@@ -1104,6 +1171,7 @@ def hybrid_search(tbl, model, meta: dict, preset: ModelPreset, query: str, pool:
             vq = vq.where(where)
     vec_hits = vq.to_list()
 
+    # Keyword (BM25) search
     fts_hits = []
     if hybrid:
         try:
@@ -1114,6 +1182,7 @@ def hybrid_search(tbl, model, meta: dict, preset: ModelPreset, query: str, pool:
         except Exception as e:
             log.debug("FTS unavailable: %s", e)
 
+    # Reciprocal-rank fusion (k=60)
     fused: dict[str, dict] = {}
     for hits, label in ((vec_hits, "vec"), (fts_hits, "fts")):
         for rank, h in enumerate(hits):
@@ -1124,6 +1193,7 @@ def hybrid_search(tbl, model, meta: dict, preset: ModelPreset, query: str, pool:
 
 
 def cmd_search(args) -> None:
+    # Load and search
     db_path = Path(args.db).expanduser().resolve()
     meta, preset, model, tbl = load_search_model(db_path, args.device)
     device = pick_device(args.device)
@@ -1131,6 +1201,7 @@ def cmd_search(args) -> None:
     pool = max(args.k * 4, 20)
     ranked = hybrid_search(tbl, model, meta, preset, args.query, pool, where, hybrid=not args.no_hybrid)
 
+    # Optional cross-encoder rerank
     if args.rerank and ranked:
         from sentence_transformers import CrossEncoder
         cand = ranked[:pool]
@@ -1141,6 +1212,7 @@ def cmd_search(args) -> None:
             e["score"] = float(s)
         ranked = sorted(cand, key=lambda e: e["score"], reverse=True)
 
+    # Print as JSON or readable list
     results = ranked[:args.k]
     if args.json:
         out = [{k: v for k, v in e["hit"].items() if k not in ("vector",) and not k.startswith("_")}
@@ -1163,16 +1235,19 @@ def cmd_search(args) -> None:
 # CLI
 # ---------------------------------------------------------------------------
 
+# Print presets
 def cmd_models(_args) -> None:
     for name, p in PRESETS.items():
         print(f"{name:15s} {p.hf_id:32s} dim={p.dim:<5d} {p.note}")
 
 
 def main(argv: list[str] | None = None) -> None:
+    # CLI: index, search, models
     ap = argparse.ArgumentParser(description="Embed and search 3GPP specification PDFs locally.")
     ap.add_argument("-v", "--verbose", action="store_true")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
+    # index subcommand
     pi = sub.add_parser("index", help="Parse, chunk and embed PDFs into a LanceDB index")
     pi.add_argument("inputs", nargs="+", help="PDF files and/or directories (searched recursively)")
     pi.add_argument("--db", default="./Data/3gpp_index", help="Index directory (default: ./Data/3gpp_index)")
@@ -1201,6 +1276,7 @@ def main(argv: list[str] | None = None) -> None:
     pi.add_argument("--dump-chunks", default=None, help="Write chunks to this JSONL file")
     pi.set_defaults(func=cmd_index)
 
+    # search subcommand
     ps = sub.add_parser("search", help="Query an existing index")
     ps.add_argument("query")
     ps.add_argument("--db", default="./3gpp_index")
@@ -1216,9 +1292,11 @@ def main(argv: list[str] | None = None) -> None:
     ps.add_argument("--json", action="store_true")
     ps.set_defaults(func=cmd_search)
 
+    # models subcommand
     pm = sub.add_parser("models", help="List model presets")
     pm.set_defaults(func=cmd_models)
 
+    # Parse, configure logging, dispatch
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,
                         format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")

@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 from .components import Component, ComponentTable
 from .llm import LLM
 
+# Confidence levels the LLM may give
 Confidence = Literal["high", "medium", "low"]
 
 
@@ -40,6 +41,7 @@ class CategorySelection(BaseModel):
 
 # --- Result type -------------------------------------------------------------
 
+# A chosen component, resolved against the table
 @dataclass
 class IdentifiedComponent:
     name: str
@@ -53,8 +55,10 @@ class IdentifiedComponent:
         return asdict(self)
 
 
+# Sort key: high confidence first
 _RANK = {"high": 0, "medium": 1, "low": 2}
 
+# Prompt for the component pick (table goes in system, so it is cached)
 SELECT_SYSTEM = """You are the orchestrator of a 3GPP (5G) question-answering system.
 For each question you choose the system components whose specifications must be
 consulted to answer it fully. Each chosen component becomes a dedicated expert that
@@ -73,6 +77,7 @@ Rules:
 Component table:
 {table}"""
 
+# Prompt for the two_hop category pick
 CATEGORY_SYSTEM = """You are the orchestrator of a 3GPP (5G) question-answering system.
 Components are grouped into these categories:
 {categories}
@@ -81,18 +86,21 @@ Choose every category that may contain components needed to answer the question.
 Copy category names exactly."""
 
 
+# LLM picks -> table rows, ranked, deduplicated, capped
 def _to_identified(picks: list[ComponentPick], table: ComponentTable, max_components: int
                    ) -> list[IdentifiedComponent]:
     out: list[IdentifiedComponent] = []
     seen: set[str] = set()
     picks = sorted(picks, key=lambda p: _RANK.get(p.confidence, 3))  # stable: keeps LLM order within a level
     for p in picks:
+        # Resolve to a table row, else keep as out-of-table
         row: Component | None = table.resolve(p.component)
         if row is not None:
             item = IdentifiedComponent(row.name, row.category, row.description, p.reason, p.confidence, True)
         else:
             item = IdentifiedComponent(p.component.strip(), "Out of table",
                                        p.description.strip() or p.reason, p.reason, p.confidence, False)
+        # Drop duplicates
         if item.name.lower() in seen:
             continue
         seen.add(item.name.lower())
@@ -102,6 +110,7 @@ def _to_identified(picks: list[ComponentPick], table: ComponentTable, max_compon
 
 def identify_components(query: str, table: ComponentTable, llm: LLM, *, max_components: int = 8,
                         mode: Literal["single", "two_hop"] = "single") -> list[IdentifiedComponent]:
+    # two_hop: narrow the table to the chosen categories (all rows if none match)
     rows = table.components
     if mode == "two_hop":
         counts = "\n".join(f"- {c} ({len(table.in_category(c))} components)" for c in table.categories)
@@ -113,6 +122,7 @@ def identify_components(query: str, table: ComponentTable, llm: LLM, *, max_comp
     elif mode != "single":
         raise ValueError(f"unknown mode {mode!r}")
 
+    # Pick components from the (possibly narrowed) table
     system = SELECT_SYSTEM.format(max_components=max_components, table=table.render(rows))
     sel = llm.structured(system=system, user=f"Question: {query}", schema=ComponentSelection,
                          stage="orchestrator.components", max_tokens=4000)
