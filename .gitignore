@@ -3,7 +3,9 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-/runs/
+/runs/*
+!/runs/*.sh
+!/runs/README.md
 .DS_Store
 __MACOSX/
 /data/3gpp_index/

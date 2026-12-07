@@ -19,6 +19,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+# System labels and display order
 SYS_LABEL = {"norag": "Qwen, no retrieval", "rag5": "Naive RAG (top-5)",
              "rag25": "Naive RAG (top-25, budget-matched)", "pmoe": "Pseudo-MoE (ours)"}
 SYS_SHORT = {"norag": "No-RAG", "rag5": "RAG-5", "rag25": "RAG-25", "pmoe": "Pseudo-MoE"}
@@ -27,6 +28,7 @@ ORDER = ["norag", "rag5", "rag25", "pmoe"]
 
 # --- statistics -----------------------------------------------------------------------
 
+# 95% Wilson interval for k/n
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     if n == 0:
         return (float("nan"), float("nan"))
@@ -47,6 +49,7 @@ def mcnemar_exact(b: int, c: int) -> float:
     return min(1.0, 2 * tail)
 
 
+# Percentile bootstrap CI of the mean
 def bootstrap_ci(values: list[float], iters: int = 4000, seed: int = 0) -> tuple[float, float]:
     if not values:
         return (float("nan"), float("nan"))
@@ -58,6 +61,7 @@ def bootstrap_ci(values: list[float], iters: int = 4000, seed: int = 0) -> tuple
 
 # --- loading ----------------------------------------------------------------------------
 
+# Read results (last write wins), judgments, sample and usage
 def load(out: Path):
     res: dict[tuple[str, str], dict] = {}
     errors = Counter()
@@ -74,6 +78,7 @@ def load(out: Path):
 
 
 def compute(out: Path) -> dict:
+    # All metrics as one dict
     res, judg, sample, errors, usage = load(out)
     m: dict = {"errors": dict(errors), "usage": usage, "n_mcq_sample": len(sample["mcq"]),
                "n_open_sample": len(sample["open"])}
@@ -91,6 +96,7 @@ def compute(out: Path) -> dict:
                        "ci_all": wilson(k_all, len(ids_all)),
                        "n_paired": len(paired), "acc_paired": k_p / len(paired) if paired else float("nan"),
                        "ci_paired": wilson(k_p, len(paired))}
+    # McNemar: Pseudo-MoE vs. each baseline on the paired set
     m["mcnemar"] = {}
     for s in ["norag", "rag5", "rag25"]:
         b = sum(res[(q, "pmoe")]["correct"] and not res[(q, s)]["correct"] for q in paired)
@@ -176,6 +182,7 @@ def compute(out: Path) -> dict:
 # --- figures ----------------------------------------------------------------------------
 
 def figures(m: dict, fig_dir: Path) -> list[str]:
+    # Matplotlib, headless, paper style
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -185,6 +192,7 @@ def figures(m: dict, fig_dir: Path) -> list[str]:
     made = []
     fig_dir.mkdir(parents=True, exist_ok=True)
 
+    # Figure: MCQ accuracy with CIs
     if m["mcq_paired_n"]:
         fig, ax = plt.subplots(figsize=(3.4, 2.0))
         xs = range(len(ORDER))
@@ -203,6 +211,7 @@ def figures(m: dict, fig_dir: Path) -> list[str]:
         plt.close(fig)
         made.append("mcq_accuracy.pdf")
 
+    # Figure: open win rate vs. no-RAG
     if m["open_paired_n"] and any(m["winrate"][s]["n"] for s in m["winrate"]):
         fig, ax = plt.subplots(figsize=(3.4, 1.9))
         ss = ["rag5", "rag25", "pmoe"]
@@ -222,6 +231,7 @@ def figures(m: dict, fig_dir: Path) -> list[str]:
         plt.close(fig)
         made.append("open_winrate.pdf")
 
+    # Figure: time per stage
     if m.get("pmoe_n"):
         fig, ax = plt.subplots(figsize=(3.4, 1.35))
         labels = ["S1 components", "S2 retrieval", "S3 assign", "S4 experts", "S5 aggregate"]
@@ -243,12 +253,14 @@ def figures(m: dict, fig_dir: Path) -> list[str]:
 
 # --- LaTeX --------------------------------------------------------------------------------
 
+# Escape text for LaTeX
 def tex_escape(s: str) -> str:
     rep = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_",
            "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
     return "".join(rep.get(ch, ch) for ch in s)
 
 
+# Number formatting for tables
 def fmt_p(p: float) -> str:
     return "$<$0.001" if p < 0.001 else f"{p:.3f}"
 
@@ -261,6 +273,7 @@ def macros(m: dict) -> str:
     """\\newcommand definitions so hand-written prose can cite live numbers."""
     def d(name, val):
         return f"\\newcommand{{\\{name}}}{{{val}}}\n"
+    # Per-system accuracy, rubric and win-rate macros
     out = ""
     for s, tag in [("norag", "NoRag"), ("rag5", "RagFive"), ("rag25", "RagTwentyFive"), ("pmoe", "Pmoe")]:
         out += d(f"accP{tag}", pct(m["mcq"][s]["acc_paired"]))
@@ -271,9 +284,11 @@ def macros(m: dict) -> str:
             w = m["winrate"][s]
             out += d(f"win{tag}", f"{w['rate']:.1f}" if w["n"] else "--")
             out += d(f"winN{tag}", w["n"])
+    # Sample sizes
     out += d("nMcqPaired", m["mcq_paired_n"]) + d("nOpenPaired", m["open_paired_n"])
     out += d("nMcqSample", m["n_mcq_sample"]) + d("nOpenSample", m["n_open_sample"])
     out += d("nPmoe", m.get("pmoe_n", 0))
+    # Pipeline cost and expert-vote macros
     if m.get("pmoe_n"):
         out += d("pmoeSec", f"{m['pmoe_seconds']:.0f}") + d("pmoeSecMed", f"{m['pmoe_seconds_median']:.0f}")
         out += d("nComp", f"{m['n_components']:.1f}") + d("fallbackRate", pct(m["fallback_rate"]))
@@ -282,12 +297,14 @@ def macros(m: dict) -> str:
         out += d("majAcc", pct(m["votes"]["majority_acc"])) + d("aggAcc", pct(m["votes"]["aggregator_acc"]))
         out += d("unanFrac", pct(m["votes"]["unanimous_frac"]))
         out += d("disagreeFrac", pct(m.get("disagreement_frac", float("nan"))))
+    # Paired rubric differences
     tags = {"norag": "NoRag", "rag5": "RagFive", "rag25": "RagTwentyFive", "pmoe": "Pmoe"}
     for key, x in m.get("rubric_diff", {}).items():
         a, b = key.split("-")
         name = f"rd{tags[a]}{tags[b]}"
         out += d(name, f"${x['mean']:+.2f}$" if x["n"] else "--")
         out += d(name + "CI", f"$[{x['ci'][0]:+.2f}, {x['ci'][1]:+.2f}]$" if x["n"] else "--")
+    # Single- vs. multi-component accuracy
     for label, tag in [("single", "Single"), ("multi", "Multi")]:
         x = m.get("by_ncomp", {}).get(label)
         if x:
@@ -299,6 +316,7 @@ def macros(m: dict) -> str:
         if mc:   # McNemar Pseudo-MoE vs. baseline: p-value and discordant counts
             out += d(f"p{tag}", fmt_p(mc["p"])) + d(f"pmoeOnly{tag}", mc["pmoe_only"])
             out += d(f"baseOnly{tag}", mc["base_only"])
+    # Baseline seconds
     for s in ["norag", "rag5", "rag25"]:
         out += d(f"sec{ {'norag': 'NoRag', 'rag5': 'RagFive', 'rag25': 'RagTwentyFive'}[s] }",
                  f"{m['baseline_seconds'][s]:.1f}")
@@ -306,6 +324,7 @@ def macros(m: dict) -> str:
 
 
 def results_tables(m: dict) -> str:
+    # Table 1 rows: MCQ accuracy
     rows = []
     for s in ORDER:
         x = m["mcq"][s]
@@ -330,6 +349,7 @@ System & Paired & 95\% CI & $p$ & All \\
 \end{tabular}
 \end{table}
 """)
+    # Table 2 rows: open win rate and rubric
     rows2 = []
     for s in ORDER:
         w = m["winrate"].get(s)
@@ -356,6 +376,7 @@ System & Win rate (\%) & Rubric (0--5) \\
     return t1 + "\n" + t2
 
 
+# Table 3: cost per question
 def cost_table(m: dict) -> str:
     if not m.get("pmoe_n"):
         return ""
@@ -377,15 +398,18 @@ System & Seconds & LLM calls \\
 
 
 def build_report(out: Path, report_dir: Path) -> Path | None:
+    # Metrics and figures
     out, report_dir = Path(out), Path(report_dir)
     report_dir.mkdir(parents=True, exist_ok=True)
     m = compute(out)
     (report_dir / "metrics.json").write_text(json.dumps(m, indent=2, default=str))
     figs = figures(m, report_dir / "figures")
+    # Generated .tex pieces the report includes
     (report_dir / "generated").mkdir(exist_ok=True)
     (report_dir / "generated" / "macros.tex").write_text(macros(m))
     (report_dir / "generated" / "tables.tex").write_text(results_tables(m))
     (report_dir / "generated" / "cost_table.tex").write_text(cost_table(m))
+    # Figure blocks
     figtex = ""
     caps = {"mcq_accuracy.pdf": "TeleQnA Rel-18 accuracy on the paired subset.",
             "open_winrate.pdf": "Win rate against the no-retrieval answer on DeepSpecs real-world QA (50\\% = parity).",
@@ -398,6 +422,7 @@ def build_report(out: Path, report_dir: Path) -> Path | None:
     comps = ", ".join(f"{tex_escape(c)} ({n})" for c, n in m.get("top_components", []))
     (report_dir / "generated" / "top_components.tex").write_text(comps or "--")
 
+    # Copy the template only if report.tex is missing (keeps hand edits)
     main_tex = report_dir / "report.tex"
     if not main_tex.exists():
         tmpl = REPO / "eval" / "report_template.tex"
@@ -406,6 +431,7 @@ def build_report(out: Path, report_dir: Path) -> Path | None:
 
 
 def compile_pdf(report_dir: Path) -> Path | None:
+    # Compile with tectonic; log to report/build.log
     tectonic = shutil.which("tectonic") or str(Path(sys.executable).parent / "tectonic")
     if not Path(tectonic).exists():
         print("tectonic not found; report.tex written but not compiled")
@@ -419,6 +445,11 @@ def compile_pdf(report_dir: Path) -> Path | None:
 
 
 if __name__ == "__main__":
-    out = Path(sys.argv[1] if len(sys.argv) > 1 else REPO / "results" / "overnight")
+    # CLI: the study directory is required
+    if len(sys.argv) != 2:
+        sys.exit("usage: python eval/make_report.py results/<study name>")
+    out = Path(sys.argv[1])
+    if not (out / "results.jsonl").exists():
+        sys.exit(f"{out} has no results.jsonl")
     pdf = build_report(out, REPO / "report")
     print(pdf or "report.tex written; PDF not built")

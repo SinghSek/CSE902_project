@@ -29,12 +29,15 @@ the evaluation both use it. Real questions select 1–4 components; about 85 s p
   `processed/telco_orag/3gpp_standard_rel18.jsonl` (780 TeleQnA Rel-18 MCQ, the same set as
   `chat3gpp/teleqna_rel18.jsonl`) and `processed/deepspecs/real_world_qa.jsonl` (573 open).
   MCQ options go only to generation, never to retrieval or the orchestrator.
-- `python eval/run_eval.py --out results/<name> --n-mcq 200 --n-open 50 --deadline 05:45`:
-  random sample (seed 902), baselines first, then Pseudo-MoE interleaved MCQ/open until the
+- **Run studies through `runs/*.sh`** (see `runs/README.md`). Each script states every parameter;
+  `eval/run_eval.py` requires all of them as flags (`--name`, `--n-mcq`, …, `--release`) and writes to
+  `results/<name>/`. `study.json` pins the parameters; resuming a name with different ones is refused.
+  `invocations.jsonl` records argv + git commit. No anonymous or default-parameter studies.
+- `bash runs/overnight.sh`: random sample (seed 902), baselines first, then Pseudo-MoE interleaved MCQ/open until the
   deadline, then `judge.py` (pairwise win rate vs. no-RAG in both orders + 0–5 rubric, judge =
   same Qwen), then the report. Results are appended to `results.jsonl`; rerunning resumes.
   The cache is always off for evaluation.
-- `python eval/make_report.py results/<name>` rebuilds `report/report.pdf` (IEEEtran via
+- `python eval/make_report.py results/<name>` (path required) rebuilds `report/report.pdf` (IEEEtran via
   `tectonic` in the conda env). Numbers come from `report/generated/*.tex` macros; the prose is
   in `report/report.tex` (copied from `eval/report_template.tex` only if missing, so hand edits survive).
 - `results/` and `report/` are gitignored.
@@ -53,7 +56,9 @@ the evaluation both use it. Real questions select 1–4 components; about 85 s p
 - `scripts/fetch-release-pdfs/`: Rel-18 PDF downloader + scraped URL list.
 - `data/3gpp_index/`: the LanceDB index (about 1.1 GB). **Not in git** (gitignored); share it outside
   the repo. `data/specs/rel18_pdfs/` (source PDFs) is gitignored too. Never commit DB files.
-- `runs/`: JSON traces written by the pipeline (gitignored).
+- `runs/`: one run script per study (`smoke.sh`, `overnight.sh`, `ablation_two_hop.sh`, `question.sh`)
+  plus `_preflight.sh` (env, DB, Ollama >= 0.40 checks). Only `*.sh` and `README.md` are tracked.
+  All output (eval results, CLI traces) goes to `results/<name>/`.
 
 ## Index / DB
 
@@ -75,9 +80,10 @@ conda activate cse902-project
 pip install -r requirements.txt
 
 python -m pytest -q tests                                 # offline, no DB, no API
-python -m pseudo_moe.pipeline "question" --no-retrieval   # Stage 1 only (needs Ollama running)
-python -m pseudo_moe.pipeline "question" --dev            # cached LLM answers, 5 components
-python -m pseudo_moe.pipeline "question" --release 18     # full Stages 1-2
+bash runs/question.sh <name> "question"                  # one question, all parameters stated
+bash runs/smoke.sh                                       # 5-question end-to-end eval
+python -m pseudo_moe.pipeline "question" --name x --no-retrieval   # dev: Stage 1 only
+python -m pseudo_moe.pipeline "question" --name x --dev            # dev: cached, 5 components
 python Embeddings/Embed.py search "SUCI concealment" --db data/3gpp_index -k 5
 ```
 
