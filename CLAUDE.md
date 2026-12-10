@@ -17,7 +17,7 @@ crib sheet of about 5 retrieved spec chunks about that component.
 | 3. Filter: 100 chunks → about 5 per component, LLM judges by **component description, not chunk metadata** | `pseudo_moe/assigner.py` | done: description-embedding pre-filter (top 10) → parallel LLM judge 0–3 → targeted fallback search if < 2 score ≥ 2 |
 | 4. Pseudo-experts: one system prompt (crib sheet) per component, run in parallel | `pseudo_moe/answering.py` | done |
 | 5. Aggregator: merge expert answers or return them per component; list disagreements | `pseudo_moe/answering.py` | done (MCQ option / open answer + disagreements) |
-| Evaluation: baselines (no-RAG, RAG-5, budget-matched RAG-25), judge, IEEE report | `eval/` | done; first full run 2026-12-02 overnight (`results/overnight`) |
+| Evaluation: baselines (no-RAG, RAG-5, RAG-10 matched to Pseudo-MoE's ~10 distinct chunks, RAG-25), judge, IEEE report | `eval/` | done; first full run 2026-12-02 overnight (`results/overnight`) |
 
 `PseudoMoE` (`pseudo_moe/pipeline.py`) runs Stages 1–5 with models loaded once; the CLI and
 the evaluation both use it. Real questions select 1–4 components; about 85 s per question
@@ -33,11 +33,20 @@ the evaluation both use it. Real questions select 1–4 components; about 85 s p
   `eval/run_eval.py` requires all of them as flags (`--name`, `--n-mcq`, …, `--release`) and writes to
   `results/<name>/`. `study.json` pins the parameters; resuming a name with different ones is refused.
   `invocations.jsonl` records argv + git commit. No anonymous or default-parameter studies.
+- Run several studies back to back with `runs/queue.sh` (each study runs twice; the second pass retries failures).
 - `bash runs/overnight.sh`: random sample (seed 902), baselines first, then Pseudo-MoE interleaved MCQ/open until the
   deadline, then `judge.py` (pairwise win rate vs. no-RAG in both orders + 0–5 rubric, judge =
   same Qwen), then the report. Results are appended to `results.jsonl`; rerunning resumes.
   The cache is always off for evaluation.
-- `python eval/make_report.py results/<name>` (path required) rebuilds `report/report.pdf` (IEEEtran via
+- **Expert vote** (majority of the experts' MCQ options, no aggregator; ties → first Stage 1 component) is
+  a derived MCQ system in the report (`expert_vote` in `eval/make_report.py`). It is scored from the
+  Pseudo-MoE results' `expert_votes`, so it needs no extra run. It is MCQ only.
+- `bash runs/report.sh` builds the report from several studies: MCQ and pipeline statistics from `overnight`,
+  open questions from `open_full` (all 573), the crib-sheet ablation from `chunks10` / `chunks10_open`.
+  Open questions are also judged head-to-head, Pseudo-MoE vs. RAG-25 (`h2h` in `judgments.jsonl`).
+  Re-running the identical No-RAG baseline changed 12.5% of MCQ answers (Ollama batching is nondeterministic
+  even at temperature 0), so MCQ differences of a few points are noise.
+- `python eval/make_report.py results/<name>` [--open DIR --ablation-mcq DIR --ablation-open DIR] (main path required) rebuilds `report/report.pdf` (IEEEtran via
   `tectonic` in the conda env). Numbers come from `report/generated/*.tex` macros; the prose is
   in `report/report.tex` (copied from `eval/report_template.tex` only if missing, so hand edits survive).
 - `results/` and `report/` are gitignored.
@@ -100,7 +109,9 @@ Default: **local Qwen via Ollama** (`PSEUDO_MOE_BACKEND=ollama`, model `qwen3.6:
 - Start the server: `OLLAMA_NUM_PARALLEL=4 ollama serve` (logs: `~/.ollama/logs/`). Four parallel
   slots gave 2.25× throughput on the M1 Max; Stages 3–4 and the eval rely on it. It is not set to start at login,
   so after a reboot start it again before running the pipeline. Check: `curl localhost:11434/api/version`.
-  Don't launch `/Applications/Ollama.app`; it starts the old 0.18 server on the same port.
+  Don't launch `/Applications/Ollama.app`; it starts the old 0.18 server on the same port. If it is already
+  running (and can't be stopped), start the new server on another port with `OLLAMA_HOST=127.0.0.1:11435` and
+  export the same `OLLAMA_HOST` for the run scripts; the code, preflight and health check all follow it.
 - Context window is set explicitly (`PSEUDO_MOE_NUM_CTX`, default 32768). Ollama's default is too
   small for the full component table, and an overflow is silently truncated (the backend raises if it fills up).
 - Thinking is **off by default**. `--think [low|medium|high]` / `PSEUDO_MOE_THINK=low` turns it on.
@@ -136,5 +147,6 @@ Alternative: `--backend claude` (`claude-opus-5-5`; credentials from `ant auth l
 - Match LLM-produced component names to the table with `ComponentTable.resolve`; never trust raw names.
 - Every stage writes its inputs and outputs into the `Trace` (`with trace.stage("n_name") as rec:`).
   Evaluation reads these traces.
-- The whiteboard numbers (`max_components=8`, `broad_k=100`, `chunks_per_expert=5`) live in
+- The whiteboard numbers (`max_components=8`, `broad_k=100`, `chunks_per_expert=5`, `prefilter_k=10` Stage 3
+  candidates judged per component) live in
   `Settings`. Treat them as experiment parameters, not constants.

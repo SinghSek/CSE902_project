@@ -43,6 +43,7 @@ class Settings:
     max_components: int = field(default_factory=lambda: int(_env("PSEUDO_MOE_MAX_COMPONENTS", "8")))
     broad_k: int = 100               # Stage 2: chunks from naive RAG
     chunks_per_expert: int = 5       # Stage 3: crib-sheet size
+    prefilter_k: int = 10            # Stage 3: candidates per component the LLM judges (pre-filter top-k)
     release_filter: list[int] | None = None   # e.g. [18] to avoid mixed-release duplicates
     mode: str = "single"             # Stage 1: "single" or "two_hop"
 
@@ -83,6 +84,8 @@ def add_study_args(ap, required: bool) -> None:
     g.add_argument("--max-components", type=int, required=required, help="Stage 1 cap")
     g.add_argument("--broad-k", type=int, required=required, help="Stage 2 chunks")
     g.add_argument("--chunks-per-expert", type=int, required=required, help="Stage 3 crib-sheet size")
+    g.add_argument("--prefilter-k", type=int, required=required,
+                   help="Stage 3 candidates per component judged by the LLM (also the fallback search size)")
     g.add_argument("--release", type=parse_release, required=required,
                    help="Release filter: 'all', '18' or '17,18'")
 
@@ -114,6 +117,8 @@ def apply_study_args(s: Settings, a) -> Settings:
         s.broad_k = a.broad_k
     if a.chunks_per_expert is not None:
         s.chunks_per_expert = a.chunks_per_expert
+    if a.prefilter_k is not None:
+        s.prefilter_k = a.prefilter_k
     if a.release is not None:
         s.release_filter = a.release or None      # [] ("all") -> no filter
     return s

@@ -4,6 +4,8 @@
    the judge sees the question, the reference answer and two answers, and picks A, B or tie.
    Every pair is judged twice with the order swapped; win = 1, tie = 0.5, loss = 0, averaged.
 2. Rubric score 0-5 for each answer's correctness against the reference.
+3. Head-to-head: Pseudo-MoE vs. RAG-25 directly, same pairwise prompt and both orders. More sensitive
+   than comparing two win rates against No-RAG.
 
 The judge here is the same local Qwen that generates the answers (DeepSpecs used GPT-4o);
 self-preference bias applies equally to all systems but must be stated in the report.
@@ -21,8 +23,9 @@ from pydantic import BaseModel, Field
 
 # Systems compared pairwise against norag, and all systems with open answers
 log = logging.getLogger("eval")
-SYSTEMS_VS_BASE = ["rag5", "rag25", "pmoe"]
-ALL_OPEN_SYSTEMS = ["norag", "rag5", "rag25", "pmoe"]
+SYSTEMS_VS_BASE = ["rag5", "rag10", "rag25", "pmoe"]
+ALL_OPEN_SYSTEMS = ["norag", "rag5", "rag10", "rag25", "pmoe"]
+HEAD_TO_HEAD = [("pmoe", "rag25")]     # (system, opponent), kind "h2h"
 
 
 # Judge output schemas
@@ -78,6 +81,11 @@ def run_judging(out: Path, llm, open_questions, workers: int = 4) -> None:
                 for order in ("sys_first", "base_first"):
                     if ("pair", q.id, s, order) not in done:
                         jobs.append(("pair", q, s, order))
+        for s, opp in HEAD_TO_HEAD:
+            if (q.id, s) in ans and (q.id, opp) in ans:
+                for order in ("sys_first", "base_first"):
+                    if ("h2h", q.id, s, order) not in done:
+                        jobs.append(("h2h", q, s, order))
         for s in ALL_OPEN_SYSTEMS:
             if (q.id, s) in ans and ("rubric", q.id, s, "") not in done:
                 jobs.append(("rubric", q, s, ""))
@@ -87,10 +95,11 @@ def run_judging(out: Path, llm, open_questions, workers: int = 4) -> None:
         # Run one judgment and append it
         kind, q, s, order = job
         try:
-            # Pairwise: system vs. norag in the given order
-            if kind == "pair":
-                a, b = (ans[(q.id, s)], ans[(q.id, "norag")]) if order == "sys_first" else \
-                       (ans[(q.id, "norag")], ans[(q.id, s)])
+            # Pairwise: system vs. norag (pair) or vs. its head-to-head opponent (h2h), in the given order
+            if kind in ("pair", "h2h"):
+                base = "norag" if kind == "pair" else dict(HEAD_TO_HEAD)[s]
+                a, b = (ans[(q.id, s)], ans[(q.id, base)]) if order == "sys_first" else \
+                       (ans[(q.id, base)], ans[(q.id, s)])
                 user = (f"Question: {q.text}\n\nReference answer: {q.answer}\n\n"
                         f"Answer A:\n{a}\n\nAnswer B:\n{b}")
                 v = llm.structured(system=PAIR_SYSTEM, user=user, schema=PairVerdict, stage="judge.pair",
@@ -98,7 +107,7 @@ def run_judging(out: Path, llm, open_questions, workers: int = 4) -> None:
                 # Convert the verdict to the system's score (win 1, tie 0.5, loss 0)
                 sys_label = "A" if order == "sys_first" else "B"
                 value = 0.5 if v.winner == "tie" else float(v.winner == sys_label)
-                rec = {"kind": "pair", "qid": q.id, "system": s, "order": order, "winner": v.winner,
+                rec = {"kind": kind, "qid": q.id, "system": s, "opponent": base, "order": order, "winner": v.winner,
                        "system_score": value, "reasoning": v.reasoning}
             else:
                 # Rubric: score one answer 0-5

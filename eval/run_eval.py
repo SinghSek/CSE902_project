@@ -44,7 +44,8 @@ from pseudo_moe.retrieval import Retriever  # noqa: E402
 QA = REPO / "cse902_project_QAData" / "processed"
 MCQ_FILE = QA / "telco_orag" / "3gpp_standard_rel18.jsonl"     # = chat3gpp/teleqna_rel18.jsonl (same 780)
 OPEN_FILE = QA / "deepspecs" / "real_world_qa.jsonl"
-BASELINES = ["norag", "rag5", "rag25"]
+BASELINES = ["norag", "rag5", "rag10", "rag25"]
+RAG_K = {"rag5": 5, "rag10": 10, "rag25": 25}   # chunks given to each naive-RAG baseline
 log = logging.getLogger("eval")
 
 
@@ -101,11 +102,17 @@ def score(q: Question, pred) -> dict:
     return {}
 
 
+# Ollama server URL from OLLAMA_HOST (machine-specific, like the DB path), default localhost:11434
+def ollama_url() -> str:
+    host = os.environ.get("OLLAMA_HOST") or "127.0.0.1:11434"
+    return host if host.startswith("http") else f"http://{host}"
+
+
 # Ollama health check
 def ollama_alive() -> bool:
     import urllib.request
     try:
-        urllib.request.urlopen("http://localhost:11434/api/version", timeout=3)
+        urllib.request.urlopen(f"{ollama_url()}/api/version", timeout=3)
         return True
     except Exception:
         return False
@@ -136,7 +143,7 @@ def run_baselines(questions, llm, retriever, settings, store, broad_cache, worke
                     if q.id not in broad_cache:
                         broad_cache[q.id] = retriever.search(q.text, k=settings.broad_k,
                                                              release=settings.release_filter)
-                    chunks = broad_cache[q.id][: 5 if system == "rag5" else 25]
+                    chunks = broad_cache[q.id][: RAG_K[system]]
                 # Answer and record
                 pred = answer_direct(llm, q, chunks, stage=f"baseline.{system}")
                 rec = {"qid": q.id, "format": q.format, "system": system, **score(q, pred),
@@ -206,7 +213,9 @@ def run_pmoe(questions, pmoe: PseudoMoE, store, broad_cache, deadline: datetime,
 # Flags that define what a study measures (not how or when it runs).
 # The DB path is left out (it differs between machines); invocations.jsonl still records it.
 STUDY_KEYS = ["n_mcq", "n_open", "seed", "components", "backend", "model", "think", "num_ctx",
-              "effort", "mode", "max_components", "broad_k", "chunks_per_expert", "release"]
+              "effort", "mode", "max_components", "broad_k", "chunks_per_expert", "prefilter_k", "release"]
+# Parameters added after a study was recorded: their value before they were configurable
+LEGACY_DEFAULTS = {"prefilter_k": 10}
 
 
 def check_study(out: Path, settings: Settings, args) -> None:
@@ -218,7 +227,8 @@ def check_study(out: Path, settings: Settings, args) -> None:
     path = out / "study.json"
     if path.exists():
         old = json.loads(path.read_text())
-        diff = {k: (old.get(k), study[k]) for k in STUDY_KEYS if old.get(k) != study[k]}
+        diff = {k: (old.get(k, LEGACY_DEFAULTS.get(k)), study[k]) for k in STUDY_KEYS
+                if old.get(k, LEGACY_DEFAULTS.get(k)) != study[k]}
         if diff:
             sys.exit(f"results/{args.name} was run with other parameters (old, new): {diff}\n"
                      f"Use a new --name for a new study.")

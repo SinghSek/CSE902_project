@@ -70,7 +70,8 @@ class PseudoMoE:
         # Stage 3: crib sheet per component
         with trace.stage("3_assign") as rec:
             assignments = assign(q.text, comps, broad, self.llm, self.retriever,
-                                 per_component=s.chunks_per_expert, release=s.release_filter,
+                                 per_component=s.chunks_per_expert, candidates=s.prefilter_k,
+                                 release=s.release_filter,
                                  workers=self.workers)
             rec["assignments"] = [a.to_trace() for a in assignments]
 

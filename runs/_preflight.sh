@@ -22,14 +22,15 @@ preflight() {   # usage: preflight <backend> <db dir> <components csv>
     # Ollama is up and new enough (0.18 cannot run qwen3.6)
     if [[ "$backend" == "ollama" ]]; then
         local v
-        v="$(curl -s --max-time 5 localhost:11434/api/version | sed -E 's/.*"version":"([^"]*)".*/\1/')" || true
+        local host="${OLLAMA_HOST:-127.0.0.1:11434}"
+        v="$(curl -s --max-time 5 "${host#http://}/api/version" | sed -E 's/.*"version":"([^"]*)".*/\1/')" || true
         if [[ -z "$v" ]]; then
-            echo "preflight: Ollama is not running. Start it with:" >&2
+            echo "preflight: Ollama is not running on $host. Start it with:" >&2
             echo "  OLLAMA_NUM_PARALLEL=4 ~/Applications/Ollama.app/Contents/Resources/ollama serve" >&2
             exit 1
         fi
         if [[ "$(printf '%s\n' "0.40.0" "$v" | sort -V | head -1)" != "0.40.0" ]]; then
-            echo "preflight: Ollama server on :11434 is $v; need >= 0.40 (the /Applications 0.18 copy is running?)." >&2
+            echo "preflight: Ollama server on $host is $v; need >= 0.40 (the /Applications 0.18 copy is running?)." >&2
             echo "  Stop it, then: OLLAMA_NUM_PARALLEL=4 ~/Applications/Ollama.app/Contents/Resources/ollama serve" >&2
             exit 1
         fi

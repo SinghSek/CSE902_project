@@ -21,6 +21,7 @@ MODE="single"             # Stage 1: single | two_hop
 MAX_COMPONENTS=8          # Stage 1 cap
 BROAD_K=100               # Stage 2 chunks
 CHUNKS_PER_EXPERT=5       # Stage 3 crib-sheet size
+PREFILTER_K=10            # Stage 3 candidates per component judged by the LLM
 RELEASE="18"              # 'all' | '18' | '17,18'
 WORKERS=4                 # parallel LLM calls; must match OLLAMA_NUM_PARALLEL
 
@@ -31,4 +32,4 @@ preflight "$BACKEND" "$DB" "$COMPONENTS"
     --db "$DB" --components "$COMPONENTS" \
     --backend "$BACKEND" --model "$MODEL" --think "$THINK" --num-ctx "$NUM_CTX" --effort "$EFFORT" \
     --mode "$MODE" --max-components "$MAX_COMPONENTS" --broad-k "$BROAD_K" \
-    --chunks-per-expert "$CHUNKS_PER_EXPERT" --release "$RELEASE"
+    --chunks-per-expert "$CHUNKS_PER_EXPERT" --prefilter-k "$PREFILTER_K" --release "$RELEASE"

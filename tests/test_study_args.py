@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "eval"))
 # Every study flag, set
 FULL = ["--db", "d", "--components", "c.csv", "--backend", "ollama", "--model", "m", "--think", "off",
         "--num-ctx", "1000", "--effort", "medium", "--mode", "two_hop", "--max-components", "3",
-        "--broad-k", "50", "--chunks-per-expert", "4", "--release", "18"]
+        "--broad-k", "50", "--chunks-per-expert", "4", "--prefilter-k", "8", "--release", "18"]
 
 
 # Parser with only the study flags
@@ -60,5 +60,23 @@ def test_resume_with_other_parameters_is_refused(tmp_path):
     assert set(json.loads((tmp_path / "study.json").read_text())) == set(STUDY_KEYS)
     check_study(tmp_path, s, args)                   # same parameters: fine
     args.broad_k = 60
+    with pytest.raises(SystemExit):
+        check_study(tmp_path, apply_study_args(Settings(), args), args)
+
+
+def test_prefilter_k_reaches_settings():
+    assert apply_study_args(Settings(), parser(True).parse_args(FULL)).prefilter_k == 8
+
+
+def test_study_recorded_before_prefilter_k_resumes_at_legacy_value(tmp_path):
+    from run_eval import STUDY_KEYS, check_study
+    args = parser(True).parse_args(FULL[:-4] + ["--prefilter-k", "10", "--release", "18"])
+    for k, v in {"name": "t", "n_mcq": 2, "n_open": 1, "seed": 902}.items():
+        setattr(args, k, v)
+    s = apply_study_args(Settings(), args)
+    old = {k: getattr(args, k) for k in STUDY_KEYS if k != "prefilter_k"} | {"release": [18]}
+    (tmp_path / "study.json").write_text(json.dumps(old))
+    check_study(tmp_path, s, args)                     # 10 = the value before it was a parameter
+    args.prefilter_k = 20
     with pytest.raises(SystemExit):
         check_study(tmp_path, apply_study_args(Settings(), args), args)
