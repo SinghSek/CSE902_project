@@ -27,7 +27,8 @@ questions correctly, against \accPNoRag\% without retrieval ($p$\,=\,\pNoRag{}) 
 \rubPmoe{} of 5 against \rubNoRag{} without retrieval and \rubRagFive{} with RAG-5 (both
 significant), are on par with RAG-10, which sees about as many distinct passages (\rubRagTen{}), and
 trail RAG-25 (\rubRagTwentyFive{}). Crib sheets of \ablK{} instead of \mainK{} passages per expert
-give a rubric of \ablRub{} (\ablRd{} vs.\ RAG-25 on the same \ablOpenN{} questions). Re-running an
+tie with RAG-25 in a second run (\ablRd{} \ablRdCI{}), but Pseudo-MoE's own score does not change
+(\ablRub{}); the gap closes because RAG-25 scores lower in that run. Re-running an
 identical baseline changes \noiseFlip\% of its MCQ answers, so MCQ differences of a few points
 are within run-to-run variation. Pseudo-MoE costs \pmoeSec{}\,s and \llmCalls{} LLM calls per
 question.
@@ -176,7 +177,11 @@ comparable.
 (\ablAcc\% vs.\ \ablAccMain\% on the same \ablMcqN{} questions, $p$\,=\,\ablP). On the
 \ablOpenN{} open questions of the ablation run, Pseudo-MoE scores \ablRub{} against
 \ablRubRagTwentyFive{} for RAG-25 in the same run, a paired difference of \ablRd{} \ablRdCI{}
-(direct comparison: \ablHtoh\% \ablHtohCI). The cost rises to \ablSec\,s per question.
+(direct comparison: \ablHtoh\% \ablHtohCI), so in this run the two are tied. Pseudo-MoE itself scores
+the same with either crib-sheet size (\ablRub{} vs.\ \rubPmoe{}); what moves is RAG-25, re-run with
+identical settings, from \rubRagTwentyFive{} to \ablRubRagTwentyFive{}. Larger crib sheets therefore
+do not measurably improve Pseudo-MoE, and the RAG-25 lead in the main run is about as large as
+RAG-25's own run-to-run change. The cost rises to \ablSec\,s per question.
 
 \textbf{Run-to-run variation.} Two runs of the identical No-RAG baseline on the same \noiseN{}
 MCQ questions disagree on \noiseFlip\% of answers (accuracy \noiseAccA\% vs.\ \noiseAccB\%),
@@ -211,9 +216,10 @@ the experts (S4); S3 could be cached per component across questions.
 \section{Discussion and Limitations}
 \textbf{What the decomposition buys.} Pseudo-MoE clearly improves on the model's own knowledge
 and on short naive retrieval, and is at least as accurate as naive RAG on MCQ. On open questions
-its advantage disappears once naive RAG is given as many distinct passages, and RAG-25 is ahead;
-crib sheets are therefore best read as a way of \emph{selecting} passages per component, whose
-value depends on how many passages the experts receive (Table~\ref{tab:ablation}). The
+its advantage disappears once naive RAG is given as many distinct passages, and RAG-25 is ahead
+in one run and tied in another; doubling the crib sheets does not change Pseudo-MoE's score
+(Table~\ref{tab:ablation}). Crib sheets are therefore best read as a way of \emph{selecting} a
+small set of passages per component, not as a way to beat broad retrieval on answer quality. The
 multi-component split on MCQ points the same way: decomposition helps most when a question spans
 several components.
 \textbf{Sample size and noise.} One Pseudo-MoE question takes about a minute on a laptop, so MCQ
@@ -236,10 +242,10 @@ and questions about features outside the table get generic components.
 We built a training-free pseudo-mixture-of-experts system for 3GPP question answering in which
 experts are created per question from a component table and component-specific retrieval. With
 the same local model it is significantly better than no retrieval and than naive RAG over five
-passages, matches naive RAG over as many distinct passages as it uses, and trails naive RAG over
-25 passages on open questions; on MCQ all retrieval systems are within run-to-run variation of
-each other. The price is roughly ten LLM calls per question. Future work: larger crib sheets
-(Table~\ref{tab:ablation}), an external judge, richer component descriptions, caching crib sheets
+passages, matches naive RAG over as many distinct passages as it uses, and trails or ties naive
+RAG over 25 passages on open questions (larger crib sheets do not change this); on MCQ all retrieval systems are within run-to-run variation of
+each other. The price is roughly ten LLM calls per question. Future work: repeated runs to
+separate system differences from run-to-run variation, an external judge, richer component descriptions, caching crib sheets
 per component, routing single-component questions to plain RAG, and using expert disagreements to
 detect specification conflicts, the evaluation originally proposed for this project.
 
