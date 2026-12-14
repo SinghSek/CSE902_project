@@ -1,0 +1,998 @@
+{
+  "query": "How is a UE authenticated and its SUCI de-concealed during 5G initial registration?",
+  "started": "2026-12-02T20:55:50",
+  "config": {
+    "db_path": "/Users/gondkara/PycharmProjects/CSE902_project/data/3gpp_index",
+    "component_table": "/Users/gondkara/PycharmProjects/CSE902_project/Component_table/3gpp_quickref.csv",
+    "device": "auto",
+    "llm_backend": "ollama",
+    "ollama_model": "qwen3.6:35b",
+    "ollama_host": "None",
+    "ollama_num_ctx": "32768",
+    "ollama_think": "False",
+    "claude_model": "claude-opus-5-5",
+    "claude_effort": "medium",
+    "llm_cache": "False",
+    "llm_cache_dir": "/Users/gondkara/PycharmProjects/CSE902_project/.llm_cache",
+    "max_components": "8",
+    "broad_k": "100",
+    "chunks_per_expert": "5",
+    "release_filter": "[18]",
+    "trace_dir": "/Users/gondkara/PycharmProjects/CSE902_project/runs",
+    "mode": "single"
+  },
+  "stages": {
+    "1_components": {
+      "components": [
+        {
+          "name": "UE",
+          "category": "Network entity",
+          "description": "User Equipment: the subscriber device (ME + USIM).",
+          "reason": "The UE initiates the registration request and performs SUCI concealment using its home network public key.",
+          "confidence": "high",
+          "in_table": true
+        },
+        {
+          "name": "USIM",
+          "category": "Network entity",
+          "description": "Universal Subscriber Identity Module: holds SUPI/IMSI, key K, SUCI public key.",
+          "reason": "The USIM holds the SUPI and the home network public key required for SUCI concealment.",
+          "confidence": "high",
+          "in_table": true
+        },
+        {
+          "name": "AMF",
+          "category": "Network entity",
+          "description": "Access and Mobility Management Function: registration, mobility, paging, NAS termination.",
+          "reason": "The AMF terminates the NAS signalling, receives the SUCI, and forwards it to the AUSF for authentication.",
+          "confidence": "high",
+          "in_table": true
+        },
+        {
+          "name": "AUSF",
+          "category": "Network entity",
+          "description": "Authentication Server Function: runs 5G AKA / EAP-AKA' for the home network.",
+          "reason": "The AUSF acts as the security anchor, retrieves authentication vectors from the UDM/ARPF, and executes the 5G AKA/EAP-AKA' authentication with the UE.",
+          "confidence": "high",
+          "in_table": true
+        },
+        {
+          "name": "UDM",
+          "category": "Network entity",
+          "description": "Unified Data Management: subscription data, auth vectors, SUCI de-concealment.",
+          "reason": "The UDM contains the SIDF to de-conceal the SUCI into the SUPI and provides the authentication vectors.",
+          "confidence": "high",
+          "in_table": true
+        },
+        {
+          "name": "SIDF",
+          "category": "Network entity",
+          "description": "Subscription Identifier De-concealing Function (in UDM): SUCI to SUPI.",
+          "reason": "The Subscription Identifier De-concealing Function is explicitly responsible for converting the concealed SUCI back to the SUPI.",
+          "confidence": "high",
+          "in_table": true
+        },
+        {
+          "name": "ARPF",
+          "category": "Network entity",
+          "description": "Authentication credential Repository and Processing Function (in UDM): stores K, makes auth vectors.",
+          "reason": "The Authentication credential Repository and Processing Function stores the secret key K and generates the authentication vectors used by the AUSF.",
+          "confidence": "high",
+          "in_table": true
+        },
+        {
+          "name": "5G AKA",
+          "category": "Procedure",
+          "description": "5G AKA authentication.",
+          "reason": "This is the specific authentication procedure executed between the UE and the network during initial registration.",
+          "confidence": "high",
+          "in_table": true
+        }
+      ],
+      "seconds": 22.59
+    },
+    "2_broad_retrieval": {
+      "n_chunks": 100,
+      "top10": [
+        {
+          "id": "6894e62b7b5c5941034f7ba170c8538a0dfd4c79",
+          "citation": "TS 24.501 v18.14.0 §5.3.2",
+          "score": 0.03333,
+          "matched_by": [
+            "vec",
+            "fts"
+          ],
+          "context": "3GPP TS 24.501 V18.14.0 (Rel-18) | 5 Elementary procedures for 5GS mobility management > 5.3 General on elementary 5GMM procedures > 5.3.2 Permanent identifiers"
+        },
+        {
+          "id": "46cbc5ac7ec77d9909c536164aa2ad4a652d97cd",
+          "citation": "TS 24.501 v18.14.0 §5.3.2",
+          "score": 0.03227,
+          "matched_by": [
+            "vec",
+            "fts"
+          ],
+          "context": "3GPP TS 24.501 V18.14.0 (Rel-18) | 5 Elementary procedures for 5GS mobility management > 5.3 General on elementary 5GMM procedures > 5.3.2 Permanent identifiers"
+        },
+        {
+          "id": "df17fb7cc5dbb3e0314ba64e7ef61bd5857b7ed9",
+          "citation": "TS 24.501 v18.14.0 §5.3.2",
+          "score": 0.03002,
+          "matched_by": [
+            "vec",
+            "fts"
+          ],
+          "context": "3GPP TS 24.501 V18.14.0 (Rel-18) | 5 Elementary procedures for 5GS mobility management > 5.3 General on elementary 5GMM procedures > 5.3.2 Permanent identifiers"
+        },
+        {
+          "id": "2ae35416b8e010443953291f8954469ba522863e",
+          "citation": "TS 24.501 v18.14.0 §5.5.2.2.1",
+          "score": 0.02988,
+          "matched_by": [
+            "vec",
+            "fts"
+          ],
+          "context": "3GPP TS 24.501 V18.14.0 (Rel-18) | 5.5.2 De-registration procedure > 5.5.2.2 UE-initiated de-registration procedure > 5.5.2.2.1 UE-initiated de-registration procedure initiation"
+        },
+        {
+          "id": "87f21a94ea622222836c6481e33287b5c522ab5d",
+          "citation": "TS 23.632 v18.6.0 §5.2.2",
+          "score": 0.02985,
+          "matched_by": [
+            "vec",
+            "fts"
+          ],
+          "context": "3GPP TS 23.632 V18.6.0 (Rel-18) | 5 System procedures > 5.2 Authentication > 5.2.2 Vector Generation in HSS"
+        },
+        {
+          "id": "43b562864195b55326013daf5d29318eecddb01f",
+          "citation": "TS 24.501 v18.14.0 §5.5.1.2.2",
+          "score": 0.02947,
+          "matched_by": [
+            "vec",
+            "fts"
+          ],
+          "context": "3GPP TS 24.501 V18.14.0 (Rel-18) | 5.5.1 Registration procedure > 5.5.1.2 Registration procedure for initial registration > 5.5.1.2.2 Initial registration initiation"
+        },
+        {
+          "id": "cdbee8c608dff3f19dcf0c06459a72669c55ceec",
+          "citation": "TS 23.316 v18.7.0 §7.2.1.3",
+          "score": 0.02944,
+          "matched_by": [
+            "vec",
+            "fts"
+          ],
+          "context": "3GPP TS 23.316 V18.7.0 (Rel-18) | 7.2 Connection, Registration and Mobility Management procedures > 7.2.1 Registration Management procedures > 7.2.1.3 FN-RG Registration via W-5GAN"
+        },
+        {
+          "id": "991bbdb7d584ad31bceb5fbb0869044d78df042e",
+          "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+          "score": 0.02932,
+          "matched_by": [
+            "vec",
+            "fts"
+          ],
+          "context": "3GPP TS 23.502 V18.14.0 (Rel-18) | 4.2.2 Registration Management procedures > 4.2.2.2 Registration procedures > 4.2.2.2.2 General Registration"
+        },
+        {
+          "id": "c04ca83852c873ce70350af62469802d07bbe896",
+          "citation": "TS 24.501 v18.14.0 §5.5.1.2.3",
+          "score": 0.02837,
+          "matched_by": [
+            "vec",
+            "fts"
+          ],
+          "context": "3GPP TS 24.501 V18.14.0 (Rel-18) | 5.5.1 Registration procedure > 5.5.1.2 Registration procedure for initial registration > 5.5.1.2.3 5GMM common procedure initiation"
+        },
+        {
+          "id": "09350c462e09fffed0d29051499d61327d26934a",
+          "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+          "score": 0.02712,
+          "matched_by": [
+            "vec",
+            "fts"
+          ],
+          "context": "3GPP TS 23.502 V18.14.0 (Rel-18) | 4.2.2 Registration Management procedures > 4.2.2.2 Registration procedures > 4.2.2.2.2 General Registration"
+        }
+      ],
+      "seconds": 4.855
+    },
+    "3_assign": {
+      "assignments": [
+        {
+          "component": "UE",
+          "used_fallback": false,
+          "selected": [
+            {
+              "citation": "TS 24.501 v18.14.0 §5.3.2",
+              "relevance": 2,
+              "id": "6894e62b7b5c5941034f7ba170c8538a0dfd4c79"
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 2,
+              "id": "09350c462e09fffed0d29051499d61327d26934a"
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 2,
+              "id": "991bbdb7d584ad31bceb5fbb0869044d78df042e"
+            },
+            {
+              "citation": "TS 24.501 v18.14.0 §5.5.1.2.2",
+              "relevance": 2,
+              "id": "43b562864195b55326013daf5d29318eecddb01f"
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 2,
+              "id": "82e472c8bdf58b1ec1fb06b7f4f537293884ac99"
+            }
+          ],
+          "candidates": [
+            {
+              "citation": "TS 24.501 v18.14.0 §5.3.2",
+              "relevance": 2,
+              "cosine": 0.7091
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 2,
+              "cosine": 0.6941
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.3",
+              "relevance": 0,
+              "cosine": 0.6931
+            },
+            {
+              "citation": "TS 24.501 v18.14.0 §5.3.2",
+              "relevance": 1,
+              "cosine": 0.6768
+            },
+            {
+              "citation": "TS 23.632 v18.6.0 §5.2.2",
+              "relevance": 0,
+              "cosine": 0.6634
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 2,
+              "cosine": 0.66
+            },
+            {
+              "citation": "TS 24.501 v18.14.0 §5.5.1.2.2",
+              "relevance": 2,
+              "cosine": 0.6587
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 2,
+              "cosine": 0.6578
+            },
+            {
+              "citation": "TS 24.501 v18.14.0 §5.5.2.2.1",
+              "relevance": 0,
+              "cosine": 0.6576
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §9",
+              "relevance": 0,
+              "cosine": 0.651
+            }
+          ]
+        },
+        {
+          "component": "USIM",
+          "used_fallback": false,
+          "selected": [
+            {
+              "citation": "TS 24.501 v18.14.0 §5.3.2",
+              "relevance": 2,
+              "id": "6894e62b7b5c5941034f7ba170c8538a0dfd4c79"
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 2,
+              "id": "09350c462e09fffed0d29051499d61327d26934a"
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 2,
+              "id": "991bbdb7d584ad31bceb5fbb0869044d78df042e"
+            },
+            {
+              "citation": "TS 24.501 v18.14.0 §5.3.2",
+              "relevance": 1,
+              "id": "46cbc5ac7ec77d9909c536164aa2ad4a652d97cd"
+            },
+            {
+              "citation": "TS 23.501 v18.12.0 §5.9.2",
+              "relevance": 1,
+              "id": "8d3afbb181d3088daea3d12233c9b9a5333f3c71"
+            }
+          ],
+          "candidates": [
+            {
+              "citation": "TS 24.501 v18.14.0 §5.3.2",
+              "relevance": 2,
+              "cosine": 0.6896
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.3",
+              "relevance": 0,
+              "cosine": 0.6847
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 2,
+              "cosine": 0.6634
+            },
+            {
+              "citation": "TS 24.501 v18.14.0 §5.3.2",
+              "relevance": 1,
+              "cosine": 0.6633
+            },
+            {
+              "citation": "TS 23.632 v18.6.0 §5.2.2",
+              "relevance": 0,
+              "cosine": 0.6536
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 2,
+              "cosine": 0.649
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.1",
+              "relevance": 0,
+              "cosine": 0.6436
+            },
+            {
+              "citation": "TS 23.501 v18.12.0 §5.9.2",
+              "relevance": 1,
+              "cosine": 0.6317
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §9",
+              "relevance": 0,
+              "cosine": 0.6297
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.1",
+              "relevance": 0,
+              "cosine": 0.6266
+            }
+          ]
+        },
+        {
+          "component": "AMF",
+          "used_fallback": false,
+          "selected": [
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.3",
+              "relevance": 3,
+              "id": "27c3c8db382e00024973e98c036ed15356d0acee"
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.1",
+              "relevance": 3,
+              "id": "6d19a3bffb3149c7862c3bf8dcaa1d054a9ba849"
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.1",
+              "relevance": 3,
+              "id": "e80d18b5dd0d2992fcefd7020bf6ab8c786aa740"
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 3,
+              "id": "991bbdb7d584ad31bceb5fbb0869044d78df042e"
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §9",
+              "relevance": 3,
+              "id": "9c2914ec2a49ca43545787e77e35faa6ce24a678"
+            }
+          ],
+          "candidates": [
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.3",
+              "relevance": 3,
+              "cosine": 0.7257
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.1",
+              "relevance": 3,
+              "cosine": 0.7068
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.1",
+              "relevance": 3,
+              "cosine": 0.7065
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 3,
+              "cosine": 0.7027
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §9",
+              "relevance": 2,
+              "cosine": 0.6878
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 1,
+              "cosine": 0.6869
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §9",
+              "relevance": 3,
+              "cosine": 0.686
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.3",
+              "relevance": 2,
+              "cosine": 0.6783
+            },
+            {
+              "citation": "TS 24.501 v18.14.0 §5.3.2",
+              "relevance": 1,
+              "cosine": 0.677
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.3",
+              "relevance": 3,
+              "cosine": 0.6756
+            }
+          ]
+        },
+        {
+          "component": "AUSF",
+          "used_fallback": false,
+          "selected": [
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.1",
+              "relevance": 3,
+              "id": "6d19a3bffb3149c7862c3bf8dcaa1d054a9ba849"
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.3",
+              "relevance": 3,
+              "id": "27c3c8db382e00024973e98c036ed15356d0acee"
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §9",
+              "relevance": 3,
+              "id": "9c2914ec2a49ca43545787e77e35faa6ce24a678"
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 3,
+              "id": "991bbdb7d584ad31bceb5fbb0869044d78df042e"
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.1",
+              "relevance": 3,
+              "id": "e80d18b5dd0d2992fcefd7020bf6ab8c786aa740"
+            }
+          ],
+          "candidates": [
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.1",
+              "relevance": 3,
+              "cosine": 0.7048
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.3",
+              "relevance": 3,
+              "cosine": 0.693
+            },
+            {
+              "citation": "TS 23.632 v18.6.0 §5.2.2",
+              "relevance": 0,
+              "cosine": 0.6729
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §9",
+              "relevance": 3,
+              "cosine": 0.6604
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 3,
+              "cosine": 0.6593
+            },
+            {
+              "citation": "TS 23.501 v18.12.0 §5.30.2.9.2",
+              "relevance": 2,
+              "cosine": 0.6584
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.1",
+              "relevance": 3,
+              "cosine": 0.658
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.4",
+              "relevance": 2,
+              "cosine": 0.6552
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §9",
+              "relevance": 0,
+              "cosine": 0.6548
+            },
+            {
+              "citation": "TS 24.501 v18.14.0 §5.4.1.3.1",
+              "relevance": 0,
+              "cosine": 0.6481
+            }
+          ]
+        },
+        {
+          "component": "UDM",
+          "used_fallback": false,
+          "selected": [
+            {
+              "citation": "TS 23.632 v18.6.0 §5.2.2",
+              "relevance": 3,
+              "id": "87f21a94ea622222836c6481e33287b5c522ab5d"
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.3",
+              "relevance": 3,
+              "id": "27c3c8db382e00024973e98c036ed15356d0acee"
+            },
+            {
+              "citation": "TS 23.501 v18.12.0 §6.2.7",
+              "relevance": 2,
+              "id": "6aeef3147ececed36ebfe29a6303878dcba95ded"
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 2,
+              "id": "991bbdb7d584ad31bceb5fbb0869044d78df042e"
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.4",
+              "relevance": 2,
+              "id": "6a32095840fcfb5e7a639dbea334afa20a19a0d1"
+            }
+          ],
+          "candidates": [
+            {
+              "citation": "TS 23.632 v18.6.0 §5.2.2",
+              "relevance": 3,
+              "cosine": 0.7214
+            },
+            {
+              "citation": "TS 23.501 v18.12.0 §6.2.7",
+              "relevance": 2,
+              "cosine": 0.6968
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.3",
+              "relevance": 3,
+              "cosine": 0.6815
+            },
+            {
+              "citation": "TS 23.501 v18.12.0 §7.2.5",
+              "relevance": 1,
+              "cosine": 0.681
+            },
+            {
+              "citation": "TS 24.501 v18.14.0 §5.3.2",
+              "relevance": 0,
+              "cosine": 0.6578
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 2,
+              "cosine": 0.6566
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.1",
+              "relevance": 1,
+              "cosine": 0.655
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 0,
+              "cosine": 0.6518
+            },
+            {
+              "citation": "TS 24.501 v18.14.0 §5.3.2",
+              "relevance": 0,
+              "cosine": 0.6421
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.4",
+              "relevance": 2,
+              "cosine": 0.6336
+            }
+          ]
+        },
+        {
+          "component": "SIDF",
+          "used_fallback": false,
+          "selected": [
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.3",
+              "relevance": 3,
+              "id": "27c3c8db382e00024973e98c036ed15356d0acee"
+            },
+            {
+              "citation": "TS 23.501 v18.12.0 §7.2.5",
+              "relevance": 2,
+              "id": "077614747a215522d88e16eee48ba39661a109a4"
+            },
+            {
+              "citation": "TS 23.632 v18.6.0 §5.2.2",
+              "relevance": 2,
+              "id": "87f21a94ea622222836c6481e33287b5c522ab5d"
+            },
+            {
+              "citation": "TS 24.501 v18.14.0 §5.3.2",
+              "relevance": 1,
+              "id": "6894e62b7b5c5941034f7ba170c8538a0dfd4c79"
+            },
+            {
+              "citation": "TS 23.501 v18.12.0 §5.9.2",
+              "relevance": 1,
+              "id": "8d3afbb181d3088daea3d12233c9b9a5333f3c71"
+            }
+          ],
+          "candidates": [
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.3",
+              "relevance": 3,
+              "cosine": 0.7308
+            },
+            {
+              "citation": "TS 24.501 v18.14.0 §5.3.2",
+              "relevance": 1,
+              "cosine": 0.7151
+            },
+            {
+              "citation": "TS 23.501 v18.12.0 §7.2.5",
+              "relevance": 2,
+              "cosine": 0.6872
+            },
+            {
+              "citation": "TS 23.632 v18.6.0 §5.2.2",
+              "relevance": 2,
+              "cosine": 0.6827
+            },
+            {
+              "citation": "TS 23.501 v18.12.0 §5.9.2",
+              "relevance": 1,
+              "cosine": 0.681
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 1,
+              "cosine": 0.6728
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §9",
+              "relevance": 0,
+              "cosine": 0.6626
+            },
+            {
+              "citation": "TS 24.501 v18.14.0 §5.3.2",
+              "relevance": 0,
+              "cosine": 0.6625
+            },
+            {
+              "citation": "TS 23.501 v18.12.0 §5.9.2",
+              "relevance": 1,
+              "cosine": 0.6458
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.1",
+              "relevance": 1,
+              "cosine": 0.6457
+            }
+          ]
+        },
+        {
+          "component": "ARPF",
+          "used_fallback": false,
+          "selected": [
+            {
+              "citation": "TS 23.632 v18.6.0 §5.2.2",
+              "relevance": 3,
+              "id": "87f21a94ea622222836c6481e33287b5c522ab5d"
+            },
+            {
+              "citation": "TS 23.501 v18.12.0 §6.2.7",
+              "relevance": 3,
+              "id": "6aeef3147ececed36ebfe29a6303878dcba95ded"
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.3",
+              "relevance": 2,
+              "id": "27c3c8db382e00024973e98c036ed15356d0acee"
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 2,
+              "id": "991bbdb7d584ad31bceb5fbb0869044d78df042e"
+            },
+            {
+              "citation": "TS 23.501 v18.12.0 §7.2.5",
+              "relevance": 2,
+              "id": "077614747a215522d88e16eee48ba39661a109a4"
+            }
+          ],
+          "candidates": [
+            {
+              "citation": "TS 23.632 v18.6.0 §5.2.2",
+              "relevance": 3,
+              "cosine": 0.7096
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.3",
+              "relevance": 2,
+              "cosine": 0.6794
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.1",
+              "relevance": 1,
+              "cosine": 0.6625
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 2,
+              "cosine": 0.6435
+            },
+            {
+              "citation": "TS 23.501 v18.12.0 §7.2.5",
+              "relevance": 2,
+              "cosine": 0.641
+            },
+            {
+              "citation": "TS 23.501 v18.12.0 §6.2.7",
+              "relevance": 3,
+              "cosine": 0.6403
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.4",
+              "relevance": 1,
+              "cosine": 0.6323
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 0,
+              "cosine": 0.6318
+            },
+            {
+              "citation": "TS 23.501 v18.12.0 §5.30.2.9.2",
+              "relevance": 2,
+              "cosine": 0.6316
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.3",
+              "relevance": 1,
+              "cosine": 0.62
+            }
+          ]
+        },
+        {
+          "component": "5G AKA",
+          "used_fallback": false,
+          "selected": [
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.3",
+              "relevance": 3,
+              "id": "27c3c8db382e00024973e98c036ed15356d0acee"
+            },
+            {
+              "citation": "TS 23.632 v18.6.0 §5.2.2",
+              "relevance": 3,
+              "id": "87f21a94ea622222836c6481e33287b5c522ab5d"
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 2,
+              "id": "09350c462e09fffed0d29051499d61327d26934a"
+            },
+            {
+              "citation": "TS 24.501 v18.14.0 §5.3.2",
+              "relevance": 2,
+              "id": "6894e62b7b5c5941034f7ba170c8538a0dfd4c79"
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.1",
+              "relevance": 2,
+              "id": "6d19a3bffb3149c7862c3bf8dcaa1d054a9ba849"
+            }
+          ],
+          "candidates": [
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.3",
+              "relevance": 3,
+              "cosine": 0.6638
+            },
+            {
+              "citation": "TS 24.501 v18.14.0 §5.4.1.3.5",
+              "relevance": 1,
+              "cosine": 0.6577
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §4.2.2.2.2",
+              "relevance": 2,
+              "cosine": 0.6575
+            },
+            {
+              "citation": "TS 24.501 v18.14.0 §5.3.2",
+              "relevance": 2,
+              "cosine": 0.6571
+            },
+            {
+              "citation": "TS 23.632 v18.6.0 §5.2.2",
+              "relevance": 3,
+              "cosine": 0.6567
+            },
+            {
+              "citation": "TS 24.501 v18.14.0 §5.4.1.3.1",
+              "relevance": 1,
+              "cosine": 0.6562
+            },
+            {
+              "citation": "TS 23.502 v18.14.0 §9",
+              "relevance": 0,
+              "cosine": 0.6509
+            },
+            {
+              "citation": "TS 23.316 v18.7.0 §7.2.1.1",
+              "relevance": 2,
+              "cosine": 0.6438
+            },
+            {
+              "citation": "TS 24.501 v18.14.0 §5.3.2",
+              "relevance": 1,
+              "cosine": 0.6365
+            },
+            {
+              "citation": "TS 24.501 v18.14.0 §5.4.1.3.2",
+              "relevance": 1,
+              "cosine": 0.6303
+            }
+          ]
+        }
+      ],
+      "seconds": 90.348
+    },
+    "4_experts": {
+      "experts": [
+        {
+          "component": "UE",
+          "covered": true,
+          "confidence": "high",
+          "answer": "During 5G initial registration, the UE authenticates itself and enables the network to de-conceal its SUCI through the following process:\n\n1. **SUCI Provisioning**: The UE derives the SUCI by using the provisioned public key of the Home Public Land Mobile Network (HPLMN) [3]. This SUCI is a privacy-preserving identifier containing the concealed Subscription Permanent Identifier (SUPI) [1].\n\n2. **Initial Registration Message**: When performing an Initial Registration, if the UE does not have a valid 5G-GUTI or other preferred identifiers, it includes the SUCI in the Registration Request message [2], [4], [5]. Alternatively, if the network requests it via an Identity Request message (e.g., if the SUCI was not provided initially), the UE responds with an Identity Response message including the SUCI [3].\n\n3. **Authentication Trigger**: The Access and Mobility Management Function (AMF) may decide to initiate authentication by invoking the Authentication Server Function (AUSF) [3]. The AMF selects the AUSF based on the SUPI or SUCI [3].\n\n4. **De-concealing and Verification**: The AUSF executes the authentication procedure as specified in TS 33.501 [3]. This process involves the AUSF selecting a Unified Data Management (UDM) to obtain authentication data [3]. Through this cryptographic interaction using the HPLMN's public key (known to the network via the UDM/UDR), the network can de-conceal the SUCI to retrieve the SUPI and verify the UE's identity [1], [3].",
+          "citations": [
+            "TS 24.501 v18.14.0 §5.3.2",
+            "TS 23.502 v18.14.0 §4.2.2.2.2",
+            "TS 23.502 v18.14.0 §4.2.2.2.2",
+            "TS 24.501 v18.14.0 §5.5.1.2.2",
+            "TS 23.502 v18.14.0 §4.2.2.2.2"
+          ]
+        },
+        {
+          "component": "USIM",
+          "covered": true,
+          "confidence": "high",
+          "answer": "Based on the provided specifications, the process of authenticating a UE and handling its SUCI (Subscription Concealed Identifier) during 5G initial registration involves the following steps:\n\n1. **SUCI Provisioning and Generation**: The UE holds the SUPI (Subscription Permanent Identifier) and the public key of the Home PLMN (HPLMN) in the USIM [1]. During initial registration, if the UE does not have a valid 5G-GUTI, it includes the SUCI in the REGISTRATION REQUEST message [1]. The SUCI is generated by concealing the SUPI using the provisioned public key of the HPLMN [3]. If specific conditions are met (e.g., no public key provisioned, null-scheme configured, or emergency services), the UE may use a \"null-scheme\" where the SUCI contains the unconcealed SUPI [4].\n\n2. **SUCI Retrieval**: If the SUCI is not provided in the initial registration request or cannot be retrieved from an old AMF, the AMF initiates an Identity Request procedure to request the SUCI from the UE [3]. The UE responds with an IDENTITY RESPONSE message containing the SUCI, derived using the provisioned public key of the HPLMN [3].\n\n3. **Authentication Execution**: Upon receiving the SUCI (or SUPI), the AMF may decide to initiate authentication by invoking the AUSF (Authentication Server Function) [3]. The AMF selects an AUSF based on the SUPI or SUCI [3].\n\n4. **De-concealing and Key Retrieval**: The AUSF executes the authentication procedure as specified in TS 33.501 [3]. To perform this, the AUSF selects a UDM (Unified Data Management) and retrieves authentication data from it [3]. While the passages do not explicitly detail the cryptographic de-concealing algorithm, they imply that the network side (specifically the UDM/AUSF) uses the corresponding private key (implied by the public key provisioned in the USIM for generation) to de-conceal the SUCI back to the SUPI to retrieve the necessary authentication vectors (key K) stored in the USIM/UDM [1], [3]. The USIM holds the key K and SUPI, which are essential for this authentication process [1].",
+          "citations": [
+            "TS 24.501 v18.14.0 §5.3.2",
+            "TS 23.502 v18.14.0 §4.2.2.2.2",
+            "TS 23.502 v18.14.0 §4.2.2.2.2",
+            "TS 24.501 v18.14.0 §5.3.2",
+            "TS 23.501 v18.12.0 §5.9.2"
+          ]
+        },
+        {
+          "component": "AMF",
+          "covered": true,
+          "confidence": "high",
+          "answer": "During 5G initial registration, the AMF handles UE authentication and SUCI de-concealment through the following steps:\n\n1. **SUCI Retrieval**: If the SUCI is not initially provided by the UE or retrieved from an old AMF, the AMF initiates an Identity Request procedure by sending an Identity Request message to the UE [4]. The UE responds with an Identity Response message containing the SUCI, which it derives using the provisioned public key of its Home PLMN (HPLMN) [4].\n\n2. **AUSF Selection**: The AMF selects an Authentication Server Function (AUSF) based on the SUPI or SUCI, as specified in TS 23.501 clause 6.3.4 [3], [4], [5].\n\n3. **Authentication Request**: The AMF sends an authentication request to the AUSF (e.g., `Nausf_UEAuthentication_Authenticate`) containing the SUCI [1], [4].\n\n4. **SUCI De-concealment (Mapping to SUPI)**: \n   - The AUSF selects a Unified Data Management (UDM) function and sends a request (`Nudm_UEAuthentication_Get Request`) to the UDM, including the SUCI [1], [4].\n   - The UDM invokes the Security Identity Filter (SIDF) to map the SUCI to the corresponding Subscription Permanent Identifier (SUPI) [1].\n   - The UDM returns the SUPI to the AUSF in the response message (`Nudm_UEAuthentication_Get Response`) [1].\n\n5. **Authentication Execution**: The AUSF executes the authentication procedure as specified in TS 33.501, obtaining authentication data from the UDM [2], [4], [5].\n\n6. **Result Delivery**: Upon successful authentication, the AUSF sends a response to the AMF (`Nausf_UEAuthentication_Authenticate Response`) indicating that authentication is successful and containing the SUPI corresponding to the SUCI [1]. The AMF then proceeds with further registration steps, such as NAS security establishment [2].",
+          "citations": [
+            "TS 23.316 v18.7.0 §7.2.1.3",
+            "TS 23.316 v18.7.0 §7.2.1.1",
+            "TS 23.316 v18.7.0 §7.2.1.1",
+            "TS 23.502 v18.14.0 §4.2.2.2.2",
+            "TS 23.502 v18.14.0 §9"
+          ]
+        },
+        {
+          "component": "AUSF",
+          "covered": true,
+          "confidence": "high",
+          "answer": "During 5G initial registration, the authentication and SUCI de-concealment process involves the following steps from the AUSF's perspective:\n\n1. **AUSF Selection**: The AMF selects an AUSF based on the SUPI or SUCI [3], [4], [5].\n2. **Authentication Request**: The AMF sends an authentication request to the AUSF (e.g., `Nausf_UEAuthentication_Authenticate`), which includes the UE's SUCI and the selected PLMN or SNPN ID [3], [4], [5]. In specific scenarios like FN-RG registration via W-5GAN, the AMF may also indicate that the W-5GAN has already authenticated the device [2].\n3. **UDM Interaction**: The AUSF selects a UDM and retrieves authentication data from it [1], [3], [4]. The UDM invokes the SIDF (Security Identity Derivation Function) to map the SUCI to the SUPI [2].\n4. **Authentication Execution**: The AUSF executes the authentication of the UE as specified in TS 33.501, typically using 5G AKA or EAP-AKA' protocols [1], [3], [4].\n5. **Response and Security Context**: Upon successful authentication, the AUSF provides relevant security-related information to the AMF [1]. Crucially, if the AMF provided a SUCI, the AUSF returns the SUPI to the AMF only after the authentication is successfully completed [1]. In some cases, the UDM response may indicate that further authentication is not required if prior authentication occurred (e.g., via W-5GAN) [2].",
+          "citations": [
+            "TS 23.316 v18.7.0 §7.2.1.1",
+            "TS 23.316 v18.7.0 §7.2.1.3",
+            "TS 23.502 v18.14.0 §9",
+            "TS 23.502 v18.14.0 §4.2.2.2.2",
+            "TS 23.316 v18.7.0 §7.2.1.1"
+          ]
+        },
+        {
+          "component": "UDM",
+          "covered": true,
+          "confidence": "high",
+          "answer": "During 5G initial registration, the authentication and SUCI de-concealment process involves the following steps:\n\n1. **SUCI Provisioning**: If the UE does not provide a SUCI (Supplemental Identifier) or it is not retrieved from an old AMF, the AMF initiates an Identity Request procedure to obtain the SUCI from the UE [4]. The UE derives the SUCI using the provisioned public key of its Home PLMN (HPLMN) [4].\n\n2. **Authentication Trigger**: The AMF may decide to initiate authentication by selecting an AUSF (Authentication Server Function) based on the SUPI or SUCI and sending a request (e.g., Nausf_UEAuthentication_Authenticate) to the AUSF [4].\n\n3. **SUCI De-concealment**: The AUSF selects a UDM (Unified Data Management) function [4]. The UDM invokes the SIDF (Subscription Identifier De-concealment Function) to map the received SUCI to the clear-text SUPI (Subscription Permanent Identifier) [2]. Alternatively, if the UDM receives an Authentication Vector request containing a SUCI, it performs the SUCI to SUPI de-concealment itself [1].\n\n4. **Authentication Vector Generation**: The UDM retrieves authentication subscription information from the 5GS-UDR (Unified Data Repository) using the SUPI [1]. It then requests an authentication vector from the HSS (Home Subscriber Server) using the Nhss_UEAuthentication_Get service operation, providing the IMSI, authentication method, and serving network name [1]. The HSS calculates the authentication vector based on this information and subscription data [1].\n\n5. **Completion**: The UDM returns the SUPI and relevant authentication data to the AUSF [2]. The AUSF then performs the authentication procedure with the UE as specified in TS 33.501 [4].",
+          "citations": [
+            "TS 23.632 v18.6.0 §5.2.2",
+            "TS 23.316 v18.7.0 §7.2.1.3",
+            "TS 23.501 v18.12.0 §6.2.7",
+            "TS 23.502 v18.14.0 §4.2.2.2.2",
+            "TS 23.502 v18.14.0 §4.2.2.2.4"
+          ]
+        },
+        {
+          "component": "SIDF",
+          "covered": true,
+          "confidence": "high",
+          "answer": "During the 5G initial registration procedure, the UE provides its Subscription Permanent Identifier (SUPI) in concealed form as a Subscription Concealed Identifier (SUCI) to the network [4]. Specifically, the UE includes the SUCI in the REGISTRATION REQUEST message when attempting initial registration and no valid 5G-GUTI is available [4].\n\nThe authentication and de-concealment process proceeds as follows:\n1. The Access and Mobility Management Function (AMF) receives the SUCI from the UE [1].\n2. The AMF selects an Authentication Server Function (AUSF) based on the SUCI and sends an authentication request (Nausf_UEAuthentication_Authenticate) to the AUSF, containing the SUCI [1].\n3. The AUSF selects a Unified Data Management (UDM) function and sends a Nudm_UEAuthentication_Get Request to the UDM, which contains the SUCI [1].\n4. The UDM invokes the Subscription Identifier De-concealing Function (SIDF) to map the received SUCI back to the corresponding SUPI [1]. This de-concealment is also referenced as part of the Nudm_UEIdentifier service operation in TS 23.501 [2] and is performed by the UDM when it receives an Authentication Vector request containing a SUCI [3].\n5. The UDM sends a response to the AUSF containing the de-concealed SUPI [1].\n6. The AUSF then sends a response to the AMF indicating that authentication is successful, which includes the SUPI corresponding to the SUCI [1].",
+          "citations": [
+            "TS 23.316 v18.7.0 §7.2.1.3",
+            "TS 23.501 v18.12.0 §7.2.5",
+            "TS 23.632 v18.6.0 §5.2.2",
+            "TS 24.501 v18.14.0 §5.3.2",
+            "TS 23.501 v18.12.0 §5.9.2"
+          ]
+        },
+        {
+          "component": "ARPF",
+          "covered": true,
+          "confidence": "high",
+          "answer": "During 5G initial registration, the authentication and SUCI de-concealment process involves the following steps from the perspective of the UDM/ARPF:\n\n1. **SUCI Reception**: The AMF receives a Registration Request containing the SUCI (Supplemental Unified Subscriber Identity) from the UE [4].\n2. **AUSF Selection and Request**: The AMF selects an AUSF and sends an authentication request (`Nausf_UEAuthentication_Authenticate`) to it, including the SUCI [3], [4].\n3. **UDM Selection**: The AUSF selects a UDM and sends a `Nudm_UEAuthentication_Get` Request to the UDM, which contains the SUCI [3], [4].\n4. **SUCI De-concealment**: Upon receiving the request with the SUCI, the UDM performs the de-concealment of the SUCI to retrieve the SUPI (Subscription Permanent Identifier) [1], [3]. This is done by invoking the SIDF (Subscription Identifier De-concealing Function) [3].\n5. **Authentication Vector Generation**: The UDM uses the retrieved SUPI to query the 5GS-UDR for Authentication Subscription Information, which includes the subscribed authentication method (e.g., 5G_AKA or EAP-AKA') and an indicator that authentication vector generation shall be performed in the HSS/ARPF [1].\n6. **Vector Calculation**: The UDM (acting as ARPF) calculates the requested authentication vector taking into account the serving network name, the authentication method, and the subscription data retrieved from the UDR [1].\n7. **Response**: The UDM sends a `Nudm_UEAuthentication_Get` Response to the AUSF containing the SUPI and the generated authentication credentials/data [3], [4].\n8. **Completion**: The AUSF uses this data to perform the authentication with the UE and sends an authentication response back to the AMF, indicating success or failure [3], [4].",
+          "citations": [
+            "TS 23.632 v18.6.0 §5.2.2",
+            "TS 23.501 v18.12.0 §6.2.7",
+            "TS 23.316 v18.7.0 §7.2.1.3",
+            "TS 23.502 v18.14.0 §4.2.2.2.2",
+            "TS 23.501 v18.12.0 §7.2.5"
+          ]
+        },
+        {
+          "component": "5G AKA",
+          "covered": true,
+          "confidence": "high",
+          "answer": "During 5G initial registration, the UE authenticates itself and its SUCI (Subscription Concealed Identifier) is de-concealed through the following steps:\n\n1. **SUCI Transmission**: The UE sends a Registration Request message containing its SUCI to the network when it does not have a valid 5G-GUTI [3], [4].\n2. **AUSF Selection**: Upon receiving the SUCI, the AMF selects an Authentication Server Function (AUSF) based on the SUCI [1].\n3. **Authentication Request**: The AMF sends an authentication request to the AUSF, including the SUCI [1].\n4. **UDM Selection and Request**: The AUSF selects a Unified Data Management (UDM) entity and sends a request to it, containing the SUCI [1], [5].\n5. **SUCI De-concealment**: The UDM invokes the Service Identity Module Function (SIDF) to map the SUCI to the SUPI (Subscription Permanent Identifier), effectively de-concealing the identifier [1]. Alternatively, the UDM performs SUCI to SUPI de-concealment upon receiving the authentication vector request [2].\n6. **Authentication Vector Retrieval**: The UDM retrieves authentication subscription information and requests an authentication vector from the HSS/AuC/ARPF if necessary [2].\n7. **Response**: The UDM sends a response to the AUSF containing the SUPI corresponding to the SUCI and an indication that authentication is successful (or not required in specific cases like FN-RG) [1].\n8. **Finalization**: The AUSF returns the SUPI to the AMF only after the authentication is successful [5].",
+          "citations": [
+            "TS 23.316 v18.7.0 §7.2.1.3",
+            "TS 23.632 v18.6.0 §5.2.2",
+            "TS 23.502 v18.14.0 §4.2.2.2.2",
+            "TS 24.501 v18.14.0 §5.3.2",
+            "TS 23.316 v18.7.0 §7.2.1.1"
+          ]
+        }
+      ],
+      "seconds": 78.274
+    },
+    "5_aggregate": {
+      "prediction": {
+        "answer_index": null,
+        "answer_text": "During 5G initial registration, a UE without a valid 5G-GUTI sends a Registration Request containing its Subscription Concealed Identifier (SUCI). The SUCI is generated by concealing the Subscription Permanent Identifier (SUPI) using the Home PLMN’s public key. Upon receiving the SUCI, the AMF selects an Authentication Server Function (AUSF) and forwards it via Nausf_UEAuthentication_Authenticate.\n\nThe AUSF then queries a Unified Data Management (UDM) function with Nudm_UEAuthentication_Get Request. The UDM invokes the Subscription Identifier De-concealment Function (SIDF) to map the SUCI back to the clear-text SUPI using the corresponding private key. Once de-concealed, the UDM retrieves authentication data from the 5GS-UDR and generates authentication vectors.\n\nThe AUSF executes the 5G AKA or EAP-AKA' protocol with the UE. Upon successful authentication, the AUSF returns the SUPI to the AMF. This process ensures the UE’s identity is verified while protecting privacy during initial access.",
+        "detail": {
+          "disagreements": []
+        }
+      },
+      "seconds": 11.345
+    },
+    "total_seconds": {
+      "seconds": 224.8
+    }
+  },
+  "llm_usage": {
+    "calls": 18,
+    "cached_calls": 0,
+    "input_tokens": 64503,
+    "output_tokens": 6351
+  }
+}

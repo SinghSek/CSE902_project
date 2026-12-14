@@ -1,0 +1,64 @@
+07:34:45 INFO sample: 200 MCQ + 50 open; Pseudo-MoE deadline 2026-12-03 09:00:00
+07:34:52 INFO Loading Qwen/Qwen3-Embedding-4B on mps (float16)
+07:34:52 WARNING The `tokenizer_kwargs` argument was renamed and is now deprecated. Please use `processor_kwargs` instead.
+07:34:52 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+07:34:52 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+07:34:52 WARNING Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+07:34:52 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+07:34:52 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+07:34:52 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+07:34:52 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+07:34:52 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+07:34:52 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:05<33:59,  5.14s/it]Loading weights:  30%|██▉       | 119/398 [00:05<00:08, 31.13it/s]Loading weights:  38%|███▊      | 151/398 [00:06<00:07, 32.40it/s]Loading weights:  43%|████▎     | 170/398 [00:06<00:06, 32.94it/s]Loading weights:  46%|████▌     | 183/398 [00:07<00:06, 32.10it/s]Loading weights:  48%|████▊     | 193/398 [00:07<00:06, 32.08it/s]Loading weights:  51%|█████     | 201/398 [00:07<00:06, 29.75it/s]Loading weights:  53%|█████▎    | 212/398 [00:08<00:06, 28.46it/s]Loading weights:  56%|█████▌    | 223/398 [00:08<00:05, 29.32it/s]Loading weights:  59%|█████▉    | 234/398 [00:09<00:05, 29.53it/s]Loading weights:  62%|██████▏   | 245/398 [00:09<00:04, 31.68it/s]Loading weights:  64%|██████▍   | 256/398 [00:09<00:04, 32.49it/s]Loading weights:  67%|██████▋   | 267/398 [00:09<00:03, 32.91it/s]Loading weights:  70%|██████▉   | 278/398 [00:10<00:03, 33.26it/s]Loading weights:  73%|███████▎  | 289/398 [00:10<00:03, 33.59it/s]Loading weights:  75%|███████▌  | 300/398 [00:11<00:03, 30.66it/s]Loading weights:  78%|███████▊  | 311/398 [00:11<00:02, 31.91it/s]Loading weights:  81%|████████  | 322/398 [00:11<00:02, 32.39it/s]Loading weights:  84%|████████▎ | 333/398 [00:12<00:01, 33.62it/s]Loading weights:  86%|████████▋ | 344/398 [00:12<00:01, 34.41it/s]Loading weights:  89%|████████▉ | 355/398 [00:12<00:01, 33.67it/s]Loading weights:  92%|█████████▏| 366/398 [00:12<00:00, 34.33it/s]Loading weights:  94%|█████████▍| 375/398 [00:13<00:00, 40.42it/s]Loading weights:  95%|█████████▌| 380/398 [00:13<00:00, 26.73it/s]Loading weights:  97%|█████████▋| 388/398 [00:14<00:00, 22.14it/s]Loading weights: 100%|██████████| 398/398 [00:14<00:00, 28.07it/s]
+07:35:07 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+07:35:07 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+07:35:08 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+07:35:08 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+[2026-12-03T12:35:15Z WARN  lancedb::docs] Table has 486 small fragments (<100k rows each), which can degrade query performance. Run optimize() to compact fragments. See https://docs.lancedb.com/performance?utm_source=lancedb_sdk&utm_medium=warning&utm_campaign=compaction&utm_content=python-0.42.1#compaction-and-cleanup
+07:35:15 INFO baselines: 10/250 questions
+07:39:27 ERROR baseline rag25 teleqna:question_1877 failed: RuntimeError('baseline.rag25: output truncated at num_predict=3000')
+07:39:27 INFO baselines: 20/250 questions
+07:39:27 INFO baselines: 30/250 questions
+07:39:27 INFO baselines: 40/250 questions
+07:39:27 INFO baselines: 50/250 questions
+07:39:27 INFO baselines: 60/250 questions
+07:39:27 INFO baselines: 70/250 questions
+07:39:27 INFO baselines: 80/250 questions
+07:39:27 INFO baselines: 90/250 questions
+07:39:27 INFO baselines: 100/250 questions
+07:39:27 INFO baselines: 110/250 questions
+07:39:27 INFO baselines: 120/250 questions
+07:39:27 INFO baselines: 130/250 questions
+07:39:27 INFO baselines: 140/250 questions
+07:41:12 INFO baselines: 150/250 questions
+07:41:12 INFO baselines: 160/250 questions
+07:41:12 INFO baselines: 170/250 questions
+07:41:12 INFO baselines: 180/250 questions
+07:41:12 INFO baselines: 190/250 questions
+07:41:12 INFO baselines: 200/250 questions
+07:41:12 INFO baselines: 210/250 questions
+07:41:12 INFO baselines: 220/250 questions
+07:41:12 INFO baselines: 230/250 questions
+07:41:12 INFO baselines: 240/250 questions
+07:41:12 INFO baselines: 250/250 questions
+07:41:12 INFO baselines done in 5.9 min
+07:42:14 INFO pmoe 112/211 teleqna:question_7810 63s wrong
+07:43:21 INFO pmoe 171/211 teleqna:question_1449 67s wrong
+07:44:11 INFO pmoe 201/211 teleqna:question_7944 50s correct
+07:45:07 INFO pmoe 209/211 teleqna:question_8411 57s wrong
+07:45:07 INFO Pseudo-MoE phase finished
+07:45:07 INFO judging: 25 calls
+07:48:43 ERROR judge pair deepspecs_realworld:536 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:48:45 ERROR judge pair deepspecs_realworld:241 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:50:01 ERROR judge pair deepspecs_realworld:466 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:51:25 ERROR judge pair deepspecs_realworld:466 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:53:10 ERROR judge pair deepspecs_realworld:329 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:54:27 ERROR judge pair deepspecs_realworld:329 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:57:34 ERROR judge pair deepspecs_realworld:306 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:57:54 ERROR judge pair deepspecs_realworld:306 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:00:40 ERROR judge pair deepspecs_realworld:25 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:01:48 ERROR judge pair deepspecs_realworld:377 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:01:48 INFO judging done
+08:01:51 INFO ALL DONE

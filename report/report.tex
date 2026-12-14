@@ -1,0 +1,261 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath,amssymb,url,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\input{generated/macros.tex}
+
+\begin{document}
+
+\title{Pseudo-Mixture of Experts through Knowledge-Informed Adaptive Retrieval for 3GPP Question Answering}
+
+\author{\IEEEauthorblockN{Eric (Yu-An) Chen, Aryan Gondkar, Jared Singh Sekhon}
+\IEEEauthorblockA{CSE 902 Course Project}}
+
+\maketitle
+
+\begin{abstract}
+Mixture-of-Experts (MoE) models need a fine-tuned expert per sub-domain and a trained router,
+which does not scale to dense, wide domains such as the 3GPP 5G specifications. We study a
+training-free alternative: an orchestrator LLM identifies the system components a question
+involves, and each component is served by a temporary \emph{pseudo-expert} whose only knowledge is
+a short crib sheet of specification passages selected for that component by
+retrieval and LLM relevance judgement. With the same local \texttt{qwen3.6:35b} model for every
+system, Pseudo-MoE answers \accPPmoe\% of \nMcqPaired{} TeleQnA Release-18 multiple-choice
+questions correctly, against \accPNoRag\% without retrieval ($p$\,=\,\pNoRag{}) and
+\accPRagFive\%, \accPRagTen\% and \accPRagTwentyFive\% for naive RAG with 5, 10 and 25 passages
+(not significant). On all \openStudyN{} expert-written DeepSpecs questions, its answers score
+\rubPmoe{} of 5 against \rubNoRag{} without retrieval and \rubRagFive{} with RAG-5 (both
+significant), are on par with RAG-10, which sees about as many distinct passages (\rubRagTen{}), and
+trail RAG-25 (\rubRagTwentyFive{}). Crib sheets of \ablK{} instead of \mainK{} passages per expert
+tie with RAG-25 in a second run (\ablRd{} \ablRdCI{}), but Pseudo-MoE's own score does not change
+(\ablRub{}); the gap closes because RAG-25 scores lower in that run. Re-running an
+identical baseline changes \noiseFlip\% of its MCQ answers, so MCQ differences of a few points
+are within run-to-run variation. Pseudo-MoE costs \pmoeSec{}\,s and \llmCalls{} LLM calls per
+question.
+\end{abstract}
+
+\section{Introduction}
+Answering engineering questions about 5G requires knowledge spread over hundreds of 3GPP
+technical specifications (TSs) that reference each other heavily. Retrieval-augmented
+generation (RAG) systems for 3GPP, such as Chat3GPP~\cite{chat3gpp}, Telco-RAG/Telco-oRAG~\cite{telcorag,telcoorag}
+and DeepSpecs~\cite{deepspecs}, retrieve passages for the question as a whole. A question about
+5G registration, however, touches the UE, AMF, AUSF, UDM and the authentication procedure, each
+specified in different documents; a single top-$k$ retrieval tends to be dominated by one of them.
+
+MoE architectures address breadth by routing to specialised experts, but require training an
+expert per sub-domain and a router, and the set of experts is fixed at training time. Our
+proposal replaces trained experts with \emph{pseudo-experts} created per question:
+\begin{itemize}
+\item an orchestrator LLM selects the relevant components from a reference table of 331 5G
+components (network entities, interfaces, protocols, procedures);
+\item for each component, passages are filtered from a broad retrieval by their relevance to
+the component's \emph{description} (embedding pre-filter + LLM judgement), not by metadata;
+\item each pseudo-expert answers from its own crib sheet, and an aggregator combines the
+answers and reports disagreements between experts.
+\end{itemize}
+No component is fine-tuned, and adding a component only requires a new table row.
+
+\section{Related Work}
+\textbf{3GPP RAG.} Chat3GPP~\cite{chat3gpp} combines chunking, hybrid retrieval and reranking
+over Rel-17/18 documents and reports 78.7\% overall accuracy on TeleQnA Rel-17/18 questions.
+Telco-RAG and Telco-oRAG~\cite{telcorag,telcoorag} add query enhancement, a glossary and neural
+routing. DeepSpecs~\cite{deepspecs} enriches retrieval with structural and temporal
+specification metadata and evaluates on expert-written real-world questions.
+\textbf{Benchmarks.} TeleQnA~\cite{teleqna} provides 10{,}000 telecom multiple-choice questions;
+we use its Release-18 3GPP subset as compiled for the Telco-oRAG and Chat3GPP comparisons.
+\textbf{Mixture of experts.} Sparse MoE~\cite{moe} routes tokens to trained experts; our
+pseudo-experts are instead instantiated at inference time by retrieval.
+
+\section{Method}
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, node distance=3mm and 4mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=6mm, inner sep=2pt, fill=#1},
+  box/.default=white, arr/.style={-{Stealth[length=1.6mm]}}]
+\node[box=gray!10] (q) {Question};
+\node[box=blue!8, right=of q] (s1) {S1 Orchestrator\\(LLM + 331-row\\component table)};
+\node[box=blue!8, below=of s1] (s2) {S2 Hybrid RAG\\(vector + BM25,\\$\sim$100 chunks)};
+\node[box=orange!12, right=of s1, yshift=-5mm] (s3) {S3 Assigner\\(description cosine\\+ LLM judge,\\5 chunks / comp.)};
+\node[box=red!8, right=of s3] (s4) {S4 Pseudo-\\experts\\(one per\\component)};
+\node[box=green!10, below=of s4] (s5) {S5 Aggregator\\(answer +\\disagreements)};
+\draw[arr] (q) -- (s1); \draw[arr] (q) |- (s2);
+\draw[arr] (s1) -| (s3); \draw[arr] (s2) -| (s3);
+\draw[arr] (s3) -- (s4); \draw[arr] (s4) -- (s5);
+\end{tikzpicture}}
+\caption{Pseudo-MoE pipeline. Components from S1 and passages from S2 meet in S3, which builds
+one crib sheet per component; each crib sheet defines one pseudo-expert.}
+\label{fig:pipeline}
+\end{figure}
+
+Fig.~\ref{fig:pipeline} shows the five stages.
+\textbf{Knowledge base.} 486 3GPP TS/TR documents (almost all Rel-18) are parsed into
+clause-aware chunks of at most 512 tokens, each prefixed with its specification and clause path,
+embedded with Qwen3-Embedding-4B (2560-d) and stored in LanceDB with a BM25 index
+(105{,}805 chunks). Only Rel-18 chunks are used in all experiments.
+\textbf{S1, component identification.} The LLM receives the question and the full component
+table (name, category, one-line description) and returns at most eight components ranked by
+importance; names are matched back to the table (exact, normalised, then fuzzy).
+\textbf{S2, broad retrieval.} Hybrid vector + BM25 search with reciprocal-rank fusion returns
+the top 100 chunks for the question.
+\textbf{S3, assignment.} For each component we embed ``name (category): description'' with a
+component-specific instruction, rank the 100 chunks by cosine similarity, and let the LLM score
+the top \mainPre{} (0--3) for usefulness to an expert on that component. If fewer than two score
+$\geq 2$, a targeted search on the component description supplies more candidates. The best
+\mainK{} form the component's crib sheet.
+\textbf{S4, pseudo-experts.} Each expert is the same LLM with a system prompt naming its component and
+containing only its crib sheet; it returns an answer with citations, a coverage flag and a
+confidence. Experts run in parallel.
+\textbf{S5, aggregation.} The aggregator sees the question and all expert reports, weighs
+covered/confident experts more, and produces the final answer (and, for open questions, a list
+of disagreements between experts).
+
+\section{Experimental Setup}
+\textbf{Data.} (i) A random sample (seed 902) of \nMcqSample{} of the 780 TeleQnA Release-18
+3GPP-standard questions (the set behind Chat3GPP Table~II and Telco-oRAG Table~IV); options are
+withheld from retrieval and shown only at generation. (ii) All \openStudyN{} DeepSpecs real-world
+questions (telecomHall, ShareTechnote) with expert reference answers.
+\textbf{Systems.} All systems use the same generator, \texttt{qwen3.6:35b} (a 36B-parameter MoE
+model, about 3B active parameters per token) served locally by Ollama with thinking disabled and
+temperature 0: \emph{No-RAG}; \emph{RAG-$k$} for $k\in\{5,10,25\}$, the top-$k$ chunks of S2 in
+one prompt; and \emph{Pseudo-MoE}. RAG-10 matches the number of \emph{distinct} passages
+Pseudo-MoE's crib sheets contain (\uniqueChunks{} per question on average; experts often share
+passages), RAG-25 its nominal budget of 5 passages $\times$ $\sim$5 experts.
+\textbf{Ablation.} The main configuration uses \mainK{} passages per expert chosen from
+\mainPre{} judged candidates out of a \mainBroad-chunk broad retrieval; the ablation uses
+\ablK/\ablPre/\ablBroad.
+\textbf{Metrics.} MCQ accuracy with 95\% Wilson intervals and exact McNemar tests on paired
+questions. For open questions we follow DeepSpecs: pairwise win rate against a base answer (here
+No-RAG), judged twice with swapped order using the reference answer, plus a 0--5 rubric with
+paired bootstrap intervals for differences between systems, and a direct Pseudo-MoE vs.\ RAG-25
+comparison judged the same way. The judge is the same local Qwen model (DeepSpecs used GPT-4o).
+\textbf{Hardware.} One Apple M1 Max laptop (64\,GB); up to four LLM requests in parallel.
+
+\section{Results}
+\input{generated/tables.tex}
+\input{generated/figures.tex}
+
+\textbf{Multiple choice.} Table~\ref{tab:mcq} and Fig.~\ref{fig:mcq_accuracy}: on the
+\nMcqPaired{} questions answered by all systems, accuracy is \accPNoRag\% (No-RAG),
+\accPRagFive\%, \accPRagTen\% and \accPRagTwentyFive\% (RAG-5/10/25) and \accPPmoe\% (Pseudo-MoE).
+For reference, Chat3GPP reports 79.1\% and Telco-RAG 78.4\% on all 780 Rel-18 questions with
+different generators and corpora~\cite{chat3gpp}; our sample is smaller and the numbers are not
+directly comparable. Pseudo-MoE's improvement over No-RAG is significant (exact McNemar,
+$p$\,=\,\pNoRag{}; it alone is right on \pmoeOnlyNoRag{} questions, No-RAG alone on
+\baseOnlyNoRag{}). Against RAG-5, RAG-10 and RAG-25 it is right more often (\pmoeOnlyRagFive{}
+vs.\ \baseOnlyRagFive{}, \pmoeOnlyRagTen{} vs.\ \baseOnlyRagTen{} and \pmoeOnlyRagTwentyFive{}
+vs.\ \baseOnlyRagTwentyFive{} discordant questions), but not significantly ($p$\,=\,\pRagFive{},
+\pRagTen{}, \pRagTwentyFive{}). More passages do not help naive RAG on MCQ at all: RAG-5, RAG-10
+and RAG-25 score the same.
+
+\textbf{Single- vs.\ multi-component questions.} Splitting the paired questions by the number of
+components S1 selected shows where the decomposition pays off. On the \nMulti{} questions with two
+or more components, Pseudo-MoE reaches \accMultiPmoe\%, against \accMultiRagTwentyFive\% (RAG-25),
+\accMultiRagFive\% (RAG-5) and \accMultiNoRag\% (No-RAG). On the \nSingle{} single-component
+questions it is one expert over five filtered passages and has no advantage
+(\accSinglePmoe\% vs.\ \accSingleRagTwentyFive\% for RAG-25). This is the behaviour the design
+predicts: separate crib sheets help when a question spans several components whose passages
+would otherwise compete for the same top-$k$ slots.
+
+\textbf{Open questions.} Table~\ref{tab:open} and Fig.~\ref{fig:open_winrate}: on all
+\openStudyN{} questions every retrieval system beats the no-retrieval answer, and more passages
+help naive RAG monotonically (rubric \rubRagFive{}, \rubRagTen{}, \rubRagTwentyFive{} for
+RAG-5/10/25 vs.\ \rubNoRag{} for No-RAG; win rates \winRagFive\%, \winRagTen\%,
+\winRagTwentyFive\%). Pseudo-MoE scores \rubPmoe{} (win rate \winPmoe\%). Paired over questions it
+is better than No-RAG by \rdPmoeNoRag{} \rdPmoeNoRagCI{} and RAG-5 by \rdPmoeRagFive{}
+\rdPmoeRagFiveCI, equal to RAG-10 (\rdPmoeRagTen{} \rdPmoeRagTenCI), and behind RAG-25 by
+\rdPmoeRagTwentyFive{} \rdPmoeRagTwentyFiveCI. Judged directly against RAG-25, Pseudo-MoE wins
+\htoh\% \htohCI{} of comparisons. At an equal number of distinct passages, then, organising them
+into per-component crib sheets is as good as one ranked list, but not better; on these long-form
+practitioner questions the amount of specification text matters more than on MCQ.
+DeepSpecs reports win rates against a GPT-4o base answer judged by GPT-4o, so magnitudes are not
+comparable.
+
+\textbf{Crib-sheet size.} \input{generated/ablation_table.tex}Table~\ref{tab:ablation}: with
+\ablK{} passages per expert (from \ablPre{} judged candidates out of \ablBroad), crib sheets hold
+\ablUniq{} distinct passages per question, still fewer than RAG-25. MCQ accuracy does not change
+(\ablAcc\% vs.\ \ablAccMain\% on the same \ablMcqN{} questions, $p$\,=\,\ablP). On the
+\ablOpenN{} open questions of the ablation run, Pseudo-MoE scores \ablRub{} against
+\ablRubRagTwentyFive{} for RAG-25 in the same run, a paired difference of \ablRd{} \ablRdCI{}
+(direct comparison: \ablHtoh\% \ablHtohCI), so in this run the two are tied. Pseudo-MoE itself scores
+the same with either crib-sheet size (\ablRub{} vs.\ \rubPmoe{}); what moves is RAG-25, re-run with
+identical settings, from \rubRagTwentyFive{} to \ablRubRagTwentyFive{}. Larger crib sheets therefore
+do not measurably improve Pseudo-MoE, and the RAG-25 lead in the main run is about as large as
+RAG-25's own run-to-run change. The cost rises to \ablSec\,s per question.
+
+\textbf{Run-to-run variation.} Two runs of the identical No-RAG baseline on the same \noiseN{}
+MCQ questions disagree on \noiseFlip\% of answers (accuracy \noiseAccA\% vs.\ \noiseAccB\%),
+although decoding is greedy; batching of parallel requests in the inference server makes outputs
+nondeterministic. MCQ differences of 1--3 points between systems are therefore of the same size
+as the variation between two runs of one system, which the McNemar tests reflect.
+
+\textbf{Inside the pipeline.} The orchestrator selected \nComp{} components per question on
+average; the most frequent were \input{generated/top_components.tex}. The targeted fallback
+search was needed for \fallbackRate\% of components. Crib sheets jointly contained
+\uniqueChunks{} distinct chunks per question. On MCQ, experts were unanimous in \unanFrac\% of
+questions. Replacing the LLM aggregator by a majority vote over the experts' options (ties go to
+the first-listed component; Table~\ref{tab:mcq}, ``Expert vote'') scores \accPVote\% versus
+\accPPmoe\% on the paired set ($p=\pVote$; the aggregator alone was right on \aggOnlyVote{}
+questions, the vote alone on \voteOnlyVote). The vote ties on \voteTies{} questions and reduces to a
+single expert's answer on \voteSingle, where the aggregator can still overrule a weak expert.
+The aggregator therefore adds value beyond counting votes: it discounts experts whose passages do
+not cover the question. The high fallback rate shows that the
+question-level top-100 retrieval often contains too few passages about a given component;
+component-targeted retrieval is therefore an essential part of the method, not a corner case.
+For open questions the aggregator reported at least one expert disagreement in
+\disagreeFrac\% of cases.
+
+\textbf{Cost.} \input{generated/cost_table.tex} Table~\ref{tab:cost} and
+Fig.~\ref{fig:stage_time}: Pseudo-MoE takes \pmoeSec{}\,s per question (median \pmoeSecMed{}\,s)
+and \llmCalls{} LLM calls (\tokIn{} input / \tokOut{} output tokens), against
+\secRagTwentyFive{}\,s for RAG-25 (baseline times were measured with four questions in flight
+at once, Pseudo-MoE times with one question at a time and four parallel calls inside it, so the
+comparison is rough). Most of the time goes to the per-component relevance judgement (S3) and
+the experts (S4); S3 could be cached per component across questions.
+
+\section{Discussion and Limitations}
+\textbf{What the decomposition buys.} Pseudo-MoE clearly improves on the model's own knowledge
+and on short naive retrieval, and is at least as accurate as naive RAG on MCQ. On open questions
+its advantage disappears once naive RAG is given as many distinct passages, and RAG-25 is ahead
+in one run and tied in another; doubling the crib sheets does not change Pseudo-MoE's score
+(Table~\ref{tab:ablation}). Crib sheets are therefore best read as a way of \emph{selecting} a
+small set of passages per component, not as a way to beat broad retrieval on answer quality. The
+multi-component split on MCQ points the same way: decomposition helps most when a question spans
+several components.
+\textbf{Sample size and noise.} One Pseudo-MoE question takes about a minute on a laptop, so MCQ
+uses a sample of \nMcqPaired{} questions, where only differences of about 8 points would be
+detectable; combined with the run-to-run variation above, MCQ results against naive RAG are
+inconclusive. Open-question results use all \openStudyN{} questions and are the more reliable
+comparison.
+\textbf{Judge.} Open answers are judged by the generator model itself, which may favour its own
+style; all systems share this bias, and both answer orders are judged. About 2\% of judgements
+failed twice because the judge repeated itself until its token limit; win rates use the
+questions with both orders judged (\winNRagFive{}, \winNRagTen{}, \winNRagTwentyFive{} and
+\winNPmoe{} of \openStudyN{} for RAG-5, RAG-10, RAG-25 and Pseudo-MoE).
+\textbf{Corpus.} The knowledge base contains 486 mostly Rel-18 documents and lacks some
+specifications (e.g.\ parts of the 33-series security specs), which caps every RAG variant.
+\textbf{Benchmark noise.} TeleQnA is largely LLM-generated and contains wrong items.
+\textbf{Component table.} Pseudo-experts are only as good as the table: descriptions are one line,
+and questions about features outside the table get generic components.
+
+\section{Conclusion}
+We built a training-free pseudo-mixture-of-experts system for 3GPP question answering in which
+experts are created per question from a component table and component-specific retrieval. With
+the same local model it is significantly better than no retrieval and than naive RAG over five
+passages, matches naive RAG over as many distinct passages as it uses, and trails or ties naive
+RAG over 25 passages on open questions (larger crib sheets do not change this); on MCQ all retrieval systems are within run-to-run variation of
+each other. The price is roughly ten LLM calls per question. Future work: repeated runs to
+separate system differences from run-to-run variation, an external judge, richer component descriptions, caching crib sheets
+per component, routing single-component questions to plain RAG, and using expert disagreements to
+detect specification conflicts, the evaluation originally proposed for this project.
+
+\begin{thebibliography}{9}
+\bibitem{deepspecs} Manvattira \emph{et al.}, ``DeepSpecs: Expert-level question answering in 5G,'' in \emph{Findings of ACL}, 2026, pp.~26935--26953.
+\bibitem{chat3gpp} Huang \emph{et al.}, ``Chat3GPP: An open-source retrieval-augmented generation framework for 3GPP documents,'' in \emph{Proc. IEEE ICC Workshops}, 2025, pp.~492--497.
+\bibitem{telcorag} A.-L. Bornea \emph{et al.}, ``Telco-RAG: Navigating the challenges of retrieval-augmented language models for telecommunications,'' in \emph{Proc. IEEE GLOBECOM}, 2024.
+\bibitem{telcoorag} A.-L. Bornea \emph{et al.}, ``Telco-oRAG: Optimizing retrieval-augmented generation for telecom queries via hybrid retrieval and neural routing,'' \emph{IEEE J. Sel. Areas Commun.}, vol.~44, 2026.
+\bibitem{teleqna} A. Maatouk \emph{et al.}, ``TeleQnA: A benchmark dataset to assess large language models telecommunications knowledge,'' arXiv:2310.15051, 2023.
+\bibitem{moe} N. Shazeer \emph{et al.}, ``Outrageously large neural networks: The sparsely-gated mixture-of-experts layer,'' in \emph{Proc. ICLR}, 2017.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,84 @@
+{
+  "query": "Which interface carries NGAP between the gNB and the core, and what protocol stack does it use?",
+  "started": "2026-12-02T20:18:13",
+  "config": {
+    "db_path": "/Users/gondkara/PycharmProjects/CSE902_project/data/3gpp_index",
+    "component_table": "/Users/gondkara/PycharmProjects/CSE902_project/Component_table/3gpp_quickref.csv",
+    "device": "auto",
+    "llm_backend": "ollama",
+    "ollama_model": "qwen3.6:35b",
+    "ollama_host": "None",
+    "ollama_num_ctx": "32768",
+    "ollama_think": "False",
+    "claude_model": "claude-opus-5-5",
+    "claude_effort": "medium",
+    "max_components": "8",
+    "broad_k": "100",
+    "chunks_per_expert": "5",
+    "release_filter": "None",
+    "trace_dir": "/Users/gondkara/PycharmProjects/CSE902_project/runs",
+    "mode": "single"
+  },
+  "stages": {
+    "1_components": {
+      "components": [
+        {
+          "name": "gNB",
+          "category": "Network entity",
+          "description": "Next Generation NodeB: 5G NR base station.",
+          "reason": "The question asks about the interface between the gNB and the core, requiring knowledge of the gNB's role and interfaces.",
+          "confidence": "high",
+          "in_table": true
+        },
+        {
+          "name": "AMF",
+          "category": "Network entity",
+          "description": "Access and Mobility Management Function: registration, mobility, paging, NAS termination.",
+          "reason": "The question asks about the interface between the gNB and the core; the AMF is the specific core network function that terminates this interface.",
+          "confidence": "high",
+          "in_table": true
+        },
+        {
+          "name": "N2",
+          "category": "Interface",
+          "description": "RAN to AMF: control plane (NGAP).",
+          "reason": "The question explicitly asks for the interface that carries NGAP between the gNB and the core. N2 is this interface.",
+          "confidence": "high",
+          "in_table": true
+        },
+        {
+          "name": "NGAP",
+          "category": "Protocol",
+          "description": "NG Application Protocol: RAN to AMF signalling.",
+          "reason": "The question asks for the protocol stack of the interface carrying NGAP. NGAP is the application layer protocol in question.",
+          "confidence": "high",
+          "in_table": true
+        },
+        {
+          "name": "SCTP",
+          "category": "Protocol",
+          "description": "Stream Control Transmission Protocol: transport for RAN signalling.",
+          "reason": "The question asks for the protocol stack. SCTP is the transport protocol used by NGAP over N2.",
+          "confidence": "high",
+          "in_table": true
+        },
+        {
+          "name": "IP",
+          "category": "Protocol",
+          "description": "IPv4/IPv6 with UDP/TCP.",
+          "reason": "The question asks for the protocol stack. IP is the network layer protocol used by SCTP/NGAP.",
+          "confidence": "high",
+          "in_table": true
+        }
+      ],
+      "seconds": 23.634
+    }
+  },
+  "llm_usage": {
+    "calls": 1,
+    "input_tokens": 6335,
+    "output_tokens": 533,
+    "cache_read_tokens": 0,
+    "seconds": 23.63
+  }
+}

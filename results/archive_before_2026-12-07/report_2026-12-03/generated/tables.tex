@@ -1,0 +1,35 @@
+\begin{table}[t]
+\centering
+\caption{TeleQnA Rel-18 3GPP multiple-choice accuracy (\%). ``Paired'' = the 168 questions answered by every system; $p$ = exact McNemar test vs.\ Pseudo-MoE.
+``All'' = every sampled question the system answered (count in parentheses).}
+\label{tab:mcq}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+System & Paired & 95\% CI & $p$ & All \\
+\midrule
+No-RAG & 69.0 & [61.7, 75.5] & 0.020 & 68.5 (200) \\
+RAG-5 & 73.8 & [66.7, 79.9] & 0.327 & 74.0 (200) \\
+RAG-25 & 75.6 & [68.6, 81.5] & 0.701 & 75.4 (199) \\
+Pseudo-MoE & 77.4 & [70.5, 83.1] & -- & 77.5 (169) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{DeepSpecs real-world open questions (n=42). Win rate vs.\ the
+no-retrieval answer (\%, both answer orders, tie = 0.5) and 0--5 rubric score; 95\% bootstrap CIs.}
+\label{tab:open}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcc}
+\toprule
+System & Win rate (\%) & Rubric (0--5) \\
+\midrule
+No-RAG & 50.0 (ref.) & 2.95 [2.48, 3.45] \\
+RAG-5 & 34.6 [22, 47] & 2.07 [1.52, 2.64] \\
+RAG-25 & 32.3 [20, 45] & 2.29 [1.69, 2.90] \\
+Pseudo-MoE & 43.4 [32, 57] & 3.07 [2.60, 3.57] \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,34 @@
+21:02:49 INFO sample: 3 MCQ + 2 open; Pseudo-MoE deadline 2026-12-02 23:59:00
+21:02:54 INFO Loading Qwen/Qwen3-Embedding-4B on mps (float16)
+21:02:54 WARNING The `tokenizer_kwargs` argument was renamed and is now deprecated. Please use `processor_kwargs` instead.
+21:02:54 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+21:02:54 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+21:02:54 WARNING Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+21:02:54 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+21:02:54 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+21:02:54 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+21:02:54 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+21:02:54 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+21:02:54 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+21:02:59 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+21:02:59 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+21:02:59 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+21:02:59 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+21:04:40 ERROR baseline rag5 teleqna:question_2835 failed: RuntimeError('baseline.rag5: output truncated at num_predict=600')
+21:04:40 ERROR baseline rag5 teleqna:question_3878 failed: RuntimeError('baseline.rag5: output truncated at num_predict=600')
+21:05:47 ERROR baseline rag25 teleqna:question_3878 failed: RuntimeError('baseline.rag25: output truncated at num_predict=600')
+21:06:17 INFO baselines done in 3.3 min
+21:06:56 INFO pmoe 1/5 teleqna:question_2835 39s wrong
+21:08:37 INFO pmoe 2/5 teleqna:question_3878 101s correct
+21:10:40 INFO pmoe 3/5 deepspecs_realworld:540 123s open
+21:11:29 ERROR pmoe teleqna:question_2097 failed: RuntimeError('aggregator: output truncated at num_predict=600')
+21:12:50 INFO pmoe 5/5 deepspecs_realworld:170 82s open
+21:12:50 INFO Pseudo-MoE phase finished
+21:12:50 INFO judging: 20 calls
+21:13:25 ERROR judge pair deepspecs_realworld:540 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=500')
+21:13:27 ERROR judge pair deepspecs_realworld:540 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=500')
+21:14:31 ERROR judge pair deepspecs_realworld:170 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=500')
+21:14:37 ERROR judge rubric deepspecs_realworld:170 rag25 failed: RuntimeError('judge.rubric: output truncated at num_predict=400')
+21:14:40 ERROR judge rubric deepspecs_realworld:170 pmoe failed: RuntimeError('judge.rubric: output truncated at num_predict=400')
+21:14:40 INFO judging done
+21:14:50 INFO ALL DONE

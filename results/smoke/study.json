@@ -1,0 +1,19 @@
+{
+  "n_mcq": 3,
+  "n_open": 2,
+  "seed": 902,
+  "components": "Component_table/3gpp_quickref.csv",
+  "backend": "ollama",
+  "model": "qwen3.6:35b",
+  "think": "off",
+  "num_ctx": 32768,
+  "effort": "medium",
+  "mode": "single",
+  "max_components": 8,
+  "broad_k": 100,
+  "chunks_per_expert": 5,
+  "prefilter_k": 10,
+  "release": [
+    18
+  ]
+}

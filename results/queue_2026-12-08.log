@@ -1,0 +1,1562 @@
+=== 2026-12-08 10:52:50 overnight pass 1/2
+preflight: WARNING: uncommitted changes; the recorded commit will not fully describe this run.
+10:52:51 WARNING working tree has uncommitted changes; commit a0347ea4 does not fully describe this run
+10:52:51 INFO sample: 200 MCQ + 50 open; Pseudo-MoE deadline 2026-12-09 06:00:00
+10:52:54 INFO Loading Qwen/Qwen3-Embedding-4B on mps (float16)
+10:52:54 WARNING The `tokenizer_kwargs` argument was renamed and is now deprecated. Please use `processor_kwargs` instead.
+10:52:55 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+10:52:55 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+10:52:55 WARNING Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+10:52:55 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+10:52:55 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+10:52:55 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+10:52:55 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+10:52:55 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+10:52:55 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:01<07:03,  1.07s/it]Loading weights:  31%|███       | 124/398 [00:01<00:01, 139.96it/s]Loading weights:  44%|████▍     | 177/398 [00:01<00:01, 156.67it/s]Loading weights:  54%|█████▍    | 215/398 [00:01<00:01, 143.16it/s]Loading weights:  61%|██████    | 243/398 [00:01<00:01, 146.95it/s]Loading weights:  67%|██████▋   | 267/398 [00:02<00:00, 132.21it/s]Loading weights:  73%|███████▎  | 289/398 [00:02<00:00, 133.31it/s]Loading weights:  78%|███████▊  | 311/398 [00:02<00:00, 134.39it/s]Loading weights:  84%|████████▎ | 333/398 [00:02<00:00, 137.68it/s]Loading weights:  88%|████████▊ | 349/398 [00:02<00:00, 119.20it/s]Loading weights:  91%|█████████ | 363/398 [00:05<00:01, 26.19it/s] Loading weights:  94%|█████████▎| 373/398 [00:05<00:00, 30.04it/s]Loading weights:  97%|█████████▋| 388/398 [00:05<00:00, 36.89it/s]Loading weights: 100%|██████████| 398/398 [00:05<00:00, 75.37it/s]
+10:53:01 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+10:53:01 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+10:53:01 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+10:53:01 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+[2026-12-08T15:53:04Z WARN  lancedb::docs] Table has 1273 small fragments (<100k rows each), which can degrade query performance. Run optimize() to compact fragments. See https://docs.lancedb.com/performance?utm_source=lancedb_sdk&utm_medium=warning&utm_campaign=compaction&utm_content=python-0.42.1#compaction-and-cleanup
+10:58:27 INFO baselines: 10/250 questions
+10:58:27 INFO baselines: 20/250 questions
+10:58:27 INFO baselines: 30/250 questions
+11:03:40 ERROR baseline norag teleqna:question_9118 failed: RuntimeError('baseline.norag: output truncated at num_predict=3000')
+11:09:22 INFO baselines: 40/250 questions
+11:09:22 INFO baselines: 50/250 questions
+11:09:22 INFO baselines: 60/250 questions
+11:09:22 INFO baselines: 70/250 questions
+11:09:22 INFO baselines: 80/250 questions
+11:11:31 ERROR baseline rag10 teleqna:question_8318 failed: RuntimeError('baseline.rag10: output truncated at num_predict=3000')
+11:11:31 INFO baselines: 90/250 questions
+11:11:31 INFO baselines: 100/250 questions
+11:15:39 INFO baselines: 110/250 questions
+11:15:39 INFO baselines: 120/250 questions
+11:17:41 INFO baselines: 130/250 questions
+11:19:38 INFO baselines: 140/250 questions
+11:19:38 INFO baselines: 150/250 questions
+11:19:55 INFO baselines: 160/250 questions
+11:20:38 INFO baselines: 170/250 questions
+11:23:33 INFO baselines: 180/250 questions
+11:27:39 INFO baselines: 190/250 questions
+11:29:36 ERROR baseline rag10 teleqna:question_5834 failed: RuntimeError('baseline.rag10: output truncated at num_predict=3000')
+11:32:00 ERROR baseline rag10 teleqna:question_8411 failed: RuntimeError('baseline.rag10: output truncated at num_predict=3000')
+11:34:56 INFO baselines: 200/250 questions
+11:34:56 INFO baselines: 210/250 questions
+11:34:56 INFO baselines: 220/250 questions
+11:34:56 INFO baselines: 230/250 questions
+11:34:56 INFO baselines: 240/250 questions
+11:35:51 INFO baselines: 250/250 questions
+11:35:51 INFO baselines done in 42.8 min
+11:36:51 INFO pmoe 19/250 teleqna:question_1877 60s wrong
+11:38:16 INFO pmoe 89/250 teleqna:question_8318 85s correct
+11:40:34 INFO pmoe 147/250 teleqna:question_3108 138s wrong
+11:41:18 INFO pmoe 171/250 teleqna:question_1449 44s wrong
+11:43:24 INFO pmoe 209/250 teleqna:question_8411 125s correct
+11:43:24 INFO Pseudo-MoE phase finished
+11:43:24 INFO judging: 165 calls
+11:46:50 ERROR judge pair deepspecs_realworld:292 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+11:49:10 ERROR judge pair deepspecs_realworld:241 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+11:50:28 ERROR judge pair deepspecs_realworld:536 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+11:54:58 ERROR judge pair deepspecs_realworld:329 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+11:55:54 ERROR judge pair deepspecs_realworld:498 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+11:58:11 ERROR judge pair deepspecs_realworld:322 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+12:02:09 ERROR judge pair deepspecs_realworld:567 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+12:02:13 ERROR judge pair deepspecs_realworld:567 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+12:02:18 ERROR judge pair deepspecs_realworld:567 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+12:07:02 INFO judging done
+12:07:02 INFO ALL DONE
+/Users/gondkara/PycharmProjects/CSE902_project/report/report.pdf
+=== 2026-12-08 12:07:09 overnight pass 1 exit 0
+=== 2026-12-08 12:07:09 overnight pass 2/2
+preflight: WARNING: uncommitted changes; the recorded commit will not fully describe this run.
+12:07:10 WARNING working tree has uncommitted changes; commit a0347ea4 does not fully describe this run
+12:07:10 INFO sample: 200 MCQ + 50 open; Pseudo-MoE deadline 2026-12-09 06:00:00
+12:07:14 INFO Loading Qwen/Qwen3-Embedding-4B on mps (float16)
+12:07:14 WARNING The `tokenizer_kwargs` argument was renamed and is now deprecated. Please use `processor_kwargs` instead.
+12:07:14 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+12:07:14 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+12:07:14 WARNING Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+12:07:14 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+12:07:14 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+12:07:14 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+12:07:15 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+12:07:15 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+12:07:15 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:01<06:43,  1.02s/it]Loading weights:  28%|██▊       | 113/398 [00:01<00:02, 133.10it/s]Loading weights:  41%|████      | 162/398 [00:01<00:01, 148.11it/s]Loading weights:  49%|████▉     | 197/398 [00:01<00:01, 148.56it/s]Loading weights:  56%|█████▋    | 224/398 [00:01<00:01, 134.33it/s]Loading weights:  62%|██████▏   | 245/398 [00:02<00:01, 120.59it/s]Loading weights:  66%|██████▌   | 262/398 [00:02<00:01, 116.87it/s]Loading weights:  70%|██████▉   | 277/398 [00:02<00:01, 70.93it/s] Loading weights:  72%|███████▏  | 288/398 [00:03<00:01, 68.21it/s]Loading weights:  75%|███████▌  | 300/398 [00:03<00:01, 69.83it/s]Loading weights:  81%|████████  | 322/398 [00:03<00:00, 85.15it/s]Loading weights:  86%|████████▋ | 344/398 [00:03<00:00, 96.67it/s]Loading weights:  92%|█████████▏| 366/398 [00:03<00:00, 107.72it/s]Loading weights:  97%|█████████▋| 388/398 [00:03<00:00, 119.91it/s]Loading weights: 100%|██████████| 398/398 [00:03<00:00, 103.42it/s]
+12:07:19 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+12:07:19 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+12:07:19 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+12:07:19 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+[2026-12-08T17:07:22Z WARN  lancedb::docs] Table has 1273 small fragments (<100k rows each), which can degrade query performance. Run optimize() to compact fragments. See https://docs.lancedb.com/performance?utm_source=lancedb_sdk&utm_medium=warning&utm_campaign=compaction&utm_content=python-0.42.1#compaction-and-cleanup
+12:07:22 INFO baselines: 10/250 questions
+12:07:22 INFO baselines: 20/250 questions
+12:07:22 INFO baselines: 30/250 questions
+12:08:09 INFO baselines: 40/250 questions
+12:08:09 INFO baselines: 50/250 questions
+12:08:09 INFO baselines: 60/250 questions
+12:08:09 INFO baselines: 70/250 questions
+12:08:09 INFO baselines: 80/250 questions
+12:09:23 INFO baselines: 90/250 questions
+12:09:23 INFO baselines: 100/250 questions
+12:09:23 INFO baselines: 110/250 questions
+12:09:23 INFO baselines: 120/250 questions
+12:09:23 INFO baselines: 130/250 questions
+12:09:23 INFO baselines: 140/250 questions
+12:09:23 INFO baselines: 150/250 questions
+12:09:23 INFO baselines: 160/250 questions
+12:09:23 INFO baselines: 170/250 questions
+12:09:23 INFO baselines: 180/250 questions
+12:09:23 INFO baselines: 190/250 questions
+12:09:23 INFO baselines: 200/250 questions
+12:09:23 INFO baselines: 210/250 questions
+12:09:23 INFO baselines: 220/250 questions
+12:09:23 INFO baselines: 230/250 questions
+12:09:23 INFO baselines: 240/250 questions
+12:09:23 INFO baselines: 250/250 questions
+12:09:23 INFO baselines done in 2.0 min
+12:09:23 INFO Pseudo-MoE phase finished
+12:09:23 INFO judging: 9 calls
+12:11:53 ERROR judge pair deepspecs_realworld:536 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+12:12:24 ERROR judge pair deepspecs_realworld:567 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+12:12:24 INFO judging done
+12:12:24 INFO ALL DONE
+/Users/gondkara/PycharmProjects/CSE902_project/report/report.pdf
+=== 2026-12-08 12:12:26 overnight pass 2 exit 0
+=== 2026-12-08 12:12:26 open_full pass 1/2
+preflight: WARNING: uncommitted changes; the recorded commit will not fully describe this run.
+12:12:27 WARNING working tree has uncommitted changes; commit a0347ea4 does not fully describe this run
+12:12:27 INFO sample: 0 MCQ + 573 open; Pseudo-MoE deadline 2026-12-09 08:00:00
+12:12:31 INFO Loading Qwen/Qwen3-Embedding-4B on mps (float16)
+12:12:31 WARNING The `tokenizer_kwargs` argument was renamed and is now deprecated. Please use `processor_kwargs` instead.
+12:12:31 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+12:12:31 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+12:12:31 WARNING Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+12:12:31 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+12:12:31 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+12:12:31 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+12:12:31 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+12:12:31 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+12:12:31 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<03:11,  2.07it/s]Loading weights:  44%|████▎     | 174/398 [00:00<00:00, 396.68it/s]Loading weights:  69%|██████▉   | 276/398 [00:00<00:00, 533.47it/s]Loading weights:  94%|█████████▎| 373/398 [00:00<00:00, 637.79it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 487.94it/s]
+12:12:33 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+12:12:33 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+12:12:33 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+12:12:33 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+[2026-12-08T17:12:34Z WARN  lancedb::docs] Table has 1273 small fragments (<100k rows each), which can degrade query performance. Run optimize() to compact fragments. See https://docs.lancedb.com/performance?utm_source=lancedb_sdk&utm_medium=warning&utm_campaign=compaction&utm_content=python-0.42.1#compaction-and-cleanup
+12:18:56 INFO baselines: 10/573 questions
+12:23:11 INFO baselines: 20/573 questions
+12:29:08 INFO baselines: 30/573 questions
+12:34:02 INFO baselines: 40/573 questions
+12:39:44 INFO baselines: 50/573 questions
+12:44:34 INFO baselines: 60/573 questions
+12:50:19 INFO baselines: 70/573 questions
+12:56:34 INFO baselines: 80/573 questions
+13:00:23 INFO baselines: 90/573 questions
+13:05:26 INFO baselines: 100/573 questions
+13:11:21 INFO baselines: 110/573 questions
+13:16:29 INFO baselines: 120/573 questions
+13:22:10 INFO baselines: 130/573 questions
+13:26:54 INFO baselines: 140/573 questions
+13:32:48 INFO baselines: 150/573 questions
+13:36:48 INFO baselines: 160/573 questions
+13:43:08 INFO baselines: 170/573 questions
+13:47:51 INFO baselines: 180/573 questions
+13:53:40 INFO baselines: 190/573 questions
+13:58:17 INFO baselines: 200/573 questions
+14:03:32 INFO baselines: 210/573 questions
+14:09:04 INFO baselines: 220/573 questions
+14:14:36 INFO baselines: 230/573 questions
+14:20:11 INFO baselines: 240/573 questions
+14:25:24 INFO baselines: 250/573 questions
+14:30:58 INFO baselines: 260/573 questions
+14:36:18 INFO baselines: 270/573 questions
+14:41:53 INFO baselines: 280/573 questions
+14:47:10 INFO baselines: 290/573 questions
+14:52:21 INFO baselines: 300/573 questions
+14:57:35 INFO baselines: 310/573 questions
+15:02:28 INFO baselines: 320/573 questions
+15:07:47 INFO baselines: 330/573 questions
+15:12:46 INFO baselines: 340/573 questions
+15:17:48 INFO baselines: 350/573 questions
+15:23:27 INFO baselines: 360/573 questions
+15:28:21 INFO baselines: 370/573 questions
+15:33:55 INFO baselines: 380/573 questions
+15:39:06 INFO baselines: 390/573 questions
+15:44:22 INFO baselines: 400/573 questions
+15:49:45 INFO baselines: 410/573 questions
+15:54:27 INFO baselines: 420/573 questions
+15:59:40 INFO baselines: 430/573 questions
+16:04:31 INFO baselines: 440/573 questions
+16:09:54 INFO baselines: 450/573 questions
+16:14:49 INFO baselines: 460/573 questions
+16:20:54 INFO baselines: 470/573 questions
+16:26:35 INFO baselines: 480/573 questions
+16:31:47 INFO baselines: 490/573 questions
+16:36:28 INFO baselines: 500/573 questions
+16:42:13 INFO baselines: 510/573 questions
+16:47:29 INFO baselines: 520/573 questions
+16:52:33 INFO baselines: 530/573 questions
+16:58:01 INFO baselines: 540/573 questions
+17:03:04 INFO baselines: 550/573 questions
+17:08:32 INFO baselines: 560/573 questions
+17:14:58 INFO baselines: 570/573 questions
+17:15:01 INFO baselines done in 302.4 min
+17:16:15 INFO pmoe 1/573 deepspecs_realworld:540 74s open
+17:17:34 INFO pmoe 2/573 deepspecs_realworld:170 79s open
+17:19:13 INFO pmoe 3/573 deepspecs_realworld:238 99s open
+17:19:43 INFO pmoe 4/573 deepspecs_realworld:292 30s open
+17:20:06 INFO pmoe 5/573 deepspecs_realworld:262 23s open
+17:20:24 INFO pmoe 6/573 deepspecs_realworld:304 18s open
+17:20:47 INFO pmoe 7/573 deepspecs_realworld:263 23s open
+17:21:46 INFO pmoe 8/573 deepspecs_realworld:241 59s open
+17:23:37 INFO pmoe 9/573 deepspecs_realworld:199 111s open
+17:26:14 INFO pmoe 10/573 deepspecs_realworld:536 157s open
+17:26:36 INFO pmoe 11/573 deepspecs_realworld:52 22s open
+17:28:25 INFO pmoe 12/573 deepspecs_realworld:255 108s open
+17:28:59 INFO pmoe 13/573 deepspecs_realworld:97 34s open
+17:29:29 INFO pmoe 14/573 deepspecs_realworld:310 30s open
+17:29:53 INFO pmoe 15/573 deepspecs_realworld:236 24s open
+17:30:15 INFO pmoe 16/573 deepspecs_realworld:42 22s open
+17:31:10 INFO pmoe 17/573 deepspecs_realworld:466 55s open
+17:31:32 INFO pmoe 18/573 deepspecs_realworld:388 21s open
+17:32:08 INFO pmoe 19/573 deepspecs_realworld:178 37s open
+17:32:35 INFO pmoe 20/573 deepspecs_realworld:162 26s open
+17:32:52 INFO pmoe 21/573 deepspecs_realworld:329 17s open
+17:34:15 INFO pmoe 22/573 deepspecs_realworld:186 83s open
+17:36:26 INFO pmoe 23/573 deepspecs_realworld:511 131s open
+17:37:50 INFO pmoe 24/573 deepspecs_realworld:498 83s open
+17:39:59 INFO pmoe 25/573 deepspecs_realworld:107 130s open
+17:41:05 INFO pmoe 26/573 deepspecs_realworld:135 65s open
+17:41:30 INFO pmoe 27/573 deepspecs_realworld:420 25s open
+17:43:36 INFO pmoe 28/573 deepspecs_realworld:394 126s open
+17:44:03 INFO pmoe 29/573 deepspecs_realworld:554 27s open
+17:44:36 INFO pmoe 30/573 deepspecs_realworld:322 33s open
+17:46:20 INFO pmoe 31/573 deepspecs_realworld:510 104s open
+17:46:44 INFO pmoe 32/573 deepspecs_realworld:141 24s open
+17:47:54 INFO pmoe 33/573 deepspecs_realworld:306 70s open
+17:48:13 INFO pmoe 34/573 deepspecs_realworld:353 19s open
+17:49:58 INFO pmoe 35/573 deepspecs_realworld:478 106s open
+17:51:41 INFO pmoe 36/573 deepspecs_realworld:326 103s open
+17:54:02 INFO pmoe 37/573 deepspecs_realworld:567 141s open
+17:54:31 INFO pmoe 38/573 deepspecs_realworld:506 29s open
+17:55:26 INFO pmoe 39/573 deepspecs_realworld:25 55s open
+17:55:50 INFO pmoe 40/573 deepspecs_realworld:543 24s open
+17:56:19 INFO pmoe 41/573 deepspecs_realworld:318 28s open
+17:57:36 INFO pmoe 42/573 deepspecs_realworld:460 78s open
+17:58:30 INFO pmoe 43/573 deepspecs_realworld:381 54s open
+17:58:55 INFO pmoe 44/573 deepspecs_realworld:272 24s open
+17:59:16 INFO pmoe 45/573 deepspecs_realworld:327 21s open
+17:59:36 INFO pmoe 46/573 deepspecs_realworld:332 20s open
+18:02:07 INFO pmoe 47/573 deepspecs_realworld:253 151s open
+18:02:25 INFO pmoe 48/573 deepspecs_realworld:234 17s open
+18:03:37 INFO pmoe 49/573 deepspecs_realworld:377 73s open
+18:04:18 INFO pmoe 50/573 deepspecs_realworld:390 40s open
+18:04:57 INFO pmoe 51/573 deepspecs_realworld:341 40s open
+18:06:10 INFO pmoe 52/573 deepspecs_realworld:500 73s open
+18:07:49 INFO pmoe 53/573 deepspecs_realworld:461 99s open
+18:08:13 INFO pmoe 54/573 deepspecs_realworld:295 24s open
+18:08:33 INFO pmoe 55/573 deepspecs_realworld:246 20s open
+18:09:41 INFO pmoe 56/573 deepspecs_realworld:113 68s open
+18:10:07 INFO pmoe 57/573 deepspecs_realworld:537 26s open
+18:11:05 INFO pmoe 58/573 deepspecs_realworld:465 58s open
+18:11:28 INFO pmoe 59/573 deepspecs_realworld:382 24s open
+18:12:21 INFO pmoe 60/573 deepspecs_realworld:411 52s open
+18:13:25 INFO pmoe 61/573 deepspecs_realworld:320 64s open
+18:14:52 INFO pmoe 62/573 deepspecs_realworld:20 87s open
+18:15:16 INFO pmoe 63/573 deepspecs_realworld:220 24s open
+18:16:02 INFO pmoe 64/573 deepspecs_realworld:9 46s open
+18:16:35 INFO pmoe 65/573 deepspecs_realworld:32 32s open
+18:16:58 INFO pmoe 66/573 deepspecs_realworld:283 24s open
+18:17:59 INFO pmoe 67/573 deepspecs_realworld:545 61s open
+18:18:17 INFO pmoe 68/573 deepspecs_realworld:223 19s open
+18:19:06 INFO pmoe 69/573 deepspecs_realworld:26 48s open
+18:20:13 INFO pmoe 70/573 deepspecs_realworld:475 68s open
+18:21:50 INFO pmoe 71/573 deepspecs_realworld:83 96s open
+18:22:07 INFO pmoe 72/573 deepspecs_realworld:125 17s open
+18:22:26 INFO pmoe 73/573 deepspecs_realworld:435 19s open
+18:22:44 INFO pmoe 74/573 deepspecs_realworld:138 19s open
+18:23:07 INFO pmoe 75/573 deepspecs_realworld:168 23s open
+18:23:28 INFO pmoe 76/573 deepspecs_realworld:434 21s open
+18:24:21 INFO pmoe 77/573 deepspecs_realworld:173 53s open
+18:25:03 INFO pmoe 78/573 deepspecs_realworld:129 42s open
+18:25:28 INFO pmoe 79/573 deepspecs_realworld:158 25s open
+18:26:00 INFO pmoe 80/573 deepspecs_realworld:206 33s open
+18:26:23 INFO pmoe 81/573 deepspecs_realworld:208 22s open
+18:26:51 INFO pmoe 82/573 deepspecs_realworld:167 28s open
+18:28:15 INFO pmoe 83/573 deepspecs_realworld:393 84s open
+18:28:38 INFO pmoe 84/573 deepspecs_realworld:333 23s open
+18:29:57 INFO pmoe 85/573 deepspecs_realworld:137 79s open
+18:30:18 INFO pmoe 86/573 deepspecs_realworld:252 20s open
+18:30:35 INFO pmoe 87/573 deepspecs_realworld:124 18s open
+18:31:39 INFO pmoe 88/573 deepspecs_realworld:407 64s open
+18:32:02 INFO pmoe 89/573 deepspecs_realworld:389 23s open
+18:33:42 INFO pmoe 90/573 deepspecs_realworld:485 100s open
+18:34:05 INFO pmoe 91/573 deepspecs_realworld:374 24s open
+18:34:27 INFO pmoe 92/573 deepspecs_realworld:298 22s open
+18:35:30 INFO pmoe 93/573 deepspecs_realworld:395 63s open
+18:37:26 INFO pmoe 94/573 deepspecs_realworld:56 116s open
+18:37:54 INFO pmoe 95/573 deepspecs_realworld:469 28s open
+18:38:13 INFO pmoe 96/573 deepspecs_realworld:117 19s open
+18:38:33 INFO pmoe 97/573 deepspecs_realworld:98 20s open
+18:39:36 INFO pmoe 98/573 deepspecs_realworld:441 63s open
+18:41:51 INFO pmoe 99/573 deepspecs_realworld:213 134s open
+18:42:08 INFO pmoe 100/573 deepspecs_realworld:361 18s open
+18:42:33 INFO pmoe 101/573 deepspecs_realworld:449 25s open
+18:42:55 INFO pmoe 102/573 deepspecs_realworld:231 22s open
+18:43:37 INFO pmoe 103/573 deepspecs_realworld:504 42s open
+18:44:24 INFO pmoe 104/573 deepspecs_realworld:38 47s open
+18:45:41 INFO pmoe 105/573 deepspecs_realworld:509 77s open
+18:46:37 INFO pmoe 106/573 deepspecs_realworld:436 56s open
+18:47:05 INFO pmoe 107/573 deepspecs_realworld:247 28s open
+18:47:40 INFO pmoe 108/573 deepspecs_realworld:317 34s open
+18:48:57 INFO pmoe 109/573 deepspecs_realworld:409 77s open
+18:49:28 INFO pmoe 110/573 deepspecs_realworld:454 32s open
+18:49:50 INFO pmoe 111/573 deepspecs_realworld:357 22s open
+18:50:17 INFO pmoe 112/573 deepspecs_realworld:91 26s open
+18:51:25 INFO pmoe 113/573 deepspecs_realworld:101 69s open
+18:51:49 INFO pmoe 114/573 deepspecs_realworld:62 24s open
+18:52:07 INFO pmoe 115/573 deepspecs_realworld:421 18s open
+18:52:29 INFO pmoe 116/573 deepspecs_realworld:512 22s open
+18:54:02 INFO pmoe 117/573 deepspecs_realworld:453 93s open
+18:55:18 INFO pmoe 118/573 deepspecs_realworld:139 76s open
+18:56:13 INFO pmoe 119/573 deepspecs_realworld:495 55s open
+18:56:39 INFO pmoe 120/573 deepspecs_realworld:184 25s open
+18:57:05 INFO pmoe 121/573 deepspecs_realworld:72 26s open
+18:57:20 INFO pmoe 122/573 deepspecs_realworld:179 14s open
+18:59:23 INFO pmoe 123/573 deepspecs_realworld:556 124s open
+18:59:45 INFO pmoe 124/573 deepspecs_realworld:159 22s open
+19:00:08 INFO pmoe 125/573 deepspecs_realworld:118 23s open
+19:00:26 INFO pmoe 126/573 deepspecs_realworld:0 18s open
+19:01:51 INFO pmoe 127/573 deepspecs_realworld:415 84s open
+19:02:19 INFO pmoe 128/573 deepspecs_realworld:300 28s open
+19:02:41 INFO pmoe 129/573 deepspecs_realworld:293 23s open
+19:03:52 INFO pmoe 130/573 deepspecs_realworld:564 71s open
+19:04:43 INFO pmoe 131/573 deepspecs_realworld:148 51s open
+19:05:01 INFO pmoe 132/573 deepspecs_realworld:194 18s open
+19:06:45 INFO pmoe 133/573 deepspecs_realworld:27 104s open
+19:07:39 INFO pmoe 134/573 deepspecs_realworld:163 54s open
+19:09:00 INFO pmoe 135/573 deepspecs_realworld:479 81s open
+19:10:17 INFO pmoe 136/573 deepspecs_realworld:45 78s open
+19:10:57 INFO pmoe 137/573 deepspecs_realworld:144 40s open
+19:11:18 INFO pmoe 138/573 deepspecs_realworld:4 20s open
+19:12:52 INFO pmoe 139/573 deepspecs_realworld:490 95s open
+19:13:16 INFO pmoe 140/573 deepspecs_realworld:258 23s open
+19:14:46 INFO pmoe 141/573 deepspecs_realworld:232 90s open
+19:15:05 INFO pmoe 142/573 deepspecs_realworld:286 19s open
+19:15:33 INFO pmoe 143/573 deepspecs_realworld:90 28s open
+19:16:03 INFO pmoe 144/573 deepspecs_realworld:165 30s open
+19:16:26 INFO pmoe 145/573 deepspecs_realworld:291 23s open
+19:16:51 INFO pmoe 146/573 deepspecs_realworld:451 25s open
+19:17:16 INFO pmoe 147/573 deepspecs_realworld:335 25s open
+19:17:38 INFO pmoe 148/573 deepspecs_realworld:48 22s open
+19:17:57 INFO pmoe 149/573 deepspecs_realworld:427 19s open
+19:20:08 INFO pmoe 150/573 deepspecs_realworld:87 130s open
+19:20:25 INFO pmoe 151/573 deepspecs_realworld:224 18s open
+19:22:55 INFO pmoe 152/573 deepspecs_realworld:78 150s open
+19:23:43 INFO pmoe 153/573 deepspecs_realworld:557 48s open
+19:24:08 INFO pmoe 154/573 deepspecs_realworld:94 25s open
+19:24:27 INFO pmoe 155/573 deepspecs_realworld:12 19s open
+19:24:51 INFO pmoe 156/573 deepspecs_realworld:92 24s open
+19:27:09 INFO pmoe 157/573 deepspecs_realworld:550 138s open
+19:28:31 INFO pmoe 158/573 deepspecs_realworld:476 81s open
+19:28:49 INFO pmoe 159/573 deepspecs_realworld:288 18s open
+19:29:09 INFO pmoe 160/573 deepspecs_realworld:103 20s open
+19:30:55 INFO pmoe 161/573 deepspecs_realworld:249 106s open
+19:32:08 INFO pmoe 162/573 deepspecs_realworld:517 73s open
+19:32:31 INFO pmoe 163/573 deepspecs_realworld:212 22s open
+19:32:58 INFO pmoe 164/573 deepspecs_realworld:189 28s open
+19:34:14 INFO pmoe 165/573 deepspecs_realworld:233 75s open
+19:34:46 INFO pmoe 166/573 deepspecs_realworld:209 32s open
+19:35:09 INFO pmoe 167/573 deepspecs_realworld:104 23s open
+19:36:27 INFO pmoe 168/573 deepspecs_realworld:102 78s open
+19:37:18 INFO pmoe 169/573 deepspecs_realworld:61 51s open
+19:39:37 INFO pmoe 170/573 deepspecs_realworld:152 139s open
+19:40:06 INFO pmoe 171/573 deepspecs_realworld:440 30s open
+19:40:23 INFO pmoe 172/573 deepspecs_realworld:315 16s open
+19:42:16 INFO pmoe 173/573 deepspecs_realworld:450 114s open
+19:42:52 INFO pmoe 174/573 deepspecs_realworld:59 36s open
+19:43:47 INFO pmoe 175/573 deepspecs_realworld:96 55s open
+19:45:19 INFO pmoe 176/573 deepspecs_realworld:559 92s open
+19:46:26 INFO pmoe 177/573 deepspecs_realworld:518 67s open
+19:49:03 INFO pmoe 178/573 deepspecs_realworld:266 157s open
+19:49:21 INFO pmoe 179/573 deepspecs_realworld:387 18s open
+19:49:41 INFO pmoe 180/573 deepspecs_realworld:122 20s open
+19:50:03 INFO pmoe 181/573 deepspecs_realworld:281 22s open
+19:51:01 INFO pmoe 182/573 deepspecs_realworld:182 58s open
+19:52:26 INFO pmoe 183/573 deepspecs_realworld:70 86s open
+19:54:00 INFO pmoe 184/573 deepspecs_realworld:516 94s open
+19:55:38 INFO pmoe 185/573 deepspecs_realworld:131 98s open
+19:58:05 INFO pmoe 186/573 deepspecs_realworld:481 147s open
+19:59:06 INFO pmoe 187/573 deepspecs_realworld:413 61s open
+19:59:28 INFO pmoe 188/573 deepspecs_realworld:487 23s open
+19:59:58 INFO pmoe 189/573 deepspecs_realworld:314 29s open
+20:00:24 INFO pmoe 190/573 deepspecs_realworld:437 26s open
+20:01:37 INFO pmoe 191/573 deepspecs_realworld:142 73s open
+20:02:11 INFO pmoe 192/573 deepspecs_realworld:383 34s open
+20:02:38 INFO pmoe 193/573 deepspecs_realworld:331 27s open
+20:03:48 INFO pmoe 194/573 deepspecs_realworld:488 70s open
+20:04:08 INFO pmoe 195/573 deepspecs_realworld:301 20s open
+20:05:19 INFO pmoe 196/573 deepspecs_realworld:505 71s open
+20:05:36 INFO pmoe 197/573 deepspecs_realworld:351 18s open
+20:06:33 INFO pmoe 198/573 deepspecs_realworld:79 57s open
+20:06:57 INFO pmoe 199/573 deepspecs_realworld:462 24s open
+20:07:24 INFO pmoe 200/573 deepspecs_realworld:380 27s open
+20:07:48 INFO pmoe 201/573 deepspecs_realworld:392 24s open
+20:08:53 INFO pmoe 202/573 deepspecs_realworld:136 64s open
+20:10:07 INFO pmoe 203/573 deepspecs_realworld:297 74s open
+20:10:24 INFO pmoe 204/573 deepspecs_realworld:520 18s open
+20:10:48 INFO pmoe 205/573 deepspecs_realworld:112 23s open
+20:12:26 INFO pmoe 206/573 deepspecs_realworld:367 98s open
+20:12:51 INFO pmoe 207/573 deepspecs_realworld:47 25s open
+20:13:14 INFO pmoe 208/573 deepspecs_realworld:425 23s open
+20:15:01 INFO pmoe 209/573 deepspecs_realworld:155 108s open
+20:17:03 INFO pmoe 210/573 deepspecs_realworld:82 122s open
+20:18:09 INFO pmoe 211/573 deepspecs_realworld:188 66s open
+20:18:34 INFO pmoe 212/573 deepspecs_realworld:128 26s open
+20:18:59 INFO pmoe 213/573 deepspecs_realworld:205 25s open
+20:20:39 INFO pmoe 214/573 deepspecs_realworld:13 100s open
+20:21:53 INFO pmoe 215/573 deepspecs_realworld:105 74s open
+20:23:09 INFO pmoe 216/573 deepspecs_realworld:243 76s open
+20:23:33 INFO pmoe 217/573 deepspecs_realworld:248 23s open
+20:24:41 INFO pmoe 218/573 deepspecs_realworld:217 68s open
+20:25:40 INFO pmoe 219/573 deepspecs_realworld:391 59s open
+20:27:31 INFO pmoe 220/573 deepspecs_realworld:502 111s open
+20:29:44 INFO pmoe 221/573 deepspecs_realworld:363 133s open
+20:31:01 INFO pmoe 222/573 deepspecs_realworld:528 76s open
+20:32:31 INFO pmoe 223/573 deepspecs_realworld:225 90s open
+20:32:50 INFO pmoe 224/573 deepspecs_realworld:216 20s open
+20:33:32 INFO pmoe 225/573 deepspecs_realworld:316 41s open
+20:33:50 INFO pmoe 226/573 deepspecs_realworld:442 18s open
+20:34:13 INFO pmoe 227/573 deepspecs_realworld:312 23s open
+20:34:34 INFO pmoe 228/573 deepspecs_realworld:539 21s open
+20:34:53 INFO pmoe 229/573 deepspecs_realworld:439 18s open
+20:35:42 INFO pmoe 230/573 deepspecs_realworld:340 50s open
+20:36:04 INFO pmoe 231/573 deepspecs_realworld:356 21s open
+20:36:35 INFO pmoe 232/573 deepspecs_realworld:311 32s open
+20:36:56 INFO pmoe 233/573 deepspecs_realworld:417 20s open
+20:37:17 INFO pmoe 234/573 deepspecs_realworld:397 21s open
+20:37:42 INFO pmoe 235/573 deepspecs_realworld:203 26s open
+20:38:02 INFO pmoe 236/573 deepspecs_realworld:259 20s open
+20:38:29 INFO pmoe 237/573 deepspecs_realworld:150 27s open
+20:38:51 INFO pmoe 238/573 deepspecs_realworld:483 22s open
+20:39:58 INFO pmoe 239/573 deepspecs_realworld:81 67s open
+20:40:15 INFO pmoe 240/573 deepspecs_realworld:40 17s open
+20:40:39 INFO pmoe 241/573 deepspecs_realworld:280 23s open
+20:41:43 INFO pmoe 242/573 deepspecs_realworld:546 65s open
+20:43:38 INFO pmoe 243/573 deepspecs_realworld:551 115s open
+20:44:52 INFO pmoe 244/573 deepspecs_realworld:31 74s open
+20:45:31 INFO pmoe 245/573 deepspecs_realworld:85 39s open
+20:46:05 INFO pmoe 246/573 deepspecs_realworld:432 33s open
+20:46:58 INFO pmoe 247/573 deepspecs_realworld:242 53s open
+20:47:20 INFO pmoe 248/573 deepspecs_realworld:423 22s open
+20:50:01 INFO pmoe 249/573 deepspecs_realworld:489 161s open
+20:50:17 INFO pmoe 250/573 deepspecs_realworld:6 16s open
+20:50:39 INFO pmoe 251/573 deepspecs_realworld:245 22s open
+20:53:48 INFO pmoe 252/573 deepspecs_realworld:558 189s open
+20:55:25 INFO pmoe 253/573 deepspecs_realworld:34 97s open
+20:56:48 INFO pmoe 254/573 deepspecs_realworld:533 82s open
+20:57:11 INFO pmoe 255/573 deepspecs_realworld:207 23s open
+20:58:01 INFO pmoe 256/573 deepspecs_realworld:433 50s open
+20:58:27 INFO pmoe 257/573 deepspecs_realworld:282 26s open
+20:58:52 INFO pmoe 258/573 deepspecs_realworld:463 25s open
+20:59:15 INFO pmoe 259/573 deepspecs_realworld:23 23s open
+20:59:41 INFO pmoe 260/573 deepspecs_realworld:140 26s open
+21:00:05 INFO pmoe 261/573 deepspecs_realworld:244 24s open
+21:01:36 INFO pmoe 262/573 deepspecs_realworld:472 91s open
+21:02:09 INFO pmoe 263/573 deepspecs_realworld:55 33s open
+21:03:20 INFO pmoe 264/573 deepspecs_realworld:501 71s open
+21:04:06 INFO pmoe 265/573 deepspecs_realworld:458 46s open
+21:05:13 INFO pmoe 266/573 deepspecs_realworld:80 67s open
+21:06:36 INFO pmoe 267/573 deepspecs_realworld:250 83s open
+21:07:02 INFO pmoe 268/573 deepspecs_realworld:267 25s open
+21:07:22 INFO pmoe 269/573 deepspecs_realworld:289 20s open
+21:07:48 INFO pmoe 270/573 deepspecs_realworld:64 26s open
+21:08:08 INFO pmoe 271/573 deepspecs_realworld:53 20s open
+21:08:32 INFO pmoe 272/573 deepspecs_realworld:375 24s open
+21:09:07 INFO pmoe 273/573 deepspecs_realworld:76 35s open
+21:09:44 INFO pmoe 274/573 deepspecs_realworld:161 37s open
+21:10:51 INFO pmoe 275/573 deepspecs_realworld:193 67s open
+21:11:23 INFO pmoe 276/573 deepspecs_realworld:30 33s open
+21:13:33 INFO pmoe 277/573 deepspecs_realworld:549 129s open
+21:13:50 INFO pmoe 278/573 deepspecs_realworld:239 18s open
+21:16:34 INFO pmoe 279/573 deepspecs_realworld:570 164s open
+21:16:48 INFO pmoe 280/573 deepspecs_realworld:171 14s open
+21:17:05 INFO pmoe 281/573 deepspecs_realworld:187 17s open
+21:17:30 INFO pmoe 282/573 deepspecs_realworld:336 26s open
+21:19:04 INFO pmoe 283/573 deepspecs_realworld:58 94s open
+21:19:24 INFO pmoe 284/573 deepspecs_realworld:274 20s open
+21:21:10 INFO pmoe 285/573 deepspecs_realworld:480 106s open
+21:23:11 INFO pmoe 286/573 deepspecs_realworld:254 121s open
+21:23:29 INFO pmoe 287/573 deepspecs_realworld:319 18s open
+21:25:21 INFO pmoe 288/573 deepspecs_realworld:529 113s open
+21:25:39 INFO pmoe 289/573 deepspecs_realworld:290 18s open
+21:27:01 INFO pmoe 290/573 deepspecs_realworld:130 82s open
+21:27:55 INFO pmoe 291/573 deepspecs_realworld:86 54s open
+21:28:25 INFO pmoe 292/573 deepspecs_realworld:519 30s open
+21:29:52 ERROR pmoe deepspecs_realworld:100 failed: RuntimeError('expert: output truncated at num_predict=3000')
+21:30:10 INFO pmoe 294/573 deepspecs_realworld:354 18s open
+21:30:32 INFO pmoe 295/573 deepspecs_realworld:547 22s open
+21:31:03 INFO pmoe 296/573 deepspecs_realworld:120 31s open
+21:31:25 INFO pmoe 297/573 deepspecs_realworld:277 22s open
+21:32:40 INFO pmoe 298/573 deepspecs_realworld:74 76s open
+21:33:08 INFO pmoe 299/573 deepspecs_realworld:260 28s open
+21:34:02 INFO pmoe 300/573 deepspecs_realworld:446 54s open
+21:34:24 INFO pmoe 301/573 deepspecs_realworld:360 21s open
+21:35:06 INFO pmoe 302/573 deepspecs_realworld:350 42s open
+21:36:13 INFO pmoe 303/573 deepspecs_realworld:132 67s open
+21:36:35 INFO pmoe 304/573 deepspecs_realworld:302 22s open
+21:37:56 INFO pmoe 305/573 deepspecs_realworld:373 80s open
+21:38:21 INFO pmoe 306/573 deepspecs_realworld:108 25s open
+21:38:44 INFO pmoe 307/573 deepspecs_realworld:396 23s open
+21:40:30 INFO pmoe 308/573 deepspecs_realworld:571 106s open
+21:41:56 INFO pmoe 309/573 deepspecs_realworld:568 86s open
+21:42:19 INFO pmoe 310/573 deepspecs_realworld:372 24s open
+21:43:12 INFO pmoe 311/573 deepspecs_realworld:497 53s open
+21:44:06 INFO pmoe 312/573 deepspecs_realworld:114 54s open
+21:44:27 INFO pmoe 313/573 deepspecs_realworld:334 21s open
+21:45:36 INFO pmoe 314/573 deepspecs_realworld:412 68s open
+21:45:58 INFO pmoe 315/573 deepspecs_realworld:464 22s open
+21:48:25 INFO pmoe 316/573 deepspecs_realworld:402 147s open
+21:49:36 INFO pmoe 317/573 deepspecs_realworld:370 71s open
+21:50:53 INFO pmoe 318/573 deepspecs_realworld:204 76s open
+21:52:57 INFO pmoe 319/573 deepspecs_realworld:95 125s open
+21:53:19 INFO pmoe 320/573 deepspecs_realworld:268 21s open
+21:55:00 INFO pmoe 321/573 deepspecs_realworld:535 101s open
+21:55:22 INFO pmoe 322/573 deepspecs_realworld:376 22s open
+21:56:08 INFO pmoe 323/573 deepspecs_realworld:19 45s open
+21:57:43 INFO pmoe 324/573 deepspecs_realworld:197 95s open
+21:58:03 INFO pmoe 325/573 deepspecs_realworld:44 21s open
+22:00:05 INFO pmoe 326/573 deepspecs_realworld:338 122s open
+22:01:21 INFO pmoe 327/573 deepspecs_realworld:386 75s open
+22:03:02 INFO pmoe 328/573 deepspecs_realworld:426 102s open
+22:04:13 INFO pmoe 329/573 deepspecs_realworld:459 71s open
+22:04:35 INFO pmoe 330/573 deepspecs_realworld:190 22s open
+22:05:02 INFO pmoe 331/573 deepspecs_realworld:222 27s open
+22:05:19 INFO pmoe 332/573 deepspecs_realworld:339 17s open
+22:05:44 INFO pmoe 333/573 deepspecs_realworld:166 24s open
+22:06:23 INFO pmoe 334/573 deepspecs_realworld:50 39s open
+22:06:41 INFO pmoe 335/573 deepspecs_realworld:507 18s open
+22:07:50 INFO pmoe 336/573 deepspecs_realworld:221 69s open
+22:08:20 INFO pmoe 337/573 deepspecs_realworld:337 30s open
+22:09:00 INFO pmoe 338/573 deepspecs_realworld:177 41s open
+22:10:49 INFO pmoe 339/573 deepspecs_realworld:552 109s open
+22:13:09 INFO pmoe 340/573 deepspecs_realworld:77 139s open
+22:13:41 INFO pmoe 341/573 deepspecs_realworld:368 33s open
+22:15:33 INFO pmoe 342/573 deepspecs_realworld:493 112s open
+22:16:41 INFO pmoe 343/573 deepspecs_realworld:542 68s open
+22:17:06 INFO pmoe 344/573 deepspecs_realworld:362 25s open
+22:17:53 INFO pmoe 345/573 deepspecs_realworld:414 47s open
+22:18:11 INFO pmoe 346/573 deepspecs_realworld:448 18s open
+22:18:37 INFO pmoe 347/573 deepspecs_realworld:65 26s open
+22:18:59 INFO pmoe 348/573 deepspecs_realworld:534 22s open
+22:19:17 INFO pmoe 349/573 deepspecs_realworld:21 18s open
+22:19:40 INFO pmoe 350/573 deepspecs_realworld:240 23s open
+22:20:51 INFO pmoe 351/573 deepspecs_realworld:2 71s open
+22:21:14 INFO pmoe 352/573 deepspecs_realworld:385 23s open
+22:21:40 INFO pmoe 353/573 deepspecs_realworld:127 27s open
+22:22:42 INFO pmoe 354/573 deepspecs_realworld:305 61s open
+22:23:04 INFO pmoe 355/573 deepspecs_realworld:416 22s open
+22:23:31 INFO pmoe 356/573 deepspecs_realworld:183 26s open
+22:24:10 INFO pmoe 357/573 deepspecs_realworld:157 39s open
+22:24:40 INFO pmoe 358/573 deepspecs_realworld:265 30s open
+22:25:03 INFO pmoe 359/573 deepspecs_realworld:296 23s open
+22:25:23 INFO pmoe 360/573 deepspecs_realworld:424 19s open
+22:26:24 INFO pmoe 361/573 deepspecs_realworld:541 61s open
+22:28:03 INFO pmoe 362/573 deepspecs_realworld:11 99s open
+22:28:48 INFO pmoe 363/573 deepspecs_realworld:530 45s open
+22:29:30 INFO pmoe 364/573 deepspecs_realworld:145 42s open
+22:29:55 INFO pmoe 365/573 deepspecs_realworld:406 25s open
+22:30:16 INFO pmoe 366/573 deepspecs_realworld:43 21s open
+22:30:33 INFO pmoe 367/573 deepspecs_realworld:273 17s open
+22:30:54 INFO pmoe 368/573 deepspecs_realworld:538 21s open
+22:31:16 INFO pmoe 369/573 deepspecs_realworld:352 22s open
+22:31:35 INFO pmoe 370/573 deepspecs_realworld:328 19s open
+22:32:30 INFO pmoe 371/573 deepspecs_realworld:323 55s open
+22:32:56 INFO pmoe 372/573 deepspecs_realworld:16 26s open
+22:33:17 INFO pmoe 373/573 deepspecs_realworld:401 21s open
+22:34:23 INFO pmoe 374/573 deepspecs_realworld:172 66s open
+22:34:40 INFO pmoe 375/573 deepspecs_realworld:73 17s open
+22:36:37 INFO pmoe 376/573 deepspecs_realworld:174 117s open
+22:37:00 INFO pmoe 377/573 deepspecs_realworld:192 23s open
+22:38:58 INFO pmoe 378/573 deepspecs_realworld:75 119s open
+22:39:18 INFO pmoe 379/573 deepspecs_realworld:364 19s open
+22:39:54 INFO pmoe 380/573 deepspecs_realworld:429 36s open
+22:41:21 INFO pmoe 381/573 deepspecs_realworld:447 87s open
+22:41:58 INFO pmoe 382/573 deepspecs_realworld:445 37s open
+22:42:24 INFO pmoe 383/573 deepspecs_realworld:342 26s open
+22:42:47 INFO pmoe 384/573 deepspecs_realworld:29 24s open
+22:43:13 INFO pmoe 385/573 deepspecs_realworld:473 26s open
+22:45:00 INFO pmoe 386/573 deepspecs_realworld:565 107s open
+22:46:23 INFO pmoe 387/573 deepspecs_realworld:17 83s open
+22:46:59 INFO pmoe 388/573 deepspecs_realworld:133 36s open
+22:47:30 INFO pmoe 389/573 deepspecs_realworld:379 30s open
+22:47:55 INFO pmoe 390/573 deepspecs_realworld:219 25s open
+22:50:03 INFO pmoe 391/573 deepspecs_realworld:154 128s open
+22:52:26 INFO pmoe 392/573 deepspecs_realworld:548 143s open
+22:53:03 INFO pmoe 393/573 deepspecs_realworld:210 37s open
+22:54:22 INFO pmoe 394/573 deepspecs_realworld:200 79s open
+22:55:25 INFO pmoe 395/573 deepspecs_realworld:468 63s open
+22:56:40 INFO pmoe 396/573 deepspecs_realworld:515 75s open
+22:58:49 INFO pmoe 397/573 deepspecs_realworld:521 129s open
+22:59:12 INFO pmoe 398/573 deepspecs_realworld:126 22s open
+23:00:33 INFO pmoe 399/573 deepspecs_realworld:503 81s open
+23:00:50 INFO pmoe 400/573 deepspecs_realworld:399 17s open
+23:01:13 INFO pmoe 401/573 deepspecs_realworld:419 23s open
+23:01:36 INFO pmoe 402/573 deepspecs_realworld:294 23s open
+23:01:56 INFO pmoe 403/573 deepspecs_realworld:470 20s open
+23:03:04 INFO pmoe 404/573 deepspecs_realworld:227 68s open
+23:03:25 INFO pmoe 405/573 deepspecs_realworld:456 21s open
+23:03:58 INFO pmoe 406/573 deepspecs_realworld:482 33s open
+23:04:15 INFO pmoe 407/573 deepspecs_realworld:84 16s open
+23:06:29 INFO pmoe 408/573 deepspecs_realworld:256 134s open
+23:06:49 INFO pmoe 409/573 deepspecs_realworld:452 21s open
+23:07:44 INFO pmoe 410/573 deepspecs_realworld:228 55s open
+23:08:06 INFO pmoe 411/573 deepspecs_realworld:218 22s open
+23:09:35 INFO pmoe 412/573 deepspecs_realworld:474 89s open
+23:10:14 INFO pmoe 413/573 deepspecs_realworld:143 39s open
+23:10:33 INFO pmoe 414/573 deepspecs_realworld:400 18s open
+23:10:52 INFO pmoe 415/573 deepspecs_realworld:28 20s open
+23:11:17 INFO pmoe 416/573 deepspecs_realworld:299 25s open
+23:12:50 INFO pmoe 417/573 deepspecs_realworld:176 93s open
+23:14:43 INFO pmoe 418/573 deepspecs_realworld:261 113s open
+23:15:16 INFO pmoe 419/573 deepspecs_realworld:195 33s open
+23:16:50 INFO pmoe 420/573 deepspecs_realworld:553 94s open
+23:17:12 INFO pmoe 421/573 deepspecs_realworld:572 22s open
+23:17:36 INFO pmoe 422/573 deepspecs_realworld:151 24s open
+23:18:05 INFO pmoe 423/573 deepspecs_realworld:405 30s open
+23:18:27 INFO pmoe 424/573 deepspecs_realworld:24 22s open
+23:18:44 INFO pmoe 425/573 deepspecs_realworld:325 16s open
+23:21:04 INFO pmoe 426/573 deepspecs_realworld:54 141s open
+23:21:43 INFO pmoe 427/573 deepspecs_realworld:111 38s open
+23:22:11 INFO pmoe 428/573 deepspecs_realworld:119 28s open
+23:22:36 INFO pmoe 429/573 deepspecs_realworld:88 26s open
+23:22:58 INFO pmoe 430/573 deepspecs_realworld:196 22s open
+23:25:17 INFO pmoe 431/573 deepspecs_realworld:428 139s open
+23:25:38 INFO pmoe 432/573 deepspecs_realworld:455 21s open
+23:27:14 INFO pmoe 433/573 deepspecs_realworld:562 96s open
+23:27:40 INFO pmoe 434/573 deepspecs_realworld:384 26s open
+23:28:58 INFO pmoe 435/573 deepspecs_realworld:10 78s open
+23:29:59 INFO pmoe 436/573 deepspecs_realworld:109 61s open
+23:30:39 INFO pmoe 437/573 deepspecs_realworld:404 40s open
+23:31:01 INFO pmoe 438/573 deepspecs_realworld:5 22s open
+23:32:02 INFO pmoe 439/573 deepspecs_realworld:230 61s open
+23:32:28 INFO pmoe 440/573 deepspecs_realworld:491 26s open
+23:32:48 INFO pmoe 441/573 deepspecs_realworld:269 20s open
+23:33:11 INFO pmoe 442/573 deepspecs_realworld:229 23s open
+23:34:31 INFO pmoe 443/573 deepspecs_realworld:3 80s open
+23:36:06 INFO pmoe 444/573 deepspecs_realworld:522 95s open
+23:36:32 INFO pmoe 445/573 deepspecs_realworld:116 26s open
+23:36:57 INFO pmoe 446/573 deepspecs_realworld:355 25s open
+23:39:19 INFO pmoe 447/573 deepspecs_realworld:153 142s open
+23:40:18 INFO pmoe 448/573 deepspecs_realworld:344 59s open
+23:40:48 INFO pmoe 449/573 deepspecs_realworld:431 31s open
+23:42:07 INFO pmoe 450/573 deepspecs_realworld:37 78s open
+23:42:28 INFO pmoe 451/573 deepspecs_realworld:418 21s open
+23:42:52 INFO pmoe 452/573 deepspecs_realworld:7 24s open
+23:44:08 INFO pmoe 453/573 deepspecs_realworld:181 76s open
+23:45:01 INFO pmoe 454/573 deepspecs_realworld:60 54s open
+23:46:49 INFO pmoe 455/573 deepspecs_realworld:513 108s open
+23:49:30 INFO pmoe 456/573 deepspecs_realworld:251 160s open
+23:51:14 INFO pmoe 457/573 deepspecs_realworld:18 104s open
+23:52:32 INFO pmoe 458/573 deepspecs_realworld:99 78s open
+23:53:54 INFO pmoe 459/573 deepspecs_realworld:8 82s open
+23:54:20 INFO pmoe 460/573 deepspecs_realworld:257 26s open
+23:55:57 INFO pmoe 461/573 deepspecs_realworld:226 97s open
+23:56:25 INFO pmoe 462/573 deepspecs_realworld:237 28s open
+23:56:51 INFO pmoe 463/573 deepspecs_realworld:369 27s open
+23:57:15 INFO pmoe 464/573 deepspecs_realworld:211 23s open
+23:57:45 INFO pmoe 465/573 deepspecs_realworld:561 30s open
+23:58:53 INFO pmoe 466/573 deepspecs_realworld:69 68s open
+23:59:29 INFO pmoe 467/573 deepspecs_realworld:1 36s open
+23:59:53 INFO pmoe 468/573 deepspecs_realworld:110 24s open
+00:01:35 INFO pmoe 469/573 deepspecs_realworld:185 102s open
+00:02:04 INFO pmoe 470/573 deepspecs_realworld:359 28s open
+00:02:24 INFO pmoe 471/573 deepspecs_realworld:115 21s open
+00:04:26 INFO pmoe 472/573 deepspecs_realworld:164 121s open
+00:05:02 INFO pmoe 473/573 deepspecs_realworld:121 37s open
+00:05:26 INFO pmoe 474/573 deepspecs_realworld:525 24s open
+00:07:39 INFO pmoe 475/573 deepspecs_realworld:321 133s open
+00:07:54 INFO pmoe 476/573 deepspecs_realworld:422 15s open
+00:08:14 INFO pmoe 477/573 deepspecs_realworld:15 20s open
+00:09:16 INFO pmoe 478/573 deepspecs_realworld:531 62s open
+00:11:21 INFO pmoe 479/573 deepspecs_realworld:526 125s open
+00:13:16 INFO pmoe 480/573 deepspecs_realworld:499 115s open
+00:13:39 INFO pmoe 481/573 deepspecs_realworld:523 23s open
+00:14:36 INFO pmoe 482/573 deepspecs_realworld:494 57s open
+00:14:59 INFO pmoe 483/573 deepspecs_realworld:68 24s open
+00:15:22 INFO pmoe 484/573 deepspecs_realworld:555 23s open
+00:15:46 INFO pmoe 485/573 deepspecs_realworld:123 24s open
+00:17:15 INFO pmoe 486/573 deepspecs_realworld:347 89s open
+00:18:02 INFO pmoe 487/573 deepspecs_realworld:39 48s open
+00:19:37 INFO pmoe 488/573 deepspecs_realworld:365 95s open
+00:20:01 INFO pmoe 489/573 deepspecs_realworld:324 24s open
+00:20:35 INFO pmoe 490/573 deepspecs_realworld:345 34s open
+00:20:57 INFO pmoe 491/573 deepspecs_realworld:343 21s open
+00:22:19 INFO pmoe 492/573 deepspecs_realworld:33 82s open
+00:23:46 INFO pmoe 493/573 deepspecs_realworld:569 87s open
+00:24:50 INFO pmoe 494/573 deepspecs_realworld:214 64s open
+00:25:09 INFO pmoe 495/573 deepspecs_realworld:285 19s open
+00:27:30 INFO pmoe 496/573 deepspecs_realworld:486 141s open
+00:28:03 INFO pmoe 497/573 deepspecs_realworld:287 33s open
+00:29:50 INFO pmoe 498/573 deepspecs_realworld:566 107s open
+00:31:18 INFO pmoe 499/573 deepspecs_realworld:496 88s open
+00:31:40 INFO pmoe 500/573 deepspecs_realworld:438 22s open
+00:32:45 INFO pmoe 501/573 deepspecs_realworld:457 65s open
+00:33:54 INFO pmoe 502/573 deepspecs_realworld:71 69s open
+00:36:22 INFO pmoe 503/573 deepspecs_realworld:180 148s open
+00:36:59 INFO pmoe 504/573 deepspecs_realworld:49 37s open
+00:37:21 INFO pmoe 505/573 deepspecs_realworld:51 22s open
+00:37:40 INFO pmoe 506/573 deepspecs_realworld:349 19s open
+00:38:05 INFO pmoe 507/573 deepspecs_realworld:330 25s open
+00:39:46 INFO pmoe 508/573 deepspecs_realworld:106 101s open
+00:41:09 INFO pmoe 509/573 deepspecs_realworld:134 83s open
+00:43:13 INFO pmoe 510/573 deepspecs_realworld:514 124s open
+00:44:42 INFO pmoe 511/573 deepspecs_realworld:358 89s open
+00:45:38 INFO pmoe 512/573 deepspecs_realworld:308 56s open
+00:46:02 INFO pmoe 513/573 deepspecs_realworld:270 25s open
+00:47:30 INFO pmoe 514/573 deepspecs_realworld:36 87s open
+00:48:36 INFO pmoe 515/573 deepspecs_realworld:35 66s open
+00:48:58 INFO pmoe 516/573 deepspecs_realworld:264 22s open
+00:49:18 INFO pmoe 517/573 deepspecs_realworld:63 19s open
+00:50:24 INFO pmoe 518/573 deepspecs_realworld:276 66s open
+00:50:45 INFO pmoe 519/573 deepspecs_realworld:89 21s open
+00:51:08 INFO pmoe 520/573 deepspecs_realworld:284 23s open
+00:51:29 INFO pmoe 521/573 deepspecs_realworld:527 21s open
+00:53:11 INFO pmoe 522/573 deepspecs_realworld:484 102s open
+00:54:26 INFO pmoe 523/573 deepspecs_realworld:371 74s open
+00:56:01 INFO pmoe 524/573 deepspecs_realworld:198 95s open
+00:56:19 INFO pmoe 525/573 deepspecs_realworld:398 18s open
+00:56:42 INFO pmoe 526/573 deepspecs_realworld:560 23s open
+00:57:58 INFO pmoe 527/573 deepspecs_realworld:14 75s open
+00:58:17 INFO pmoe 528/573 deepspecs_realworld:235 19s open
+00:58:43 INFO pmoe 529/573 deepspecs_realworld:93 26s open
+00:58:59 INFO pmoe 530/573 deepspecs_realworld:22 16s open
+00:59:18 INFO pmoe 531/573 deepspecs_realworld:378 19s open
+01:00:06 INFO pmoe 532/573 deepspecs_realworld:66 48s open
+01:00:26 INFO pmoe 533/573 deepspecs_realworld:41 21s open
+01:00:47 INFO pmoe 534/573 deepspecs_realworld:271 21s open
+01:01:27 INFO pmoe 535/573 deepspecs_realworld:403 39s open
+01:02:03 INFO pmoe 536/573 deepspecs_realworld:408 37s open
+01:02:20 INFO pmoe 537/573 deepspecs_realworld:202 16s open
+01:03:23 INFO pmoe 538/573 deepspecs_realworld:366 63s open
+01:03:47 INFO pmoe 539/573 deepspecs_realworld:149 24s open
+01:04:24 INFO pmoe 540/573 deepspecs_realworld:146 37s open
+01:04:53 INFO pmoe 541/573 deepspecs_realworld:303 29s open
+01:05:15 INFO pmoe 542/573 deepspecs_realworld:430 23s open
+01:06:17 INFO pmoe 543/573 deepspecs_realworld:471 61s open
+01:06:40 INFO pmoe 544/573 deepspecs_realworld:160 23s open
+01:07:56 INFO pmoe 545/573 deepspecs_realworld:508 76s open
+01:10:23 INFO pmoe 546/573 deepspecs_realworld:467 148s open
+01:11:42 INFO pmoe 547/573 deepspecs_realworld:57 79s open
+01:12:01 INFO pmoe 548/573 deepspecs_realworld:46 19s open
+01:13:59 INFO pmoe 549/573 deepspecs_realworld:191 117s open
+01:14:19 INFO pmoe 550/573 deepspecs_realworld:313 20s open
+01:14:40 INFO pmoe 551/573 deepspecs_realworld:443 21s open
+01:15:42 INFO pmoe 552/573 deepspecs_realworld:215 62s open
+01:17:38 INFO pmoe 553/573 deepspecs_realworld:346 117s open
+01:18:08 INFO pmoe 554/573 deepspecs_realworld:278 29s open
+01:19:15 INFO pmoe 555/573 deepspecs_realworld:444 68s open
+01:19:37 INFO pmoe 556/573 deepspecs_realworld:309 22s open
+01:20:24 INFO pmoe 557/573 deepspecs_realworld:175 47s open
+01:20:56 INFO pmoe 558/573 deepspecs_realworld:169 31s open
+01:22:22 INFO pmoe 559/573 deepspecs_realworld:563 86s open
+01:22:42 INFO pmoe 560/573 deepspecs_realworld:275 21s open
+01:23:04 INFO pmoe 561/573 deepspecs_realworld:477 21s open
+01:23:29 INFO pmoe 562/573 deepspecs_realworld:348 26s open
+01:23:52 INFO pmoe 563/573 deepspecs_realworld:307 23s open
+01:25:03 INFO pmoe 564/573 deepspecs_realworld:524 72s open
+01:26:59 INFO pmoe 565/573 deepspecs_realworld:156 116s open
+01:27:28 INFO pmoe 566/573 deepspecs_realworld:532 29s open
+01:27:59 INFO pmoe 567/573 deepspecs_realworld:201 31s open
+01:28:55 INFO pmoe 568/573 deepspecs_realworld:544 55s open
+01:29:48 INFO pmoe 569/573 deepspecs_realworld:147 53s open
+01:30:46 INFO pmoe 570/573 deepspecs_realworld:67 58s open
+01:31:11 INFO pmoe 571/573 deepspecs_realworld:492 25s open
+01:32:09 INFO pmoe 572/573 deepspecs_realworld:410 58s open
+01:33:38 INFO pmoe 573/573 deepspecs_realworld:279 90s open
+01:33:38 INFO Pseudo-MoE phase finished
+01:33:39 INFO judging: 7446 calls
+01:44:23 ERROR judge pair deepspecs_realworld:241 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+01:48:30 ERROR judge pair deepspecs_realworld:536 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+01:48:33 ERROR judge pair deepspecs_realworld:536 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+01:49:19 ERROR judge pair deepspecs_realworld:536 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+01:52:31 ERROR judge rubric deepspecs_realworld:536 pmoe failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+01:57:29 ERROR judge rubric deepspecs_realworld:310 norag failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+02:00:08 ERROR judge pair deepspecs_realworld:466 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+02:01:43 ERROR judge pair deepspecs_realworld:466 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+02:06:11 ERROR judge pair deepspecs_realworld:162 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+02:18:50 ERROR judge pair deepspecs_realworld:322 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+02:28:48 ERROR judge pair deepspecs_realworld:567 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+02:29:16 ERROR judge pair deepspecs_realworld:567 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+02:31:40 ERROR judge rubric deepspecs_realworld:567 norag failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+02:35:09 ERROR judge pair deepspecs_realworld:25 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+02:39:16 ERROR judge pair deepspecs_realworld:381 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+02:44:42 ERROR judge pair deepspecs_realworld:253 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+02:49:17 ERROR judge rubric deepspecs_realworld:390 rag10 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+02:54:09 ERROR judge pair deepspecs_realworld:295 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+02:54:17 ERROR judge pair deepspecs_realworld:295 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+02:57:07 ERROR judge pair deepspecs_realworld:113 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:00:03 ERROR judge pair deepspecs_realworld:537 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:13:43 ERROR judge rubric deepspecs_realworld:223 norag failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+03:18:56 ERROR judge rubric deepspecs_realworld:83 pmoe failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+03:21:17 ERROR judge rubric deepspecs_realworld:138 rag5 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+03:22:53 ERROR judge pair deepspecs_realworld:168 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:30:03 ERROR judge rubric deepspecs_realworld:167 rag25 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+03:39:38 ERROR judge pair deepspecs_realworld:374 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:42:07 ERROR judge pair deepspecs_realworld:374 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:44:14 ERROR judge rubric deepspecs_realworld:395 rag5 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+03:44:19 ERROR judge pair deepspecs_realworld:395 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:50:01 ERROR judge pair deepspecs_realworld:213 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:50:15 ERROR judge rubric deepspecs_realworld:213 rag5 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+03:52:07 ERROR judge rubric deepspecs_realworld:213 pmoe failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+03:55:00 ERROR judge pair deepspecs_realworld:449 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:01:39 ERROR judge pair deepspecs_realworld:247 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:02:12 ERROR judge pair deepspecs_realworld:247 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:09:07 ERROR judge pair deepspecs_realworld:91 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:10:38 ERROR judge pair deepspecs_realworld:91 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:26:59 ERROR judge pair deepspecs_realworld:118 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:27:13 ERROR judge pair deepspecs_realworld:118 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:27:16 ERROR judge pair deepspecs_realworld:118 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:28:59 ERROR judge pair deepspecs_realworld:118 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:29:35 ERROR judge pair deepspecs_realworld:118 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:29:39 ERROR judge pair deepspecs_realworld:118 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:36:58 ERROR judge pair deepspecs_realworld:564 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:50:36 ERROR judge pair deepspecs_realworld:286 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:50:46 ERROR judge pair deepspecs_realworld:286 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:51:24 ERROR judge pair deepspecs_realworld:286 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:56:11 ERROR judge pair deepspecs_realworld:291 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:00:58 ERROR judge pair deepspecs_realworld:48 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:02:08 ERROR judge pair deepspecs_realworld:427 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:04:12 ERROR judge pair deepspecs_realworld:427 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:06:17 ERROR judge pair deepspecs_realworld:87 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:13:13 ERROR judge pair deepspecs_realworld:92 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:13:14 ERROR judge pair deepspecs_realworld:92 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:13:16 ERROR judge pair deepspecs_realworld:92 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:15:44 ERROR judge pair deepspecs_realworld:92 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:15:46 ERROR judge pair deepspecs_realworld:92 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:17:58 ERROR judge pair deepspecs_realworld:550 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:18:28 ERROR judge pair deepspecs_realworld:550 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:19:27 ERROR judge rubric deepspecs_realworld:550 rag5 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+05:20:05 ERROR judge rubric deepspecs_realworld:550 rag10 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+05:23:10 ERROR judge pair deepspecs_realworld:288 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:32:57 ERROR judge pair deepspecs_realworld:209 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:33:46 ERROR judge pair deepspecs_realworld:209 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:40:48 ERROR judge pair deepspecs_realworld:315 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:42:29 ERROR judge pair deepspecs_realworld:450 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:45:48 ERROR judge pair deepspecs_realworld:559 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:46:29 ERROR judge pair deepspecs_realworld:559 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:47:15 ERROR judge pair deepspecs_realworld:559 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:48:18 ERROR judge pair deepspecs_realworld:559 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:53:44 ERROR judge pair deepspecs_realworld:122 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+05:55:56 ERROR judge pair deepspecs_realworld:281 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+06:01:04 ERROR judge rubric deepspecs_realworld:516 rag10 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+06:04:35 ERROR judge pair deepspecs_realworld:481 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+06:06:37 ERROR judge pair deepspecs_realworld:481 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+06:11:47 ERROR judge pair deepspecs_realworld:314 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+06:15:36 ERROR judge pair deepspecs_realworld:383 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+06:17:08 ERROR judge pair deepspecs_realworld:331 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+06:18:51 ERROR judge rubric deepspecs_realworld:331 rag5 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+06:23:41 ERROR judge pair deepspecs_realworld:505 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+06:25:42 ERROR judge pair deepspecs_realworld:351 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+06:33:52 ERROR judge pair deepspecs_realworld:112 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+06:35:27 ERROR judge pair deepspecs_realworld:112 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+06:38:46 ERROR judge pair deepspecs_realworld:47 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+06:41:57 ERROR judge pair deepspecs_realworld:155 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+06:43:14 ERROR judge rubric deepspecs_realworld:155 rag10 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+06:47:27 ERROR judge pair deepspecs_realworld:188 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+06:50:57 ERROR judge pair deepspecs_realworld:13 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+06:52:45 ERROR judge pair deepspecs_realworld:243 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+06:53:20 ERROR judge pair deepspecs_realworld:243 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:02:41 ERROR judge pair deepspecs_realworld:528 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:04:44 ERROR judge rubric deepspecs_realworld:528 rag10 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+07:11:18 ERROR judge rubric deepspecs_realworld:312 rag5 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+07:12:25 ERROR judge pair deepspecs_realworld:539 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:12:49 ERROR judge pair deepspecs_realworld:539 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:14:05 ERROR judge pair deepspecs_realworld:539 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:23:00 ERROR judge pair deepspecs_realworld:203 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:23:09 ERROR judge pair deepspecs_realworld:203 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:25:34 ERROR judge pair deepspecs_realworld:203 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:32:00 ERROR judge rubric deepspecs_realworld:483 pmoe failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+07:40:17 ERROR judge rubric deepspecs_realworld:31 rag25 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+07:41:57 ERROR judge pair deepspecs_realworld:432 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:42:04 ERROR judge pair deepspecs_realworld:432 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:44:03 ERROR judge pair deepspecs_realworld:432 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:44:12 ERROR judge pair deepspecs_realworld:432 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:50:41 ERROR judge pair deepspecs_realworld:6 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:50:56 ERROR judge pair deepspecs_realworld:6 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:51:50 ERROR judge pair deepspecs_realworld:245 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:52:47 ERROR judge pair deepspecs_realworld:245 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:00:28 ERROR judge pair deepspecs_realworld:433 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:01:37 ERROR judge pair deepspecs_realworld:282 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:02:51 ERROR judge rubric deepspecs_realworld:282 rag10 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+08:04:37 ERROR judge pair deepspecs_realworld:463 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:10:14 ERROR judge pair deepspecs_realworld:55 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:10:16 ERROR judge pair deepspecs_realworld:55 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:11:18 ERROR judge pair deepspecs_realworld:55 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:13:47 ERROR judge pair deepspecs_realworld:501 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:15:50 ERROR judge pair deepspecs_realworld:501 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:22:27 ERROR judge rubric deepspecs_realworld:289 rag5 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+08:23:30 ERROR judge pair deepspecs_realworld:64 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:28:42 ERROR judge pair deepspecs_realworld:161 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:30:29 ERROR judge pair deepspecs_realworld:193 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:34:22 ERROR judge pair deepspecs_realworld:239 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:35:06 ERROR judge pair deepspecs_realworld:239 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:46:47 ERROR judge pair deepspecs_realworld:480 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:48:45 ERROR judge rubric deepspecs_realworld:254 rag10 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+08:49:18 ERROR judge pair deepspecs_realworld:319 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:52:04 ERROR judge pair deepspecs_realworld:319 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:56:55 ERROR judge pair deepspecs_realworld:100 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+08:57:21 ERROR judge pair deepspecs_realworld:100 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+09:03:26 ERROR judge pair deepspecs_realworld:74 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+09:12:41 ERROR judge pair deepspecs_realworld:108 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+09:14:39 ERROR judge pair deepspecs_realworld:108 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+09:15:02 ERROR judge pair deepspecs_realworld:108 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+09:28:23 ERROR judge pair deepspecs_realworld:204 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+09:28:32 ERROR judge pair deepspecs_realworld:204 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+09:33:07 ERROR judge pair deepspecs_realworld:535 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+09:33:24 ERROR judge pair deepspecs_realworld:535 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+09:33:31 ERROR judge pair deepspecs_realworld:535 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+09:34:10 ERROR judge pair deepspecs_realworld:535 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+09:35:44 ERROR judge pair deepspecs_realworld:535 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+09:40:18 ERROR judge pair deepspecs_realworld:19 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+09:47:39 ERROR judge pair deepspecs_realworld:426 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+09:47:49 ERROR judge pair deepspecs_realworld:426 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+09:48:01 ERROR judge pair deepspecs_realworld:426 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+09:50:17 ERROR judge pair deepspecs_realworld:426 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+09:51:28 ERROR judge rubric deepspecs_realworld:426 norag failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+09:52:02 ERROR judge rubric deepspecs_realworld:426 rag5 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+09:58:26 ERROR judge pair deepspecs_realworld:166 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+10:04:54 ERROR judge pair deepspecs_realworld:177 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+10:19:51 ERROR judge pair deepspecs_realworld:21 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+10:20:15 ERROR judge pair deepspecs_realworld:21 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+10:20:39 ERROR judge pair deepspecs_realworld:21 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+10:24:04 ERROR judge pair deepspecs_realworld:385 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+10:28:31 ERROR judge pair deepspecs_realworld:127 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+10:34:08 ERROR judge pair deepspecs_realworld:183 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+10:36:20 ERROR judge pair deepspecs_realworld:265 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+10:40:09 ERROR judge pair deepspecs_realworld:296 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+10:56:23 ERROR judge rubric deepspecs_realworld:323 pmoe failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+11:13:01 ERROR judge pair deepspecs_realworld:29 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+11:16:58 ERROR judge pair deepspecs_realworld:17 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+11:18:59 ERROR judge pair deepspecs_realworld:17 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+11:31:54 ERROR judge rubric deepspecs_realworld:515 rag10 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+11:32:13 ERROR judge rubric deepspecs_realworld:515 pmoe failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+11:35:19 ERROR judge rubric deepspecs_realworld:126 rag25 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+11:37:55 ERROR judge pair deepspecs_realworld:503 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+11:38:00 ERROR judge pair deepspecs_realworld:503 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+11:42:35 ERROR judge pair deepspecs_realworld:419 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+11:43:31 ERROR judge pair deepspecs_realworld:294 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+11:45:40 ERROR judge pair deepspecs_realworld:294 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+11:48:02 ERROR judge pair deepspecs_realworld:470 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+11:50:59 ERROR judge rubric deepspecs_realworld:227 rag10 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+12:00:52 ERROR judge pair deepspecs_realworld:474 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+12:01:21 ERROR judge pair deepspecs_realworld:474 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+12:03:02 ERROR judge pair deepspecs_realworld:474 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+12:04:17 ERROR judge rubric deepspecs_realworld:474 pmoe failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+12:15:46 ERROR judge rubric deepspecs_realworld:572 rag25 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+12:21:02 ERROR judge pair deepspecs_realworld:325 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+12:29:28 ERROR judge rubric deepspecs_realworld:196 rag10 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+12:32:03 ERROR judge pair deepspecs_realworld:455 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+12:37:00 ERROR judge pair deepspecs_realworld:109 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+12:38:34 ERROR judge pair deepspecs_realworld:109 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+12:38:47 ERROR judge pair deepspecs_realworld:109 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+12:40:48 ERROR judge pair deepspecs_realworld:404 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+12:41:30 ERROR judge pair deepspecs_realworld:404 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+12:44:46 ERROR judge pair deepspecs_realworld:5 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+12:44:55 ERROR judge pair deepspecs_realworld:5 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+12:49:22 ERROR judge pair deepspecs_realworld:491 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+12:53:28 ERROR judge pair deepspecs_realworld:229 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+12:57:06 ERROR judge pair deepspecs_realworld:522 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+13:00:00 ERROR judge rubric deepspecs_realworld:522 pmoe failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+13:05:01 ERROR judge rubric deepspecs_realworld:153 rag5 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+13:09:35 ERROR judge pair deepspecs_realworld:37 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+13:27:12 ERROR judge pair deepspecs_realworld:226 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+13:29:02 ERROR judge pair deepspecs_realworld:237 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+13:29:29 ERROR judge pair deepspecs_realworld:237 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+13:36:40 ERROR judge pair deepspecs_realworld:110 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+13:41:33 ERROR judge rubric deepspecs_realworld:115 rag25 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+13:43:04 ERROR judge pair deepspecs_realworld:121 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+13:44:17 ERROR judge pair deepspecs_realworld:121 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+13:44:50 ERROR judge pair deepspecs_realworld:121 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+13:52:15 ERROR judge rubric deepspecs_realworld:15 rag25 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+13:52:18 ERROR judge rubric deepspecs_realworld:15 rag10 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+13:54:29 ERROR judge pair deepspecs_realworld:531 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+14:02:31 ERROR judge rubric deepspecs_realworld:555 rag25 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+14:21:24 ERROR judge pair deepspecs_realworld:566 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+14:22:51 ERROR judge pair deepspecs_realworld:566 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+14:23:06 ERROR judge pair deepspecs_realworld:566 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+14:24:12 ERROR judge pair deepspecs_realworld:566 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+14:29:16 ERROR judge pair deepspecs_realworld:71 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+14:35:29 ERROR judge pair deepspecs_realworld:349 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+14:36:16 ERROR judge pair deepspecs_realworld:349 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+14:37:58 ERROR judge pair deepspecs_realworld:349 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+14:40:42 ERROR judge pair deepspecs_realworld:330 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+14:46:14 ERROR judge pair deepspecs_realworld:514 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+14:47:35 ERROR judge pair deepspecs_realworld:514 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+14:48:09 ERROR judge pair deepspecs_realworld:514 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+14:52:10 ERROR judge rubric deepspecs_realworld:308 rag10 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+15:24:42 ERROR judge pair deepspecs_realworld:560 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+15:31:29 ERROR judge pair deepspecs_realworld:66 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+15:32:39 ERROR judge pair deepspecs_realworld:66 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+15:35:17 ERROR judge rubric deepspecs_realworld:41 rag10 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+15:54:48 ERROR judge pair deepspecs_realworld:467 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+16:01:07 ERROR judge pair deepspecs_realworld:191 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+16:01:44 ERROR judge pair deepspecs_realworld:191 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+16:09:45 ERROR judge pair deepspecs_realworld:278 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+16:26:15 ERROR judge pair deepspecs_realworld:169 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+16:30:35 ERROR judge pair deepspecs_realworld:348 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+16:30:38 ERROR judge pair deepspecs_realworld:348 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+16:32:18 ERROR judge pair deepspecs_realworld:348 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+16:33:33 ERROR judge pair deepspecs_realworld:348 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+16:39:57 ERROR judge pair deepspecs_realworld:201 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+16:43:46 ERROR judge pair deepspecs_realworld:544 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+16:43:56 ERROR judge pair deepspecs_realworld:544 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+16:43:59 ERROR judge pair deepspecs_realworld:544 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+16:51:50 INFO judging done
+16:51:50 INFO ALL DONE
+=== 2026-12-09 16:51:57 open_full pass 1 exit 0
+=== 2026-12-09 16:51:57 open_full pass 2/2
+preflight: WARNING: uncommitted changes; the recorded commit will not fully describe this run.
+16:51:58 WARNING working tree has uncommitted changes; commit a0347ea4 does not fully describe this run
+16:51:58 INFO sample: 0 MCQ + 573 open; Pseudo-MoE deadline 2026-12-10 08:00:00
+16:52:02 INFO Loading Qwen/Qwen3-Embedding-4B on mps (float16)
+16:52:02 WARNING The `tokenizer_kwargs` argument was renamed and is now deprecated. Please use `processor_kwargs` instead.
+16:52:02 INFO HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+16:52:02 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+16:52:03 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+16:52:03 WARNING Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+16:52:03 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+16:52:03 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+16:52:03 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+16:52:03 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+16:52:03 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+16:52:03 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:01<09:50,  1.49s/it]Loading weights:  28%|██▊       | 113/398 [00:01<00:02, 97.67it/s]Loading weights:  43%|████▎     | 172/398 [00:02<00:02, 88.40it/s]Loading weights:  52%|█████▏    | 208/398 [00:02<00:01, 95.99it/s]Loading weights:  59%|█████▉    | 235/398 [00:03<00:02, 71.02it/s]Loading weights:  64%|██████▍   | 256/398 [00:03<00:01, 74.15it/s]Loading weights:  68%|██████▊   | 272/398 [00:03<00:01, 69.55it/s]Loading weights:  71%|███████▏  | 284/398 [00:04<00:01, 64.39it/s]Loading weights:  74%|███████▍  | 294/398 [00:04<00:01, 58.67it/s]Loading weights:  76%|███████▌  | 302/398 [00:04<00:02, 44.25it/s]Loading weights:  78%|███████▊  | 311/398 [00:05<00:02, 40.93it/s]Loading weights:  81%|████████  | 322/398 [00:05<00:01, 45.50it/s]Loading weights:  84%|████████▎ | 333/398 [00:05<00:01, 46.14it/s]Loading weights:  86%|████████▋ | 344/398 [00:05<00:01, 42.41it/s]Loading weights:  89%|████████▉ | 355/398 [00:06<00:00, 43.20it/s]Loading weights:  92%|█████████▏| 366/398 [00:06<00:00, 40.87it/s]Loading weights:  95%|█████████▍| 377/398 [00:06<00:00, 40.29it/s]Loading weights:  97%|█████████▋| 388/398 [00:06<00:00, 42.79it/s]Loading weights: 100%|██████████| 398/398 [00:06<00:00, 57.93it/s]
+16:52:10 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+16:52:10 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+16:52:10 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+16:52:11 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+[2026-12-09T21:52:15Z WARN  lancedb::docs] Table has 1273 small fragments (<100k rows each), which can degrade query performance. Run optimize() to compact fragments. See https://docs.lancedb.com/performance?utm_source=lancedb_sdk&utm_medium=warning&utm_campaign=compaction&utm_content=python-0.42.1#compaction-and-cleanup
+16:52:15 INFO baselines: 10/573 questions
+16:52:15 INFO baselines: 20/573 questions
+16:52:15 INFO baselines: 30/573 questions
+16:52:15 INFO baselines: 40/573 questions
+16:52:15 INFO baselines: 50/573 questions
+16:52:15 INFO baselines: 60/573 questions
+16:52:15 INFO baselines: 70/573 questions
+16:52:15 INFO baselines: 80/573 questions
+16:52:15 INFO baselines: 90/573 questions
+16:52:15 INFO baselines: 100/573 questions
+16:52:15 INFO baselines: 110/573 questions
+16:52:15 INFO baselines: 120/573 questions
+16:52:15 INFO baselines: 130/573 questions
+16:52:15 INFO baselines: 140/573 questions
+16:52:15 INFO baselines: 150/573 questions
+16:52:15 INFO baselines: 160/573 questions
+16:52:15 INFO baselines: 170/573 questions
+16:52:15 INFO baselines: 180/573 questions
+16:52:15 INFO baselines: 190/573 questions
+16:52:15 INFO baselines: 200/573 questions
+16:52:15 INFO baselines: 210/573 questions
+16:52:15 INFO baselines: 220/573 questions
+16:52:15 INFO baselines: 230/573 questions
+16:52:15 INFO baselines: 240/573 questions
+16:52:15 INFO baselines: 250/573 questions
+16:52:15 INFO baselines: 260/573 questions
+16:52:15 INFO baselines: 270/573 questions
+16:52:15 INFO baselines: 280/573 questions
+16:52:15 INFO baselines: 290/573 questions
+16:52:15 INFO baselines: 300/573 questions
+16:52:15 INFO baselines: 310/573 questions
+16:52:15 INFO baselines: 320/573 questions
+16:52:15 INFO baselines: 330/573 questions
+16:52:15 INFO baselines: 340/573 questions
+16:52:15 INFO baselines: 350/573 questions
+16:52:15 INFO baselines: 360/573 questions
+16:52:15 INFO baselines: 370/573 questions
+16:52:15 INFO baselines: 380/573 questions
+16:52:15 INFO baselines: 390/573 questions
+16:52:15 INFO baselines: 400/573 questions
+16:52:15 INFO baselines: 410/573 questions
+16:52:15 INFO baselines: 420/573 questions
+16:52:15 INFO baselines: 430/573 questions
+16:52:15 INFO baselines: 440/573 questions
+16:52:15 INFO baselines: 450/573 questions
+16:52:15 INFO baselines: 460/573 questions
+16:52:15 INFO baselines: 470/573 questions
+16:52:15 INFO baselines: 480/573 questions
+16:52:15 INFO baselines: 490/573 questions
+16:52:15 INFO baselines: 500/573 questions
+16:52:15 INFO baselines: 510/573 questions
+16:52:15 INFO baselines: 520/573 questions
+16:52:15 INFO baselines: 530/573 questions
+16:52:15 INFO baselines: 540/573 questions
+16:52:15 INFO baselines: 550/573 questions
+16:52:15 INFO baselines: 560/573 questions
+16:52:15 INFO baselines: 570/573 questions
+16:52:15 INFO baselines done in 0.0 min
+16:54:06 INFO pmoe 293/573 deepspecs_realworld:100 111s open
+16:54:06 INFO Pseudo-MoE phase finished
+16:54:06 INFO judging: 239 calls
+16:56:27 ERROR judge pair deepspecs_realworld:241 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+16:56:31 ERROR judge pair deepspecs_realworld:536 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+16:56:35 ERROR judge pair deepspecs_realworld:536 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+16:58:52 ERROR judge pair deepspecs_realworld:162 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+16:58:54 ERROR judge pair deepspecs_realworld:466 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:00:48 ERROR judge rubric deepspecs_realworld:567 norag failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+17:03:37 ERROR judge pair deepspecs_realworld:295 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:04:12 ERROR judge pair deepspecs_realworld:113 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:04:56 ERROR judge rubric deepspecs_realworld:83 pmoe failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+17:06:23 ERROR judge pair deepspecs_realworld:168 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:08:41 ERROR judge pair deepspecs_realworld:449 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:10:40 ERROR judge pair deepspecs_realworld:118 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:14:31 ERROR judge pair deepspecs_realworld:427 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:16:07 ERROR judge pair deepspecs_realworld:92 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:18:21 ERROR judge rubric deepspecs_realworld:550 rag5 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+17:18:41 ERROR judge pair deepspecs_realworld:550 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:22:28 ERROR judge pair deepspecs_realworld:450 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:23:10 ERROR judge pair deepspecs_realworld:559 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:24:05 ERROR judge pair deepspecs_realworld:559 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:25:48 ERROR judge pair deepspecs_realworld:281 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:26:47 ERROR judge pair deepspecs_realworld:481 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:28:00 ERROR judge pair deepspecs_realworld:383 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:28:22 ERROR judge pair deepspecs_realworld:505 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:34:08 ERROR judge pair deepspecs_realworld:539 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:36:08 ERROR judge pair deepspecs_realworld:203 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:44:32 ERROR judge pair deepspecs_realworld:239 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:45:58 ERROR judge pair deepspecs_realworld:100 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:51:22 ERROR judge pair deepspecs_realworld:535 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:52:05 ERROR judge pair deepspecs_realworld:535 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:52:48 ERROR judge pair deepspecs_realworld:535 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:54:39 ERROR judge pair deepspecs_realworld:426 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:54:50 ERROR judge pair deepspecs_realworld:426 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:55:31 ERROR judge rubric deepspecs_realworld:426 norag failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+17:57:29 ERROR judge pair deepspecs_realworld:21 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:58:16 ERROR judge pair deepspecs_realworld:127 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+17:58:54 ERROR judge pair deepspecs_realworld:265 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:01:10 ERROR judge pair deepspecs_realworld:17 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:01:24 ERROR judge pair deepspecs_realworld:17 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:04:06 ERROR judge pair deepspecs_realworld:294 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:05:10 ERROR judge rubric deepspecs_realworld:227 rag10 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+18:06:33 ERROR judge pair deepspecs_realworld:474 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:06:56 ERROR judge pair deepspecs_realworld:474 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:11:09 ERROR judge pair deepspecs_realworld:5 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:13:04 ERROR judge pair deepspecs_realworld:37 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:13:54 ERROR judge pair deepspecs_realworld:237 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:17:42 ERROR judge rubric deepspecs_realworld:555 rag25 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+18:18:20 ERROR judge pair deepspecs_realworld:566 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:19:34 ERROR judge pair deepspecs_realworld:566 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:20:23 ERROR judge pair deepspecs_realworld:566 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:20:59 ERROR judge pair deepspecs_realworld:349 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:21:14 ERROR judge pair deepspecs_realworld:349 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:22:14 ERROR judge pair deepspecs_realworld:349 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:23:58 ERROR judge pair deepspecs_realworld:514 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:25:36 ERROR judge rubric deepspecs_realworld:41 rag10 failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+18:26:42 ERROR judge pair deepspecs_realworld:191 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:28:58 ERROR judge pair deepspecs_realworld:348 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:29:47 ERROR judge pair deepspecs_realworld:348 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:29:49 ERROR judge pair deepspecs_realworld:348 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:31:39 ERROR judge pair deepspecs_realworld:544 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:31:59 ERROR judge pair deepspecs_realworld:544 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+18:31:59 INFO judging done
+18:31:59 INFO ALL DONE
+=== 2026-12-09 18:32:01 open_full pass 2 exit 0
+=== 2026-12-09 18:32:01 chunks10 pass 1/2
+preflight: WARNING: uncommitted changes; the recorded commit will not fully describe this run.
+18:32:02 WARNING working tree has uncommitted changes; commit a0347ea4 does not fully describe this run
+18:32:02 INFO sample: 200 MCQ + 50 open; Pseudo-MoE deadline 2026-12-10 08:00:00
+18:32:06 INFO Loading Qwen/Qwen3-Embedding-4B on mps (float16)
+18:32:06 WARNING The `tokenizer_kwargs` argument was renamed and is now deprecated. Please use `processor_kwargs` instead.
+18:32:06 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+18:32:06 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+18:32:06 WARNING Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+18:32:06 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+18:32:06 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+18:32:06 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+18:32:06 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+18:32:06 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+18:32:06 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:01<10:15,  1.55s/it]Loading weights:  28%|██▊       | 110/398 [00:01<00:03, 92.22it/s]Loading weights:  43%|████▎     | 172/398 [00:02<00:02, 81.85it/s]Loading weights:  53%|█████▎    | 209/398 [00:03<00:02, 67.26it/s]Loading weights:  59%|█████▉    | 234/398 [00:03<00:02, 65.22it/s]Loading weights:  63%|██████▎   | 252/398 [00:03<00:02, 70.75it/s]Loading weights:  67%|██████▋   | 268/398 [00:04<00:02, 58.57it/s]Loading weights:  70%|███████   | 280/398 [00:04<00:02, 54.05it/s]Loading weights:  73%|███████▎  | 290/398 [00:04<00:02, 51.76it/s]Loading weights:  75%|███████▌  | 300/398 [00:05<00:02, 48.83it/s]Loading weights:  78%|███████▊  | 311/398 [00:05<00:01, 48.82it/s]Loading weights:  81%|████████  | 322/398 [00:05<00:01, 45.79it/s]Loading weights:  84%|████████▎ | 333/398 [00:05<00:01, 45.31it/s]Loading weights:  86%|████████▋ | 344/398 [00:06<00:01, 42.73it/s]Loading weights:  89%|████████▉ | 355/398 [00:06<00:01, 36.49it/s]Loading weights:  92%|█████████▏| 366/398 [00:06<00:00, 36.48it/s]Loading weights:  95%|█████████▍| 377/398 [00:07<00:00, 40.25it/s]Loading weights:  97%|█████████▋| 388/398 [00:07<00:00, 44.65it/s]Loading weights: 100%|██████████| 398/398 [00:07<00:00, 54.13it/s]
+18:32:14 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+18:32:14 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+18:32:14 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+18:32:14 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+[2026-12-09T23:32:19Z WARN  lancedb::docs] Table has 1273 small fragments (<100k rows each), which can degrade query performance. Run optimize() to compact fragments. See https://docs.lancedb.com/performance?utm_source=lancedb_sdk&utm_medium=warning&utm_campaign=compaction&utm_content=python-0.42.1#compaction-and-cleanup
+18:39:05 INFO baselines: 10/250 questions
+18:54:16 ERROR baseline rag25 teleqna:question_1877 failed: RuntimeError('baseline.rag25: output truncated at num_predict=3000')
+18:54:16 INFO baselines: 20/250 questions
+18:54:16 INFO baselines: 30/250 questions
+18:59:31 ERROR baseline rag10 teleqna:question_9118 failed: RuntimeError('baseline.rag10: output truncated at num_predict=3000')
+18:59:51 INFO baselines: 40/250 questions
+19:08:21 ERROR baseline rag10 teleqna:question_717 failed: RuntimeError('baseline.rag10: output truncated at num_predict=3000')
+19:11:32 INFO baselines: 50/250 questions
+19:11:32 INFO baselines: 60/250 questions
+19:15:59 INFO baselines: 70/250 questions
+19:19:19 INFO baselines: 80/250 questions
+19:34:47 ERROR baseline rag25 teleqna:question_8318 failed: RuntimeError('baseline.rag25: output truncated at num_predict=3000')
+19:34:47 INFO baselines: 90/250 questions
+19:34:47 INFO baselines: 100/250 questions
+19:37:28 ERROR baseline rag10 teleqna:question_1274 failed: RuntimeError('baseline.rag10: output truncated at num_predict=3000')
+19:44:03 ERROR baseline rag25 teleqna:question_1274 failed: RuntimeError('baseline.rag25: output truncated at num_predict=3000')
+19:44:03 INFO baselines: 110/250 questions
+19:44:03 INFO baselines: 120/250 questions
+19:51:13 ERROR baseline rag5 teleqna:question_7518 failed: RuntimeError('baseline.rag5: output truncated at num_predict=3000')
+19:59:51 ERROR baseline rag25 teleqna:question_7518 failed: RuntimeError('baseline.rag25: output truncated at num_predict=3000')
+19:59:51 INFO baselines: 130/250 questions
+19:59:51 INFO baselines: 140/250 questions
+19:59:51 INFO baselines: 150/250 questions
+20:05:51 INFO baselines: 160/250 questions
+20:08:49 INFO baselines: 170/250 questions
+20:13:16 ERROR baseline norag teleqna:question_1449 failed: RuntimeError('baseline.norag: output truncated at num_predict=3000')
+20:20:09 ERROR baseline rag25 teleqna:question_6105 failed: RuntimeError('baseline.rag25: output truncated at num_predict=3000')
+20:20:09 INFO baselines: 180/250 questions
+20:32:36 INFO baselines: 190/250 questions
+20:33:42 INFO baselines: 200/250 questions
+20:39:15 ERROR baseline rag10 teleqna:question_8411 failed: RuntimeError('baseline.rag10: output truncated at num_predict=3000')
+20:45:21 ERROR baseline rag25 teleqna:question_8411 failed: RuntimeError('baseline.rag25: output truncated at num_predict=3000')
+20:45:21 INFO baselines: 210/250 questions
+20:45:21 INFO baselines: 220/250 questions
+20:50:27 INFO baselines: 230/250 questions
+20:52:06 INFO baselines: 240/250 questions
+20:56:36 INFO baselines: 250/250 questions
+20:56:36 INFO baselines done in 144.3 min
+20:57:10 INFO pmoe 1/250 teleqna:question_2835 33s wrong
+20:58:58 INFO pmoe 2/250 teleqna:question_3878 108s correct
+20:59:36 INFO pmoe 3/250 teleqna:question_2097 38s correct
+21:00:00 INFO pmoe 4/250 teleqna:question_5802 24s wrong
+21:01:55 INFO pmoe 5/250 deepspecs_realworld:540 114s open
+21:02:15 INFO pmoe 6/250 teleqna:question_5008 21s correct
+21:04:44 INFO pmoe 7/250 teleqna:question_4548 149s wrong
+21:05:21 INFO pmoe 8/250 teleqna:question_9319 37s correct
+21:06:08 INFO pmoe 9/250 teleqna:question_5409 47s correct
+21:07:21 INFO pmoe 10/250 deepspecs_realworld:170 73s open
+21:10:28 INFO pmoe 11/250 teleqna:question_6385 186s wrong
+21:12:38 INFO pmoe 12/250 teleqna:question_4480 130s correct
+21:13:00 INFO pmoe 13/250 teleqna:question_2477 22s correct
+21:16:31 INFO pmoe 14/250 teleqna:question_7095 211s correct
+21:18:57 INFO pmoe 15/250 deepspecs_realworld:238 147s open
+21:21:19 INFO pmoe 16/250 teleqna:question_100 142s correct
+21:21:51 INFO pmoe 17/250 teleqna:question_4503 32s correct
+21:24:26 INFO pmoe 18/250 teleqna:question_123 154s wrong
+21:25:34 INFO pmoe 19/250 teleqna:question_1877 69s correct
+21:27:09 INFO pmoe 20/250 deepspecs_realworld:292 95s open
+21:28:36 INFO pmoe 21/250 teleqna:question_5435 87s correct
+21:29:08 INFO pmoe 22/250 teleqna:question_6007 33s correct
+21:32:33 INFO pmoe 23/250 teleqna:question_289 204s correct
+21:33:02 INFO pmoe 24/250 teleqna:question_8901 29s wrong
+21:33:31 INFO pmoe 25/250 deepspecs_realworld:262 29s open
+21:35:29 INFO pmoe 26/250 teleqna:question_7199 118s correct
+21:36:54 INFO pmoe 27/250 teleqna:question_3726 84s correct
+21:37:21 INFO pmoe 28/250 teleqna:question_9653 28s correct
+21:39:38 INFO pmoe 29/250 teleqna:question_5151 137s correct
+21:40:06 INFO pmoe 30/250 deepspecs_realworld:304 28s open
+21:42:53 INFO pmoe 31/250 teleqna:question_456 167s correct
+21:44:28 INFO pmoe 32/250 teleqna:question_6067 95s correct
+21:46:50 INFO pmoe 33/250 teleqna:question_5847 143s correct
+21:48:09 INFO pmoe 34/250 teleqna:question_9118 78s correct
+21:48:38 INFO pmoe 35/250 deepspecs_realworld:263 29s open
+21:50:40 INFO pmoe 36/250 teleqna:question_5986 122s wrong
+21:51:05 INFO pmoe 37/250 teleqna:question_812 25s correct
+21:52:54 INFO pmoe 38/250 teleqna:question_8882 109s correct
+21:53:34 INFO pmoe 39/250 teleqna:question_8614 40s correct
+21:55:18 INFO pmoe 40/250 deepspecs_realworld:241 104s open
+21:55:47 INFO pmoe 41/250 teleqna:question_8310 28s correct
+21:56:52 INFO pmoe 42/250 teleqna:question_296 65s wrong
+21:59:51 INFO pmoe 43/250 teleqna:question_2533 179s wrong
+22:02:40 INFO pmoe 44/250 teleqna:question_2347 168s correct
+22:06:53 INFO pmoe 45/250 deepspecs_realworld:199 254s open
+22:07:29 INFO pmoe 46/250 teleqna:question_73 36s correct
+22:08:05 INFO pmoe 47/250 teleqna:question_2145 36s wrong
+22:08:51 INFO pmoe 48/250 teleqna:question_717 46s wrong
+22:09:15 INFO pmoe 49/250 teleqna:question_9028 23s correct
+22:13:07 INFO pmoe 50/250 deepspecs_realworld:536 232s open
+22:13:38 INFO pmoe 51/250 teleqna:question_9986 31s correct
+22:16:42 INFO pmoe 52/250 teleqna:question_5835 184s correct
+22:17:14 INFO pmoe 53/250 teleqna:question_1497 32s correct
+22:19:26 INFO pmoe 54/250 teleqna:question_9390 132s correct
+22:20:03 INFO pmoe 55/250 deepspecs_realworld:52 36s open
+22:21:33 INFO pmoe 56/250 teleqna:question_8350 91s correct
+22:21:58 INFO pmoe 57/250 teleqna:question_3543 25s correct
+22:24:26 INFO pmoe 58/250 teleqna:question_4918 147s correct
+22:25:58 INFO pmoe 59/250 teleqna:question_1207 92s correct
+22:29:43 INFO pmoe 60/250 deepspecs_realworld:255 225s open
+22:30:11 INFO pmoe 61/250 teleqna:question_1902 28s correct
+22:31:47 INFO pmoe 62/250 teleqna:question_1101 96s correct
+22:32:13 INFO pmoe 63/250 teleqna:question_2352 26s wrong
+22:34:48 INFO pmoe 64/250 teleqna:question_4248 155s correct
+22:35:22 INFO pmoe 65/250 deepspecs_realworld:97 34s open
+22:36:02 INFO pmoe 66/250 teleqna:question_6432 41s correct
+22:36:24 INFO pmoe 67/250 teleqna:question_2456 22s correct
+22:39:44 ERROR pmoe teleqna:question_2962 failed: RuntimeError('aggregator: output truncated at num_predict=3000')
+22:41:53 INFO pmoe 69/250 teleqna:question_1134 129s correct
+22:42:40 INFO pmoe 70/250 deepspecs_realworld:310 47s open
+22:43:13 INFO pmoe 71/250 teleqna:question_9925 32s correct
+22:44:56 INFO pmoe 72/250 teleqna:question_6446 103s correct
+22:45:33 INFO pmoe 73/250 teleqna:question_3816 37s correct
+22:47:16 INFO pmoe 74/250 teleqna:question_2995 104s correct
+22:47:50 INFO pmoe 75/250 deepspecs_realworld:236 34s open
+22:48:56 INFO pmoe 76/250 teleqna:question_8655 66s correct
+22:50:20 INFO pmoe 77/250 teleqna:question_4322 84s correct
+22:51:51 INFO pmoe 78/250 teleqna:question_9728 90s correct
+22:52:18 INFO pmoe 79/250 teleqna:question_9549 27s correct
+22:52:45 INFO pmoe 80/250 deepspecs_realworld:42 27s open
+22:54:43 INFO pmoe 81/250 teleqna:question_1640 118s correct
+22:55:23 INFO pmoe 82/250 teleqna:question_3447 40s correct
+22:57:24 INFO pmoe 83/250 teleqna:question_4337 122s correct
+22:57:55 INFO pmoe 84/250 teleqna:question_5750 30s correct
+23:00:20 INFO pmoe 85/250 deepspecs_realworld:466 145s open
+23:02:17 INFO pmoe 86/250 teleqna:question_9545 117s wrong
+23:04:44 INFO pmoe 87/250 teleqna:question_5197 147s wrong
+23:09:04 INFO pmoe 88/250 teleqna:question_6040 260s correct
+23:10:26 INFO pmoe 89/250 teleqna:question_8318 82s correct
+23:10:57 INFO pmoe 90/250 deepspecs_realworld:388 31s open
+23:11:30 INFO pmoe 91/250 teleqna:question_2264 32s correct
+23:13:40 INFO pmoe 92/250 teleqna:question_9707 130s wrong
+23:16:55 INFO pmoe 93/250 teleqna:question_4688 195s correct
+23:19:59 INFO pmoe 94/250 teleqna:question_29 184s correct
+23:20:58 INFO pmoe 95/250 deepspecs_realworld:178 59s open
+23:23:19 INFO pmoe 96/250 teleqna:question_6005 141s correct
+23:23:44 INFO pmoe 97/250 teleqna:question_4212 25s correct
+23:26:06 INFO pmoe 98/250 teleqna:question_7180 142s wrong
+23:26:32 INFO pmoe 99/250 teleqna:question_3857 26s correct
+23:27:10 INFO pmoe 100/250 deepspecs_realworld:162 38s open
+23:27:33 INFO pmoe 101/250 teleqna:question_8168 24s correct
+23:27:59 INFO pmoe 102/250 teleqna:question_7171 25s correct
+23:28:36 INFO pmoe 103/250 teleqna:question_1274 37s wrong
+23:30:12 INFO pmoe 104/250 teleqna:question_2523 96s correct
+23:30:43 INFO pmoe 105/250 deepspecs_realworld:329 31s open
+23:31:25 INFO pmoe 106/250 teleqna:question_6603 42s correct
+23:31:49 INFO pmoe 107/250 teleqna:question_9804 24s correct
+23:33:57 INFO pmoe 108/250 teleqna:question_9659 128s correct
+23:34:23 INFO pmoe 109/250 teleqna:question_6015 26s correct
+23:36:42 INFO pmoe 110/250 deepspecs_realworld:186 139s open
+23:40:26 INFO pmoe 111/250 teleqna:question_2608 224s correct
+23:42:10 INFO pmoe 112/250 teleqna:question_7810 103s wrong
+23:44:40 INFO pmoe 113/250 teleqna:question_3377 150s correct
+23:46:09 INFO pmoe 114/250 teleqna:question_7974 89s wrong
+23:49:41 INFO pmoe 115/250 deepspecs_realworld:511 211s open
+23:51:27 INFO pmoe 116/250 teleqna:question_3744 107s correct
+23:51:54 INFO pmoe 117/250 teleqna:question_6356 27s correct
+23:53:30 INFO pmoe 118/250 teleqna:question_3585 95s wrong
+23:53:51 INFO pmoe 119/250 teleqna:question_2562 21s correct
+23:55:53 INFO pmoe 120/250 deepspecs_realworld:498 122s open
+23:58:16 INFO pmoe 121/250 teleqna:question_6452 144s correct
+23:58:42 INFO pmoe 122/250 teleqna:question_7868 26s correct
+00:00:12 INFO pmoe 123/250 teleqna:question_955 90s correct
+00:00:35 INFO pmoe 124/250 teleqna:question_913 23s wrong
+00:04:01 INFO pmoe 125/250 deepspecs_realworld:107 206s open
+00:04:41 INFO pmoe 126/250 teleqna:question_338 39s correct
+00:06:47 INFO pmoe 127/250 teleqna:question_6889 126s correct
+00:08:41 INFO pmoe 128/250 teleqna:question_9327 115s correct
+00:09:06 INFO pmoe 129/250 teleqna:question_7518 25s wrong
+00:11:27 INFO pmoe 130/250 deepspecs_realworld:135 141s open
+00:11:50 INFO pmoe 131/250 teleqna:question_7534 23s correct
+00:13:43 INFO pmoe 132/250 teleqna:question_3251 113s correct
+00:15:49 INFO pmoe 133/250 teleqna:question_4372 126s correct
+00:16:10 INFO pmoe 134/250 teleqna:question_4770 21s correct
+00:16:50 INFO pmoe 135/250 deepspecs_realworld:420 41s open
+00:17:23 INFO pmoe 136/250 teleqna:question_4651 33s wrong
+00:17:55 INFO pmoe 137/250 teleqna:question_3836 31s correct
+00:18:22 INFO pmoe 138/250 teleqna:question_6836 27s correct
+00:20:20 INFO pmoe 139/250 teleqna:question_4159 119s correct
+00:23:33 INFO pmoe 140/250 deepspecs_realworld:394 193s open
+00:25:01 INFO pmoe 141/250 teleqna:question_2380 88s correct
+00:25:27 INFO pmoe 142/250 teleqna:question_5592 25s correct
+00:27:37 INFO pmoe 143/250 teleqna:question_5967 130s correct
+00:28:01 INFO pmoe 144/250 teleqna:question_4614 24s correct
+00:28:31 INFO pmoe 145/250 deepspecs_realworld:554 30s open
+00:29:00 INFO pmoe 146/250 teleqna:question_7094 29s correct
+00:32:25 ERROR pmoe teleqna:question_3108 failed: RuntimeError('expert: output truncated at num_predict=3000')
+00:34:05 INFO pmoe 148/250 teleqna:question_754 100s correct
+00:36:31 INFO pmoe 149/250 teleqna:question_8874 146s wrong
+00:37:12 INFO pmoe 150/250 deepspecs_realworld:322 41s open
+00:37:41 INFO pmoe 151/250 teleqna:question_9280 29s correct
+00:39:42 INFO pmoe 152/250 teleqna:question_1411 121s correct
+00:43:47 INFO pmoe 153/250 teleqna:question_7636 245s correct
+00:44:14 INFO pmoe 154/250 teleqna:question_5903 27s correct
+00:46:14 INFO pmoe 155/250 deepspecs_realworld:510 120s open
+00:46:41 INFO pmoe 156/250 teleqna:question_4666 27s correct
+00:47:07 INFO pmoe 157/250 teleqna:question_6204 26s correct
+00:50:26 INFO pmoe 158/250 teleqna:question_6376 199s correct
+00:53:06 INFO pmoe 159/250 teleqna:question_3965 160s correct
+00:53:40 INFO pmoe 160/250 deepspecs_realworld:141 34s open
+00:55:27 INFO pmoe 161/250 teleqna:question_7339 106s correct
+00:55:51 INFO pmoe 162/250 teleqna:question_8426 25s correct
+00:59:34 INFO pmoe 163/250 teleqna:question_1321 223s correct
+01:01:20 INFO pmoe 164/250 teleqna:question_4338 105s correct
+01:01:53 INFO pmoe 165/250 deepspecs_realworld:306 33s open
+01:02:14 INFO pmoe 166/250 teleqna:question_6701 21s correct
+01:03:48 INFO pmoe 167/250 teleqna:question_9957 95s correct
+01:06:23 INFO pmoe 168/250 teleqna:question_7782 155s correct
+01:06:53 INFO pmoe 169/250 teleqna:question_5810 30s correct
+01:07:22 INFO pmoe 170/250 deepspecs_realworld:353 29s open
+01:09:01 ERROR pmoe teleqna:question_1449 failed: RuntimeError('aggregator: output truncated at num_predict=3000')
+01:10:38 INFO pmoe 172/250 teleqna:question_3122 97s correct
+01:11:13 INFO pmoe 173/250 teleqna:question_3931 34s correct
+01:11:33 INFO pmoe 174/250 teleqna:question_1463 20s correct
+01:13:56 INFO pmoe 175/250 deepspecs_realworld:478 144s open
+01:14:34 INFO pmoe 176/250 teleqna:question_6105 37s correct
+01:15:56 INFO pmoe 177/250 teleqna:question_9838 82s correct
+01:17:35 INFO pmoe 178/250 teleqna:question_1461 100s correct
+01:20:00 INFO pmoe 179/250 teleqna:question_1480 145s wrong
+01:22:23 INFO pmoe 180/250 deepspecs_realworld:326 143s open
+01:24:07 INFO pmoe 181/250 teleqna:question_6652 104s correct
+01:24:35 INFO pmoe 182/250 teleqna:question_5753 29s correct
+01:27:29 INFO pmoe 183/250 teleqna:question_1005 173s correct
+01:28:29 INFO pmoe 184/250 teleqna:question_9013 60s correct
+01:32:20 INFO pmoe 185/250 deepspecs_realworld:567 231s open
+01:35:43 INFO pmoe 186/250 teleqna:question_1123 203s correct
+01:36:02 INFO pmoe 187/250 teleqna:question_5454 19s correct
+01:37:55 INFO pmoe 188/250 teleqna:question_1609 114s correct
+01:40:33 ERROR pmoe teleqna:question_9650 failed: RuntimeError('expert: output truncated at num_predict=3000')
+01:41:09 INFO pmoe 190/250 deepspecs_realworld:506 36s open
+01:41:35 INFO pmoe 191/250 teleqna:question_6714 26s correct
+01:42:49 INFO pmoe 192/250 teleqna:question_4972 74s correct
+01:45:14 INFO pmoe 193/250 teleqna:question_5065 145s correct
+01:46:53 INFO pmoe 194/250 teleqna:question_1078 99s correct
+01:48:28 INFO pmoe 195/250 deepspecs_realworld:25 96s open
+01:49:03 INFO pmoe 196/250 teleqna:question_5834 35s correct
+01:50:03 INFO pmoe 197/250 teleqna:question_6727 60s correct
+01:52:41 INFO pmoe 198/250 teleqna:question_4321 158s correct
+01:53:14 INFO pmoe 199/250 teleqna:question_3189 34s correct
+01:53:50 INFO pmoe 200/250 deepspecs_realworld:543 36s open
+01:54:26 INFO pmoe 201/250 teleqna:question_7944 36s correct
+01:54:54 INFO pmoe 202/250 teleqna:question_3439 28s correct
+01:55:27 INFO pmoe 203/250 teleqna:question_9637 33s wrong
+01:58:27 INFO pmoe 204/250 teleqna:question_6790 180s correct
+02:00:12 INFO pmoe 205/250 deepspecs_realworld:318 106s open
+02:01:13 INFO pmoe 206/250 teleqna:question_9776 61s wrong
+02:04:17 INFO pmoe 207/250 teleqna:question_8662 184s wrong
+02:04:38 INFO pmoe 208/250 teleqna:question_0 21s correct
+02:06:44 ERROR pmoe teleqna:question_8411 failed: RuntimeError('aggregator: output truncated at num_predict=3000')
+02:08:46 INFO pmoe 210/250 deepspecs_realworld:460 122s open
+02:11:06 INFO pmoe 211/250 teleqna:question_1599 140s correct
+02:11:53 INFO pmoe 212/250 teleqna:question_4333 47s correct
+02:15:03 INFO pmoe 213/250 teleqna:question_6651 190s correct
+02:16:53 INFO pmoe 214/250 teleqna:question_3312 110s correct
+02:18:15 INFO pmoe 215/250 deepspecs_realworld:381 82s open
+02:19:03 INFO pmoe 216/250 teleqna:question_3030 48s correct
+02:19:26 INFO pmoe 217/250 teleqna:question_6003 24s correct
+02:23:02 INFO pmoe 218/250 teleqna:question_767 216s correct
+02:25:20 INFO pmoe 219/250 teleqna:question_3070 138s wrong
+02:25:50 INFO pmoe 220/250 deepspecs_realworld:272 30s open
+02:26:14 INFO pmoe 221/250 teleqna:question_3178 25s correct
+02:27:02 INFO pmoe 222/250 teleqna:question_1389 48s correct
+02:27:29 INFO pmoe 223/250 teleqna:question_4115 27s correct
+02:30:01 INFO pmoe 224/250 teleqna:question_5684 151s correct
+02:30:34 INFO pmoe 225/250 deepspecs_realworld:327 33s open
+02:30:58 INFO pmoe 226/250 teleqna:question_7905 24s correct
+02:32:10 INFO pmoe 227/250 teleqna:question_4132 73s correct
+02:32:51 INFO pmoe 228/250 teleqna:question_9290 41s correct
+02:35:26 INFO pmoe 229/250 teleqna:question_5788 155s correct
+02:35:57 INFO pmoe 230/250 deepspecs_realworld:332 30s open
+02:36:24 INFO pmoe 231/250 teleqna:question_552 27s correct
+02:37:58 INFO pmoe 232/250 teleqna:question_2771 94s correct
+02:40:48 INFO pmoe 233/250 teleqna:question_643 170s correct
+02:41:23 INFO pmoe 234/250 teleqna:question_7446 35s correct
+02:42:27 INFO pmoe 235/250 deepspecs_realworld:253 63s open
+02:44:01 INFO pmoe 236/250 teleqna:question_2936 94s correct
+02:44:35 INFO pmoe 237/250 teleqna:question_9264 34s correct
+02:46:57 INFO pmoe 238/250 teleqna:question_9853 142s correct
+02:49:15 INFO pmoe 239/250 teleqna:question_5531 138s correct
+02:49:42 INFO pmoe 240/250 deepspecs_realworld:234 27s open
+02:52:25 INFO pmoe 241/250 teleqna:question_12 162s correct
+02:53:03 INFO pmoe 242/250 teleqna:question_8716 39s correct
+02:53:41 INFO pmoe 243/250 teleqna:question_2163 38s correct
+02:54:21 INFO pmoe 244/250 teleqna:question_3068 40s correct
+02:57:17 INFO pmoe 245/250 deepspecs_realworld:377 176s open
+03:00:27 INFO pmoe 246/250 teleqna:question_799 190s correct
+03:01:55 ERROR pmoe teleqna:question_1822 failed: RuntimeError('expert: output truncated at num_predict=3000')
+03:03:04 INFO pmoe 248/250 teleqna:question_4432 69s correct
+03:03:25 INFO pmoe 249/250 teleqna:question_1395 21s correct
+03:03:53 INFO pmoe 250/250 deepspecs_realworld:390 28s open
+03:03:53 INFO Pseudo-MoE phase finished
+03:03:53 INFO judging: 650 calls
+03:09:56 ERROR judge pair deepspecs_realworld:292 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:15:37 ERROR judge pair deepspecs_realworld:241 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:19:32 ERROR judge pair deepspecs_realworld:536 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:29:59 ERROR judge pair deepspecs_realworld:466 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:30:30 ERROR judge pair deepspecs_realworld:466 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:30:31 ERROR judge pair deepspecs_realworld:466 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:47:35 ERROR judge pair deepspecs_realworld:322 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:47:37 ERROR judge pair deepspecs_realworld:322 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:00:18 ERROR judge pair deepspecs_realworld:567 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:05:30 ERROR judge pair deepspecs_realworld:25 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:09:54 ERROR judge pair deepspecs_realworld:381 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:14:02 ERROR judge pair deepspecs_realworld:332 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:15:59 ERROR judge rubric deepspecs_realworld:332 pmoe failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+04:19:54 INFO judging done
+04:19:54 INFO ALL DONE
+=== 2026-12-10 04:20:06 chunks10 pass 1 exit 0
+=== 2026-12-10 04:20:06 chunks10 pass 2/2
+preflight: WARNING: uncommitted changes; the recorded commit will not fully describe this run.
+04:20:08 WARNING working tree has uncommitted changes; commit a0347ea4 does not fully describe this run
+04:20:08 INFO sample: 200 MCQ + 50 open; Pseudo-MoE deadline 2026-12-10 08:00:00
+04:20:12 INFO Loading Qwen/Qwen3-Embedding-4B on mps (float16)
+04:20:12 WARNING The `tokenizer_kwargs` argument was renamed and is now deprecated. Please use `processor_kwargs` instead.
+04:20:12 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+04:20:12 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+04:20:12 WARNING Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+04:20:12 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+04:20:12 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+04:20:12 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+04:20:12 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+04:20:12 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+04:20:12 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:01<07:39,  1.16s/it]Loading weights:  31%|███       | 124/398 [00:01<00:02, 126.71it/s]Loading weights:  42%|████▏     | 168/398 [00:01<00:01, 127.50it/s]Loading weights:  50%|████▉     | 198/398 [00:02<00:02, 90.63it/s] Loading weights:  55%|█████▍    | 218/398 [00:02<00:01, 96.44it/s]Loading weights:  59%|█████▉    | 236/398 [00:02<00:01, 98.16it/s]Loading weights:  64%|██████▍   | 256/398 [00:02<00:01, 101.68it/s]Loading weights:  70%|██████▉   | 278/398 [00:03<00:01, 87.09it/s] Loading weights:  75%|███████▌  | 300/398 [00:03<00:01, 96.36it/s]Loading weights:  81%|████████  | 322/398 [00:03<00:00, 77.51it/s]Loading weights:  84%|████████▎ | 333/398 [00:04<00:01, 51.95it/s]Loading weights:  89%|████████▉ | 355/398 [00:04<00:00, 65.24it/s]Loading weights:  95%|█████████▍| 377/398 [00:04<00:00, 76.47it/s]Loading weights: 100%|██████████| 398/398 [00:04<00:00, 84.50it/s]
+04:20:17 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+04:20:17 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+04:20:18 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+04:20:18 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+[2026-12-10T09:20:20Z WARN  lancedb::docs] Table has 1273 small fragments (<100k rows each), which can degrade query performance. Run optimize() to compact fragments. See https://docs.lancedb.com/performance?utm_source=lancedb_sdk&utm_medium=warning&utm_campaign=compaction&utm_content=python-0.42.1#compaction-and-cleanup
+04:20:20 INFO baselines: 10/250 questions
+04:21:51 INFO baselines: 20/250 questions
+04:21:51 INFO baselines: 30/250 questions
+04:22:27 INFO baselines: 40/250 questions
+04:24:33 INFO baselines: 50/250 questions
+04:24:33 INFO baselines: 60/250 questions
+04:24:33 INFO baselines: 70/250 questions
+04:24:33 INFO baselines: 80/250 questions
+04:24:33 INFO baselines: 90/250 questions
+04:24:33 INFO baselines: 100/250 questions
+04:24:47 ERROR baseline rag10 teleqna:question_1274 failed: RuntimeError('baseline.rag10: output truncated at num_predict=3000')
+04:26:30 INFO baselines: 110/250 questions
+04:26:30 INFO baselines: 120/250 questions
+04:26:30 INFO baselines: 130/250 questions
+04:26:30 INFO baselines: 140/250 questions
+04:26:30 INFO baselines: 150/250 questions
+04:26:30 INFO baselines: 160/250 questions
+04:26:30 INFO baselines: 170/250 questions
+04:26:30 INFO baselines: 180/250 questions
+04:26:30 INFO baselines: 190/250 questions
+04:26:30 INFO baselines: 200/250 questions
+04:26:30 INFO baselines: 210/250 questions
+04:26:30 INFO baselines: 220/250 questions
+04:26:30 INFO baselines: 230/250 questions
+04:26:30 INFO baselines: 240/250 questions
+04:26:30 INFO baselines: 250/250 questions
+04:26:30 INFO baselines done in 6.2 min
+04:28:33 INFO pmoe 68/250 teleqna:question_2962 123s wrong
+04:29:14 INFO pmoe 147/250 teleqna:question_3108 41s wrong
+04:30:49 INFO pmoe 171/250 teleqna:question_1449 95s wrong
+04:34:17 INFO pmoe 189/250 teleqna:question_9650 209s correct
+04:37:20 INFO pmoe 209/250 teleqna:question_8411 183s wrong
+04:38:05 INFO pmoe 247/250 teleqna:question_1822 45s wrong
+04:38:05 INFO Pseudo-MoE phase finished
+04:38:05 INFO judging: 13 calls
+04:40:58 ERROR judge pair deepspecs_realworld:466 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:41:04 ERROR judge pair deepspecs_realworld:466 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:42:55 ERROR judge pair deepspecs_realworld:25 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:43:14 ERROR judge pair deepspecs_realworld:332 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:43:14 INFO judging done
+04:43:14 INFO ALL DONE
+=== 2026-12-10 04:43:14 chunks10 pass 2 exit 0
+=== 2026-12-10 04:43:14 queue done

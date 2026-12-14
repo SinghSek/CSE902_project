@@ -1,0 +1,100 @@
+{
+  "query": "How is a UE authenticated and its SUCI de-concealed during 5G initial registration?",
+  "started": "2026-12-02T20:18:37",
+  "config": {
+    "db_path": "/Users/gondkara/PycharmProjects/CSE902_project/data/3gpp_index",
+    "component_table": "/Users/gondkara/PycharmProjects/CSE902_project/Component_table/3gpp_quickref.csv",
+    "device": "auto",
+    "llm_backend": "ollama",
+    "ollama_model": "qwen3.6:35b",
+    "ollama_host": "None",
+    "ollama_num_ctx": "32768",
+    "ollama_think": "False",
+    "claude_model": "claude-opus-5-5",
+    "claude_effort": "medium",
+    "max_components": "8",
+    "broad_k": "100",
+    "chunks_per_expert": "5",
+    "release_filter": "None",
+    "trace_dir": "/Users/gondkara/PycharmProjects/CSE902_project/runs",
+    "mode": "single"
+  },
+  "stages": {
+    "1_components": {
+      "components": [
+        {
+          "name": "UE",
+          "category": "Network entity",
+          "description": "User Equipment: the subscriber device (ME + USIM).",
+          "reason": "The UE initiates the registration request and performs SUCI concealment using its home network public key.",
+          "confidence": "high",
+          "in_table": true
+        },
+        {
+          "name": "USIM",
+          "category": "Network entity",
+          "description": "Universal Subscriber Identity Module: holds SUPI/IMSI, key K, SUCI public key.",
+          "reason": "The USIM holds the SUPI and the home network public key required for SUCI concealment.",
+          "confidence": "high",
+          "in_table": true
+        },
+        {
+          "name": "AMF",
+          "category": "Network entity",
+          "description": "Access and Mobility Management Function: registration, mobility, paging, NAS termination.",
+          "reason": "The AMF terminates the NAS signaling for initial registration and forwards the authentication request to the AUSF.",
+          "confidence": "high",
+          "in_table": true
+        },
+        {
+          "name": "SIDF",
+          "category": "Network entity",
+          "description": "Subscription Identifier De-concealing Function (in UDM): SUCI to SUPI.",
+          "reason": "The SIDF (Subscription Identifier De-concealing Function) within the UDM is responsible for decrypting the SUCI to retrieve the SUPI.",
+          "confidence": "high",
+          "in_table": true
+        },
+        {
+          "name": "AUSF",
+          "category": "Network entity",
+          "description": "Authentication Server Function: runs 5G AKA / EAP-AKA' for the home network.",
+          "reason": "The AUSF performs the 5G AKA authentication procedure upon request from the AMF.",
+          "confidence": "high",
+          "in_table": true
+        },
+        {
+          "name": "UDM",
+          "category": "Network entity",
+          "description": "Unified Data Management: subscription data, auth vectors, SUCI de-concealment.",
+          "reason": "The UDM stores subscription data, provides authentication vectors (via ARPF), and contains the SIDF for SUCI de-concealment.",
+          "confidence": "high",
+          "in_table": true
+        },
+        {
+          "name": "ARPF",
+          "category": "Network entity",
+          "description": "Authentication credential Repository and Processing Function (in UDM): stores K, makes auth vectors.",
+          "reason": "The ARPF (Authentication credential Repository and Processing Function) within the UDM generates the authentication vectors used by the AUSF.",
+          "confidence": "high",
+          "in_table": true
+        },
+        {
+          "name": "5G AKA",
+          "category": "Procedure",
+          "description": "5G AKA authentication.",
+          "reason": "This is the specific authentication procedure executed between the UE, AUSF, and UDM.",
+          "confidence": "high",
+          "in_table": true
+        }
+      ],
+      "seconds": 29.312
+    }
+  },
+  "llm_usage": {
+    "calls": 1,
+    "input_tokens": 6335,
+    "output_tokens": 683,
+    "cache_read_tokens": 0,
+    "seconds": 29.31
+  }
+}

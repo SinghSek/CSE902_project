@@ -1,0 +1,477 @@
+18:32:02 WARNING working tree has uncommitted changes; commit a0347ea4 does not fully describe this run
+18:32:02 INFO sample: 200 MCQ + 50 open; Pseudo-MoE deadline 2026-12-10 08:00:00
+18:32:06 INFO Loading Qwen/Qwen3-Embedding-4B on mps (float16)
+18:32:06 WARNING The `tokenizer_kwargs` argument was renamed and is now deprecated. Please use `processor_kwargs` instead.
+18:32:06 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+18:32:06 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+18:32:06 WARNING Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+18:32:06 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+18:32:06 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+18:32:06 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+18:32:06 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+18:32:06 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+18:32:06 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+18:32:14 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+18:32:14 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+18:32:14 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+18:32:14 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+18:39:05 INFO baselines: 10/250 questions
+18:54:16 ERROR baseline rag25 teleqna:question_1877 failed: RuntimeError('baseline.rag25: output truncated at num_predict=3000')
+18:54:16 INFO baselines: 20/250 questions
+18:54:16 INFO baselines: 30/250 questions
+18:59:31 ERROR baseline rag10 teleqna:question_9118 failed: RuntimeError('baseline.rag10: output truncated at num_predict=3000')
+18:59:51 INFO baselines: 40/250 questions
+19:08:21 ERROR baseline rag10 teleqna:question_717 failed: RuntimeError('baseline.rag10: output truncated at num_predict=3000')
+19:11:32 INFO baselines: 50/250 questions
+19:11:32 INFO baselines: 60/250 questions
+19:15:59 INFO baselines: 70/250 questions
+19:19:19 INFO baselines: 80/250 questions
+19:34:47 ERROR baseline rag25 teleqna:question_8318 failed: RuntimeError('baseline.rag25: output truncated at num_predict=3000')
+19:34:47 INFO baselines: 90/250 questions
+19:34:47 INFO baselines: 100/250 questions
+19:37:28 ERROR baseline rag10 teleqna:question_1274 failed: RuntimeError('baseline.rag10: output truncated at num_predict=3000')
+19:44:03 ERROR baseline rag25 teleqna:question_1274 failed: RuntimeError('baseline.rag25: output truncated at num_predict=3000')
+19:44:03 INFO baselines: 110/250 questions
+19:44:03 INFO baselines: 120/250 questions
+19:51:13 ERROR baseline rag5 teleqna:question_7518 failed: RuntimeError('baseline.rag5: output truncated at num_predict=3000')
+19:59:51 ERROR baseline rag25 teleqna:question_7518 failed: RuntimeError('baseline.rag25: output truncated at num_predict=3000')
+19:59:51 INFO baselines: 130/250 questions
+19:59:51 INFO baselines: 140/250 questions
+19:59:51 INFO baselines: 150/250 questions
+20:05:51 INFO baselines: 160/250 questions
+20:08:49 INFO baselines: 170/250 questions
+20:13:16 ERROR baseline norag teleqna:question_1449 failed: RuntimeError('baseline.norag: output truncated at num_predict=3000')
+20:20:09 ERROR baseline rag25 teleqna:question_6105 failed: RuntimeError('baseline.rag25: output truncated at num_predict=3000')
+20:20:09 INFO baselines: 180/250 questions
+20:32:36 INFO baselines: 190/250 questions
+20:33:42 INFO baselines: 200/250 questions
+20:39:15 ERROR baseline rag10 teleqna:question_8411 failed: RuntimeError('baseline.rag10: output truncated at num_predict=3000')
+20:45:21 ERROR baseline rag25 teleqna:question_8411 failed: RuntimeError('baseline.rag25: output truncated at num_predict=3000')
+20:45:21 INFO baselines: 210/250 questions
+20:45:21 INFO baselines: 220/250 questions
+20:50:27 INFO baselines: 230/250 questions
+20:52:06 INFO baselines: 240/250 questions
+20:56:36 INFO baselines: 250/250 questions
+20:56:36 INFO baselines done in 144.3 min
+20:57:10 INFO pmoe 1/250 teleqna:question_2835 33s wrong
+20:58:58 INFO pmoe 2/250 teleqna:question_3878 108s correct
+20:59:36 INFO pmoe 3/250 teleqna:question_2097 38s correct
+21:00:00 INFO pmoe 4/250 teleqna:question_5802 24s wrong
+21:01:55 INFO pmoe 5/250 deepspecs_realworld:540 114s open
+21:02:15 INFO pmoe 6/250 teleqna:question_5008 21s correct
+21:04:44 INFO pmoe 7/250 teleqna:question_4548 149s wrong
+21:05:21 INFO pmoe 8/250 teleqna:question_9319 37s correct
+21:06:08 INFO pmoe 9/250 teleqna:question_5409 47s correct
+21:07:21 INFO pmoe 10/250 deepspecs_realworld:170 73s open
+21:10:28 INFO pmoe 11/250 teleqna:question_6385 186s wrong
+21:12:38 INFO pmoe 12/250 teleqna:question_4480 130s correct
+21:13:00 INFO pmoe 13/250 teleqna:question_2477 22s correct
+21:16:31 INFO pmoe 14/250 teleqna:question_7095 211s correct
+21:18:57 INFO pmoe 15/250 deepspecs_realworld:238 147s open
+21:21:19 INFO pmoe 16/250 teleqna:question_100 142s correct
+21:21:51 INFO pmoe 17/250 teleqna:question_4503 32s correct
+21:24:26 INFO pmoe 18/250 teleqna:question_123 154s wrong
+21:25:34 INFO pmoe 19/250 teleqna:question_1877 69s correct
+21:27:09 INFO pmoe 20/250 deepspecs_realworld:292 95s open
+21:28:36 INFO pmoe 21/250 teleqna:question_5435 87s correct
+21:29:08 INFO pmoe 22/250 teleqna:question_6007 33s correct
+21:32:33 INFO pmoe 23/250 teleqna:question_289 204s correct
+21:33:02 INFO pmoe 24/250 teleqna:question_8901 29s wrong
+21:33:31 INFO pmoe 25/250 deepspecs_realworld:262 29s open
+21:35:29 INFO pmoe 26/250 teleqna:question_7199 118s correct
+21:36:54 INFO pmoe 27/250 teleqna:question_3726 84s correct
+21:37:21 INFO pmoe 28/250 teleqna:question_9653 28s correct
+21:39:38 INFO pmoe 29/250 teleqna:question_5151 137s correct
+21:40:06 INFO pmoe 30/250 deepspecs_realworld:304 28s open
+21:42:53 INFO pmoe 31/250 teleqna:question_456 167s correct
+21:44:28 INFO pmoe 32/250 teleqna:question_6067 95s correct
+21:46:50 INFO pmoe 33/250 teleqna:question_5847 143s correct
+21:48:09 INFO pmoe 34/250 teleqna:question_9118 78s correct
+21:48:38 INFO pmoe 35/250 deepspecs_realworld:263 29s open
+21:50:40 INFO pmoe 36/250 teleqna:question_5986 122s wrong
+21:51:05 INFO pmoe 37/250 teleqna:question_812 25s correct
+21:52:54 INFO pmoe 38/250 teleqna:question_8882 109s correct
+21:53:34 INFO pmoe 39/250 teleqna:question_8614 40s correct
+21:55:18 INFO pmoe 40/250 deepspecs_realworld:241 104s open
+21:55:47 INFO pmoe 41/250 teleqna:question_8310 28s correct
+21:56:52 INFO pmoe 42/250 teleqna:question_296 65s wrong
+21:59:51 INFO pmoe 43/250 teleqna:question_2533 179s wrong
+22:02:40 INFO pmoe 44/250 teleqna:question_2347 168s correct
+22:06:53 INFO pmoe 45/250 deepspecs_realworld:199 254s open
+22:07:29 INFO pmoe 46/250 teleqna:question_73 36s correct
+22:08:05 INFO pmoe 47/250 teleqna:question_2145 36s wrong
+22:08:51 INFO pmoe 48/250 teleqna:question_717 46s wrong
+22:09:15 INFO pmoe 49/250 teleqna:question_9028 23s correct
+22:13:07 INFO pmoe 50/250 deepspecs_realworld:536 232s open
+22:13:38 INFO pmoe 51/250 teleqna:question_9986 31s correct
+22:16:42 INFO pmoe 52/250 teleqna:question_5835 184s correct
+22:17:14 INFO pmoe 53/250 teleqna:question_1497 32s correct
+22:19:26 INFO pmoe 54/250 teleqna:question_9390 132s correct
+22:20:03 INFO pmoe 55/250 deepspecs_realworld:52 36s open
+22:21:33 INFO pmoe 56/250 teleqna:question_8350 91s correct
+22:21:58 INFO pmoe 57/250 teleqna:question_3543 25s correct
+22:24:26 INFO pmoe 58/250 teleqna:question_4918 147s correct
+22:25:58 INFO pmoe 59/250 teleqna:question_1207 92s correct
+22:29:43 INFO pmoe 60/250 deepspecs_realworld:255 225s open
+22:30:11 INFO pmoe 61/250 teleqna:question_1902 28s correct
+22:31:47 INFO pmoe 62/250 teleqna:question_1101 96s correct
+22:32:13 INFO pmoe 63/250 teleqna:question_2352 26s wrong
+22:34:48 INFO pmoe 64/250 teleqna:question_4248 155s correct
+22:35:22 INFO pmoe 65/250 deepspecs_realworld:97 34s open
+22:36:02 INFO pmoe 66/250 teleqna:question_6432 41s correct
+22:36:24 INFO pmoe 67/250 teleqna:question_2456 22s correct
+22:39:44 ERROR pmoe teleqna:question_2962 failed: RuntimeError('aggregator: output truncated at num_predict=3000')
+22:41:53 INFO pmoe 69/250 teleqna:question_1134 129s correct
+22:42:40 INFO pmoe 70/250 deepspecs_realworld:310 47s open
+22:43:13 INFO pmoe 71/250 teleqna:question_9925 32s correct
+22:44:56 INFO pmoe 72/250 teleqna:question_6446 103s correct
+22:45:33 INFO pmoe 73/250 teleqna:question_3816 37s correct
+22:47:16 INFO pmoe 74/250 teleqna:question_2995 104s correct
+22:47:50 INFO pmoe 75/250 deepspecs_realworld:236 34s open
+22:48:56 INFO pmoe 76/250 teleqna:question_8655 66s correct
+22:50:20 INFO pmoe 77/250 teleqna:question_4322 84s correct
+22:51:51 INFO pmoe 78/250 teleqna:question_9728 90s correct
+22:52:18 INFO pmoe 79/250 teleqna:question_9549 27s correct
+22:52:45 INFO pmoe 80/250 deepspecs_realworld:42 27s open
+22:54:43 INFO pmoe 81/250 teleqna:question_1640 118s correct
+22:55:23 INFO pmoe 82/250 teleqna:question_3447 40s correct
+22:57:24 INFO pmoe 83/250 teleqna:question_4337 122s correct
+22:57:55 INFO pmoe 84/250 teleqna:question_5750 30s correct
+23:00:20 INFO pmoe 85/250 deepspecs_realworld:466 145s open
+23:02:17 INFO pmoe 86/250 teleqna:question_9545 117s wrong
+23:04:44 INFO pmoe 87/250 teleqna:question_5197 147s wrong
+23:09:04 INFO pmoe 88/250 teleqna:question_6040 260s correct
+23:10:26 INFO pmoe 89/250 teleqna:question_8318 82s correct
+23:10:57 INFO pmoe 90/250 deepspecs_realworld:388 31s open
+23:11:30 INFO pmoe 91/250 teleqna:question_2264 32s correct
+23:13:40 INFO pmoe 92/250 teleqna:question_9707 130s wrong
+23:16:55 INFO pmoe 93/250 teleqna:question_4688 195s correct
+23:19:59 INFO pmoe 94/250 teleqna:question_29 184s correct
+23:20:58 INFO pmoe 95/250 deepspecs_realworld:178 59s open
+23:23:19 INFO pmoe 96/250 teleqna:question_6005 141s correct
+23:23:44 INFO pmoe 97/250 teleqna:question_4212 25s correct
+23:26:06 INFO pmoe 98/250 teleqna:question_7180 142s wrong
+23:26:32 INFO pmoe 99/250 teleqna:question_3857 26s correct
+23:27:10 INFO pmoe 100/250 deepspecs_realworld:162 38s open
+23:27:33 INFO pmoe 101/250 teleqna:question_8168 24s correct
+23:27:59 INFO pmoe 102/250 teleqna:question_7171 25s correct
+23:28:36 INFO pmoe 103/250 teleqna:question_1274 37s wrong
+23:30:12 INFO pmoe 104/250 teleqna:question_2523 96s correct
+23:30:43 INFO pmoe 105/250 deepspecs_realworld:329 31s open
+23:31:25 INFO pmoe 106/250 teleqna:question_6603 42s correct
+23:31:49 INFO pmoe 107/250 teleqna:question_9804 24s correct
+23:33:57 INFO pmoe 108/250 teleqna:question_9659 128s correct
+23:34:23 INFO pmoe 109/250 teleqna:question_6015 26s correct
+23:36:42 INFO pmoe 110/250 deepspecs_realworld:186 139s open
+23:40:26 INFO pmoe 111/250 teleqna:question_2608 224s correct
+23:42:10 INFO pmoe 112/250 teleqna:question_7810 103s wrong
+23:44:40 INFO pmoe 113/250 teleqna:question_3377 150s correct
+23:46:09 INFO pmoe 114/250 teleqna:question_7974 89s wrong
+23:49:41 INFO pmoe 115/250 deepspecs_realworld:511 211s open
+23:51:27 INFO pmoe 116/250 teleqna:question_3744 107s correct
+23:51:54 INFO pmoe 117/250 teleqna:question_6356 27s correct
+23:53:30 INFO pmoe 118/250 teleqna:question_3585 95s wrong
+23:53:51 INFO pmoe 119/250 teleqna:question_2562 21s correct
+23:55:53 INFO pmoe 120/250 deepspecs_realworld:498 122s open
+23:58:16 INFO pmoe 121/250 teleqna:question_6452 144s correct
+23:58:42 INFO pmoe 122/250 teleqna:question_7868 26s correct
+00:00:12 INFO pmoe 123/250 teleqna:question_955 90s correct
+00:00:35 INFO pmoe 124/250 teleqna:question_913 23s wrong
+00:04:01 INFO pmoe 125/250 deepspecs_realworld:107 206s open
+00:04:41 INFO pmoe 126/250 teleqna:question_338 39s correct
+00:06:47 INFO pmoe 127/250 teleqna:question_6889 126s correct
+00:08:41 INFO pmoe 128/250 teleqna:question_9327 115s correct
+00:09:06 INFO pmoe 129/250 teleqna:question_7518 25s wrong
+00:11:27 INFO pmoe 130/250 deepspecs_realworld:135 141s open
+00:11:50 INFO pmoe 131/250 teleqna:question_7534 23s correct
+00:13:43 INFO pmoe 132/250 teleqna:question_3251 113s correct
+00:15:49 INFO pmoe 133/250 teleqna:question_4372 126s correct
+00:16:10 INFO pmoe 134/250 teleqna:question_4770 21s correct
+00:16:50 INFO pmoe 135/250 deepspecs_realworld:420 41s open
+00:17:23 INFO pmoe 136/250 teleqna:question_4651 33s wrong
+00:17:55 INFO pmoe 137/250 teleqna:question_3836 31s correct
+00:18:22 INFO pmoe 138/250 teleqna:question_6836 27s correct
+00:20:20 INFO pmoe 139/250 teleqna:question_4159 119s correct
+00:23:33 INFO pmoe 140/250 deepspecs_realworld:394 193s open
+00:25:01 INFO pmoe 141/250 teleqna:question_2380 88s correct
+00:25:27 INFO pmoe 142/250 teleqna:question_5592 25s correct
+00:27:37 INFO pmoe 143/250 teleqna:question_5967 130s correct
+00:28:01 INFO pmoe 144/250 teleqna:question_4614 24s correct
+00:28:31 INFO pmoe 145/250 deepspecs_realworld:554 30s open
+00:29:00 INFO pmoe 146/250 teleqna:question_7094 29s correct
+00:32:25 ERROR pmoe teleqna:question_3108 failed: RuntimeError('expert: output truncated at num_predict=3000')
+00:34:05 INFO pmoe 148/250 teleqna:question_754 100s correct
+00:36:31 INFO pmoe 149/250 teleqna:question_8874 146s wrong
+00:37:12 INFO pmoe 150/250 deepspecs_realworld:322 41s open
+00:37:41 INFO pmoe 151/250 teleqna:question_9280 29s correct
+00:39:42 INFO pmoe 152/250 teleqna:question_1411 121s correct
+00:43:47 INFO pmoe 153/250 teleqna:question_7636 245s correct
+00:44:14 INFO pmoe 154/250 teleqna:question_5903 27s correct
+00:46:14 INFO pmoe 155/250 deepspecs_realworld:510 120s open
+00:46:41 INFO pmoe 156/250 teleqna:question_4666 27s correct
+00:47:07 INFO pmoe 157/250 teleqna:question_6204 26s correct
+00:50:26 INFO pmoe 158/250 teleqna:question_6376 199s correct
+00:53:06 INFO pmoe 159/250 teleqna:question_3965 160s correct
+00:53:40 INFO pmoe 160/250 deepspecs_realworld:141 34s open
+00:55:27 INFO pmoe 161/250 teleqna:question_7339 106s correct
+00:55:51 INFO pmoe 162/250 teleqna:question_8426 25s correct
+00:59:34 INFO pmoe 163/250 teleqna:question_1321 223s correct
+01:01:20 INFO pmoe 164/250 teleqna:question_4338 105s correct
+01:01:53 INFO pmoe 165/250 deepspecs_realworld:306 33s open
+01:02:14 INFO pmoe 166/250 teleqna:question_6701 21s correct
+01:03:48 INFO pmoe 167/250 teleqna:question_9957 95s correct
+01:06:23 INFO pmoe 168/250 teleqna:question_7782 155s correct
+01:06:53 INFO pmoe 169/250 teleqna:question_5810 30s correct
+01:07:22 INFO pmoe 170/250 deepspecs_realworld:353 29s open
+01:09:01 ERROR pmoe teleqna:question_1449 failed: RuntimeError('aggregator: output truncated at num_predict=3000')
+01:10:38 INFO pmoe 172/250 teleqna:question_3122 97s correct
+01:11:13 INFO pmoe 173/250 teleqna:question_3931 34s correct
+01:11:33 INFO pmoe 174/250 teleqna:question_1463 20s correct
+01:13:56 INFO pmoe 175/250 deepspecs_realworld:478 144s open
+01:14:34 INFO pmoe 176/250 teleqna:question_6105 37s correct
+01:15:56 INFO pmoe 177/250 teleqna:question_9838 82s correct
+01:17:35 INFO pmoe 178/250 teleqna:question_1461 100s correct
+01:20:00 INFO pmoe 179/250 teleqna:question_1480 145s wrong
+01:22:23 INFO pmoe 180/250 deepspecs_realworld:326 143s open
+01:24:07 INFO pmoe 181/250 teleqna:question_6652 104s correct
+01:24:35 INFO pmoe 182/250 teleqna:question_5753 29s correct
+01:27:29 INFO pmoe 183/250 teleqna:question_1005 173s correct
+01:28:29 INFO pmoe 184/250 teleqna:question_9013 60s correct
+01:32:20 INFO pmoe 185/250 deepspecs_realworld:567 231s open
+01:35:43 INFO pmoe 186/250 teleqna:question_1123 203s correct
+01:36:02 INFO pmoe 187/250 teleqna:question_5454 19s correct
+01:37:55 INFO pmoe 188/250 teleqna:question_1609 114s correct
+01:40:33 ERROR pmoe teleqna:question_9650 failed: RuntimeError('expert: output truncated at num_predict=3000')
+01:41:09 INFO pmoe 190/250 deepspecs_realworld:506 36s open
+01:41:35 INFO pmoe 191/250 teleqna:question_6714 26s correct
+01:42:49 INFO pmoe 192/250 teleqna:question_4972 74s correct
+01:45:14 INFO pmoe 193/250 teleqna:question_5065 145s correct
+01:46:53 INFO pmoe 194/250 teleqna:question_1078 99s correct
+01:48:28 INFO pmoe 195/250 deepspecs_realworld:25 96s open
+01:49:03 INFO pmoe 196/250 teleqna:question_5834 35s correct
+01:50:03 INFO pmoe 197/250 teleqna:question_6727 60s correct
+01:52:41 INFO pmoe 198/250 teleqna:question_4321 158s correct
+01:53:14 INFO pmoe 199/250 teleqna:question_3189 34s correct
+01:53:50 INFO pmoe 200/250 deepspecs_realworld:543 36s open
+01:54:26 INFO pmoe 201/250 teleqna:question_7944 36s correct
+01:54:54 INFO pmoe 202/250 teleqna:question_3439 28s correct
+01:55:27 INFO pmoe 203/250 teleqna:question_9637 33s wrong
+01:58:27 INFO pmoe 204/250 teleqna:question_6790 180s correct
+02:00:12 INFO pmoe 205/250 deepspecs_realworld:318 106s open
+02:01:13 INFO pmoe 206/250 teleqna:question_9776 61s wrong
+02:04:17 INFO pmoe 207/250 teleqna:question_8662 184s wrong
+02:04:38 INFO pmoe 208/250 teleqna:question_0 21s correct
+02:06:44 ERROR pmoe teleqna:question_8411 failed: RuntimeError('aggregator: output truncated at num_predict=3000')
+02:08:46 INFO pmoe 210/250 deepspecs_realworld:460 122s open
+02:11:06 INFO pmoe 211/250 teleqna:question_1599 140s correct
+02:11:53 INFO pmoe 212/250 teleqna:question_4333 47s correct
+02:15:03 INFO pmoe 213/250 teleqna:question_6651 190s correct
+02:16:53 INFO pmoe 214/250 teleqna:question_3312 110s correct
+02:18:15 INFO pmoe 215/250 deepspecs_realworld:381 82s open
+02:19:03 INFO pmoe 216/250 teleqna:question_3030 48s correct
+02:19:26 INFO pmoe 217/250 teleqna:question_6003 24s correct
+02:23:02 INFO pmoe 218/250 teleqna:question_767 216s correct
+02:25:20 INFO pmoe 219/250 teleqna:question_3070 138s wrong
+02:25:50 INFO pmoe 220/250 deepspecs_realworld:272 30s open
+02:26:14 INFO pmoe 221/250 teleqna:question_3178 25s correct
+02:27:02 INFO pmoe 222/250 teleqna:question_1389 48s correct
+02:27:29 INFO pmoe 223/250 teleqna:question_4115 27s correct
+02:30:01 INFO pmoe 224/250 teleqna:question_5684 151s correct
+02:30:34 INFO pmoe 225/250 deepspecs_realworld:327 33s open
+02:30:58 INFO pmoe 226/250 teleqna:question_7905 24s correct
+02:32:10 INFO pmoe 227/250 teleqna:question_4132 73s correct
+02:32:51 INFO pmoe 228/250 teleqna:question_9290 41s correct
+02:35:26 INFO pmoe 229/250 teleqna:question_5788 155s correct
+02:35:57 INFO pmoe 230/250 deepspecs_realworld:332 30s open
+02:36:24 INFO pmoe 231/250 teleqna:question_552 27s correct
+02:37:58 INFO pmoe 232/250 teleqna:question_2771 94s correct
+02:40:48 INFO pmoe 233/250 teleqna:question_643 170s correct
+02:41:23 INFO pmoe 234/250 teleqna:question_7446 35s correct
+02:42:27 INFO pmoe 235/250 deepspecs_realworld:253 63s open
+02:44:01 INFO pmoe 236/250 teleqna:question_2936 94s correct
+02:44:35 INFO pmoe 237/250 teleqna:question_9264 34s correct
+02:46:57 INFO pmoe 238/250 teleqna:question_9853 142s correct
+02:49:15 INFO pmoe 239/250 teleqna:question_5531 138s correct
+02:49:42 INFO pmoe 240/250 deepspecs_realworld:234 27s open
+02:52:25 INFO pmoe 241/250 teleqna:question_12 162s correct
+02:53:03 INFO pmoe 242/250 teleqna:question_8716 39s correct
+02:53:41 INFO pmoe 243/250 teleqna:question_2163 38s correct
+02:54:21 INFO pmoe 244/250 teleqna:question_3068 40s correct
+02:57:17 INFO pmoe 245/250 deepspecs_realworld:377 176s open
+03:00:27 INFO pmoe 246/250 teleqna:question_799 190s correct
+03:01:55 ERROR pmoe teleqna:question_1822 failed: RuntimeError('expert: output truncated at num_predict=3000')
+03:03:04 INFO pmoe 248/250 teleqna:question_4432 69s correct
+03:03:25 INFO pmoe 249/250 teleqna:question_1395 21s correct
+03:03:53 INFO pmoe 250/250 deepspecs_realworld:390 28s open
+03:03:53 INFO Pseudo-MoE phase finished
+03:03:53 INFO judging: 650 calls
+03:09:56 ERROR judge pair deepspecs_realworld:292 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:15:37 ERROR judge pair deepspecs_realworld:241 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:19:32 ERROR judge pair deepspecs_realworld:536 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:29:59 ERROR judge pair deepspecs_realworld:466 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:30:30 ERROR judge pair deepspecs_realworld:466 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:30:31 ERROR judge pair deepspecs_realworld:466 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:47:35 ERROR judge pair deepspecs_realworld:322 rag10 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+03:47:37 ERROR judge pair deepspecs_realworld:322 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:00:18 ERROR judge pair deepspecs_realworld:567 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:05:30 ERROR judge pair deepspecs_realworld:25 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:09:54 ERROR judge pair deepspecs_realworld:381 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:14:02 ERROR judge pair deepspecs_realworld:332 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:15:59 ERROR judge rubric deepspecs_realworld:332 pmoe failed: RuntimeError('judge.rubric: output truncated at num_predict=2000')
+04:19:54 INFO judging done
+04:19:54 INFO ALL DONE
+04:20:08 WARNING working tree has uncommitted changes; commit a0347ea4 does not fully describe this run
+04:20:08 INFO sample: 200 MCQ + 50 open; Pseudo-MoE deadline 2026-12-10 08:00:00
+04:20:12 INFO Loading Qwen/Qwen3-Embedding-4B on mps (float16)
+04:20:12 WARNING The `tokenizer_kwargs` argument was renamed and is now deprecated. Please use `processor_kwargs` instead.
+04:20:12 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+04:20:12 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+04:20:12 WARNING Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+04:20:12 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+04:20:12 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+04:20:12 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+04:20:12 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+04:20:12 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+04:20:12 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+04:20:17 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+04:20:17 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+04:20:18 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+04:20:18 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+04:20:20 INFO baselines: 10/250 questions
+04:21:51 INFO baselines: 20/250 questions
+04:21:51 INFO baselines: 30/250 questions
+04:22:27 INFO baselines: 40/250 questions
+04:24:33 INFO baselines: 50/250 questions
+04:24:33 INFO baselines: 60/250 questions
+04:24:33 INFO baselines: 70/250 questions
+04:24:33 INFO baselines: 80/250 questions
+04:24:33 INFO baselines: 90/250 questions
+04:24:33 INFO baselines: 100/250 questions
+04:24:47 ERROR baseline rag10 teleqna:question_1274 failed: RuntimeError('baseline.rag10: output truncated at num_predict=3000')
+04:26:30 INFO baselines: 110/250 questions
+04:26:30 INFO baselines: 120/250 questions
+04:26:30 INFO baselines: 130/250 questions
+04:26:30 INFO baselines: 140/250 questions
+04:26:30 INFO baselines: 150/250 questions
+04:26:30 INFO baselines: 160/250 questions
+04:26:30 INFO baselines: 170/250 questions
+04:26:30 INFO baselines: 180/250 questions
+04:26:30 INFO baselines: 190/250 questions
+04:26:30 INFO baselines: 200/250 questions
+04:26:30 INFO baselines: 210/250 questions
+04:26:30 INFO baselines: 220/250 questions
+04:26:30 INFO baselines: 230/250 questions
+04:26:30 INFO baselines: 240/250 questions
+04:26:30 INFO baselines: 250/250 questions
+04:26:30 INFO baselines done in 6.2 min
+04:28:33 INFO pmoe 68/250 teleqna:question_2962 123s wrong
+04:29:14 INFO pmoe 147/250 teleqna:question_3108 41s wrong
+04:30:49 INFO pmoe 171/250 teleqna:question_1449 95s wrong
+04:34:17 INFO pmoe 189/250 teleqna:question_9650 209s correct
+04:37:20 INFO pmoe 209/250 teleqna:question_8411 183s wrong
+04:38:05 INFO pmoe 247/250 teleqna:question_1822 45s wrong
+04:38:05 INFO Pseudo-MoE phase finished
+04:38:05 INFO judging: 13 calls
+04:40:58 ERROR judge pair deepspecs_realworld:466 rag25 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:41:04 ERROR judge pair deepspecs_realworld:466 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:42:55 ERROR judge pair deepspecs_realworld:25 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:43:14 ERROR judge pair deepspecs_realworld:332 rag5 failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+04:43:14 INFO judging done
+04:43:14 INFO ALL DONE
+07:18:02 INFO sample: 200 MCQ + 50 open; Pseudo-MoE deadline 2026-12-12 08:00:00
+07:18:06 INFO Loading Qwen/Qwen3-Embedding-4B on mps (float16)
+07:18:06 WARNING The `tokenizer_kwargs` argument was renamed and is now deprecated. Please use `processor_kwargs` instead.
+07:18:06 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+07:18:07 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+07:18:07 WARNING Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+07:18:07 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+07:18:07 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+07:18:07 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+07:18:07 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+07:18:07 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+07:18:07 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+07:18:12 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+07:18:12 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+07:18:12 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+07:18:12 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+07:18:14 INFO baselines: 10/250 questions
+07:18:14 INFO baselines: 20/250 questions
+07:18:14 INFO baselines: 30/250 questions
+07:18:14 INFO baselines: 40/250 questions
+07:18:14 INFO baselines: 50/250 questions
+07:18:14 INFO baselines: 60/250 questions
+07:18:14 INFO baselines: 70/250 questions
+07:18:14 INFO baselines: 80/250 questions
+07:18:14 INFO baselines: 90/250 questions
+07:18:14 INFO baselines: 100/250 questions
+07:19:30 ERROR baseline rag10 teleqna:question_1274 failed: RuntimeError('baseline.rag10: output truncated at num_predict=3000')
+07:19:30 INFO baselines: 110/250 questions
+07:19:30 INFO baselines: 120/250 questions
+07:19:30 INFO baselines: 130/250 questions
+07:19:30 INFO baselines: 140/250 questions
+07:19:30 INFO baselines: 150/250 questions
+07:19:30 INFO baselines: 160/250 questions
+07:19:30 INFO baselines: 170/250 questions
+07:19:30 INFO baselines: 180/250 questions
+07:19:30 INFO baselines: 190/250 questions
+07:19:30 INFO baselines: 200/250 questions
+07:19:30 INFO baselines: 210/250 questions
+07:19:30 INFO baselines: 220/250 questions
+07:19:30 INFO baselines: 230/250 questions
+07:19:30 INFO baselines: 240/250 questions
+07:19:30 INFO baselines: 250/250 questions
+07:19:30 INFO baselines done in 1.3 min
+07:19:30 INFO Pseudo-MoE phase finished
+07:19:30 INFO judging: 104 calls
+07:22:30 ERROR judge h2h deepspecs_realworld:292 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:26:11 ERROR judge h2h deepspecs_realworld:466 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:33:56 INFO judging done
+07:33:56 INFO ALL DONE
+07:33:59 INFO sample: 200 MCQ + 50 open; Pseudo-MoE deadline 2026-12-12 08:00:00
+07:34:02 INFO Loading Qwen/Qwen3-Embedding-4B on mps (float16)
+07:34:02 WARNING The `tokenizer_kwargs` argument was renamed and is now deprecated. Please use `processor_kwargs` instead.
+07:34:02 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+07:34:02 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+07:34:02 WARNING Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+07:34:02 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+07:34:03 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+07:34:03 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+07:34:03 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+07:34:03 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+07:34:03 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+07:34:06 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+07:34:06 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+07:34:07 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+07:34:07 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+07:34:08 INFO baselines: 10/250 questions
+07:34:08 INFO baselines: 20/250 questions
+07:34:08 INFO baselines: 30/250 questions
+07:34:08 INFO baselines: 40/250 questions
+07:34:08 INFO baselines: 50/250 questions
+07:34:08 INFO baselines: 60/250 questions
+07:34:08 INFO baselines: 70/250 questions
+07:34:08 INFO baselines: 80/250 questions
+07:34:08 INFO baselines: 90/250 questions
+07:34:08 INFO baselines: 100/250 questions
+07:35:25 ERROR baseline rag10 teleqna:question_1274 failed: RuntimeError('baseline.rag10: output truncated at num_predict=3000')
+07:35:25 INFO baselines: 110/250 questions
+07:35:25 INFO baselines: 120/250 questions
+07:35:25 INFO baselines: 130/250 questions
+07:35:25 INFO baselines: 140/250 questions
+07:35:25 INFO baselines: 150/250 questions
+07:35:25 INFO baselines: 160/250 questions
+07:35:25 INFO baselines: 170/250 questions
+07:35:25 INFO baselines: 180/250 questions
+07:35:25 INFO baselines: 190/250 questions
+07:35:25 INFO baselines: 200/250 questions
+07:35:25 INFO baselines: 210/250 questions
+07:35:25 INFO baselines: 220/250 questions
+07:35:25 INFO baselines: 230/250 questions
+07:35:25 INFO baselines: 240/250 questions
+07:35:25 INFO baselines: 250/250 questions
+07:35:25 INFO baselines done in 1.3 min
+07:35:25 INFO Pseudo-MoE phase finished
+07:35:25 INFO judging: 2 calls
+07:36:41 ERROR judge h2h deepspecs_realworld:466 pmoe failed: RuntimeError('judge.pair: output truncated at num_predict=2400')
+07:36:41 INFO judging done
+07:36:41 INFO ALL DONE

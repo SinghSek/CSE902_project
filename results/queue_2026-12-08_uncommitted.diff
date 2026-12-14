@@ -1,0 +1,763 @@
+diff --git a/CLAUDE.md b/CLAUDE.md
+index e341c59..40fbfff 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -17,7 +17,7 @@ crib sheet of about 5 retrieved spec chunks about that component.
+ | 3. Filter: 100 chunks → about 5 per component, LLM judges by **component description, not chunk metadata** | `pseudo_moe/assigner.py` | done: description-embedding pre-filter (top 10) → parallel LLM judge 0–3 → targeted fallback search if < 2 score ≥ 2 |
+ | 4. Pseudo-experts: one system prompt (crib sheet) per component, run in parallel | `pseudo_moe/answering.py` | done |
+ | 5. Aggregator: merge expert answers or return them per component; list disagreements | `pseudo_moe/answering.py` | done (MCQ option / open answer + disagreements) |
+-| Evaluation: baselines (no-RAG, RAG-5, budget-matched RAG-25), judge, IEEE report | `eval/` | done; first full run 2026-12-02 overnight (`results/overnight`) |
++| Evaluation: baselines (no-RAG, RAG-5, RAG-10 matched to Pseudo-MoE's ~10 distinct chunks, RAG-25), judge, IEEE report | `eval/` | done; first full run 2026-12-02 overnight (`results/overnight`) |
+ 
+ `PseudoMoE` (`pseudo_moe/pipeline.py`) runs Stages 1–5 with models loaded once; the CLI and
+ the evaluation both use it. Real questions select 1–4 components; about 85 s per question
+@@ -33,10 +33,14 @@ the evaluation both use it. Real questions select 1–4 components; about 85 s p
+   `eval/run_eval.py` requires all of them as flags (`--name`, `--n-mcq`, …, `--release`) and writes to
+   `results/<name>/`. `study.json` pins the parameters; resuming a name with different ones is refused.
+   `invocations.jsonl` records argv + git commit. No anonymous or default-parameter studies.
++- Run several studies back to back with `runs/queue.sh` (each study runs twice; the second pass retries failures).
+ - `bash runs/overnight.sh`: random sample (seed 902), baselines first, then Pseudo-MoE interleaved MCQ/open until the
+   deadline, then `judge.py` (pairwise win rate vs. no-RAG in both orders + 0–5 rubric, judge =
+   same Qwen), then the report. Results are appended to `results.jsonl`; rerunning resumes.
+   The cache is always off for evaluation.
++- **Expert vote** (majority of the experts' MCQ options, no aggregator; ties → first Stage 1 component) is
++  a derived MCQ system in the report (`expert_vote` in `eval/make_report.py`). It is scored from the
++  Pseudo-MoE results' `expert_votes`, so it needs no extra run. It is MCQ only.
+ - `python eval/make_report.py results/<name>` (path required) rebuilds `report/report.pdf` (IEEEtran via
+   `tectonic` in the conda env). Numbers come from `report/generated/*.tex` macros; the prose is
+   in `report/report.tex` (copied from `eval/report_template.tex` only if missing, so hand edits survive).
+@@ -100,7 +104,9 @@ Default: **local Qwen via Ollama** (`PSEUDO_MOE_BACKEND=ollama`, model `qwen3.6:
+ - Start the server: `OLLAMA_NUM_PARALLEL=4 ollama serve` (logs: `~/.ollama/logs/`). Four parallel
+   slots gave 2.25× throughput on the M1 Max; Stages 3–4 and the eval rely on it. It is not set to start at login,
+   so after a reboot start it again before running the pipeline. Check: `curl localhost:11434/api/version`.
+-  Don't launch `/Applications/Ollama.app`; it starts the old 0.18 server on the same port.
++  Don't launch `/Applications/Ollama.app`; it starts the old 0.18 server on the same port. If it is already
++  running (and can't be stopped), start the new server on another port with `OLLAMA_HOST=127.0.0.1:11435` and
++  export the same `OLLAMA_HOST` for the run scripts; the code, preflight and health check all follow it.
+ - Context window is set explicitly (`PSEUDO_MOE_NUM_CTX`, default 32768). Ollama's default is too
+   small for the full component table, and an overflow is silently truncated (the backend raises if it fills up).
+ - Thinking is **off by default**. `--think [low|medium|high]` / `PSEUDO_MOE_THINK=low` turns it on.
+@@ -136,5 +142,6 @@ Alternative: `--backend claude` (`claude-opus-5-5`; credentials from `ant auth l
+ - Match LLM-produced component names to the table with `ComponentTable.resolve`; never trust raw names.
+ - Every stage writes its inputs and outputs into the `Trace` (`with trace.stage("n_name") as rec:`).
+   Evaluation reads these traces.
+-- The whiteboard numbers (`max_components=8`, `broad_k=100`, `chunks_per_expert=5`) live in
++- The whiteboard numbers (`max_components=8`, `broad_k=100`, `chunks_per_expert=5`, `prefilter_k=10` Stage 3
++  candidates judged per component) live in
+   `Settings`. Treat them as experiment parameters, not constants.
+diff --git a/eval/judge.py b/eval/judge.py
+index 0063736..6fcf8e9 100644
+--- a/eval/judge.py
++++ b/eval/judge.py
+@@ -21,8 +21,8 @@ from pydantic import BaseModel, Field
+ 
+ # Systems compared pairwise against norag, and all systems with open answers
+ log = logging.getLogger("eval")
+-SYSTEMS_VS_BASE = ["rag5", "rag25", "pmoe"]
+-ALL_OPEN_SYSTEMS = ["norag", "rag5", "rag25", "pmoe"]
++SYSTEMS_VS_BASE = ["rag5", "rag10", "rag25", "pmoe"]
++ALL_OPEN_SYSTEMS = ["norag", "rag5", "rag10", "rag25", "pmoe"]
+ 
+ 
+ # Judge output schemas
+diff --git a/eval/make_report.py b/eval/make_report.py
+index bd5481a..3187e0f 100644
+--- a/eval/make_report.py
++++ b/eval/make_report.py
+@@ -21,9 +21,22 @@ from pathlib import Path
+ REPO = Path(__file__).resolve().parent.parent
+ # System labels and display order
+ SYS_LABEL = {"norag": "Qwen, no retrieval", "rag5": "Naive RAG (top-5)",
+-             "rag25": "Naive RAG (top-25, budget-matched)", "pmoe": "Pseudo-MoE (ours)"}
+-SYS_SHORT = {"norag": "No-RAG", "rag5": "RAG-5", "rag25": "RAG-25", "pmoe": "Pseudo-MoE"}
+-ORDER = ["norag", "rag5", "rag25", "pmoe"]
++             "rag10": "Naive RAG (top-10, matched to Pseudo-MoE's distinct chunks)",
++             "rag25": "Naive RAG (top-25)", "pmoe": "Pseudo-MoE (ours)",
++             "vote": "Pseudo-MoE, expert majority vote"}
++SYS_SHORT = {"norag": "No-RAG", "rag5": "RAG-5", "rag10": "RAG-10", "rag25": "RAG-25", "pmoe": "Pseudo-MoE", "vote": "Expert vote"}
++ORDER = ["norag", "rag5", "rag10", "rag25", "pmoe"]   # systems a study can run (a study may lack some)
++TAG = {"norag": "NoRag", "rag5": "RagFive", "rag10": "RagTen", "rag25": "RagTwentyFive", "pmoe": "Pmoe",
++       "vote": "Vote"}                                  # LaTeX macro names
++
++
++def expert_vote(votes: list | None) -> int | None:
++    """Expert majority vote: the option most experts chose. A tie goes to the option first chosen
++    in Stage 1 component order. No expert answer = no vote (scored wrong)."""
++    votes = [v for v in (votes or []) if v is not None]
++    if not votes:
++        return None
++    return Counter(votes).most_common(1)[0][0]   # most_common keeps first-seen order on ties
+ 
+ 
+ # --- statistics -----------------------------------------------------------------------
+@@ -83,12 +96,18 @@ def compute(out: Path) -> dict:
+     m: dict = {"errors": dict(errors), "usage": usage, "n_mcq_sample": len(sample["mcq"]),
+                "n_open_sample": len(sample["open"])}
+ 
++    # Systems this study ran (RAG-10 was added later; older studies may lack it until topped up)
++    systems = [s for s in ORDER if any(k[1] == s for k in res)]
++    bases = [s for s in systems if s != "pmoe"]
++    m["systems"], m["bases"] = systems, bases
++    m["mcq_systems"] = systems + ["vote"]       # + the vote, derived from the Pseudo-MoE runs (MCQ only)
++
+     # MCQ accuracy: all answered questions per system, and the paired subset with Pseudo-MoE
+     mcq_ids = sample["mcq"]
+-    paired = [q for q in mcq_ids if all((q, s) in res for s in ORDER)]
++    paired = [q for q in mcq_ids if all((q, s) in res for s in systems)]
+     m["mcq_paired_n"] = len(paired)
+     m["mcq"] = {}
+-    for s in ORDER:
++    for s in systems:
+         ids_all = [q for q in mcq_ids if (q, s) in res]
+         k_all = sum(res[(q, s)]["correct"] for q in ids_all)
+         k_p = sum(res[(q, s)]["correct"] for q in paired)
+@@ -96,28 +115,43 @@ def compute(out: Path) -> dict:
+                        "ci_all": wilson(k_all, len(ids_all)),
+                        "n_paired": len(paired), "acc_paired": k_p / len(paired) if paired else float("nan"),
+                        "ci_paired": wilson(k_p, len(paired))}
++    # Expert vote as its own MCQ system, scored from the Pseudo-MoE results (same questions, no extra run)
++    vote_ok = {q: expert_vote(res[(q, "pmoe")].get("expert_votes")) == res[(q, "pmoe")]["gold_index"]
++               for q in mcq_ids if (q, "pmoe") in res}
++    k_all, k_p = sum(vote_ok.values()), sum(vote_ok[q] for q in paired)
++    m["mcq"]["vote"] = {"n_all": len(vote_ok), "acc_all": k_all / len(vote_ok) if vote_ok else float("nan"),
++                        "ci_all": wilson(k_all, len(vote_ok)),
++                        "n_paired": len(paired), "acc_paired": k_p / len(paired) if paired else float("nan"),
++                        "ci_paired": wilson(k_p, len(paired))}
+     # McNemar: Pseudo-MoE vs. each baseline on the paired set
+     m["mcnemar"] = {}
+-    for s in ["norag", "rag5", "rag25"]:
++    for s in bases:
+         b = sum(res[(q, "pmoe")]["correct"] and not res[(q, s)]["correct"] for q in paired)
+         c = sum(res[(q, s)]["correct"] and not res[(q, "pmoe")]["correct"] for q in paired)
+         m["mcnemar"][s] = {"pmoe_only": b, "base_only": c, "p": mcnemar_exact(b, c)}
++    b = sum(res[(q, "pmoe")]["correct"] and not vote_ok[q] for q in paired)
++    c = sum(vote_ok[q] and not res[(q, "pmoe")]["correct"] for q in paired)
++    m["mcnemar"]["vote"] = {"pmoe_only": b, "base_only": c, "p": mcnemar_exact(b, c)}
+ 
+     # Expert majority vote vs aggregator (MCQ)
+-    maj_k = agg_k = unan = n_v = 0
++    # (on paired questions with at least one expert answer; the table row above scores all paired)
++    maj_k = agg_k = unan = n_v = ties = single = 0
+     for q in paired:
+         r = res[(q, "pmoe")]
+         votes = [v for v in (r.get("expert_votes") or []) if v is not None]
+         if not votes:
+             continue
+         n_v += 1
+-        top = Counter(votes).most_common(1)[0][0]
+-        maj_k += top == r["gold_index"]
++        maj_k += vote_ok[q]
+         agg_k += bool(r["correct"])
+         unan += len(set(votes)) == 1
++        single += len(votes) == 1
++        top2 = Counter(votes).most_common(2)
++        ties += len(top2) == 2 and top2[0][1] == top2[1][1]
+     m["votes"] = {"n": n_v, "majority_acc": maj_k / n_v if n_v else float("nan"),
+                   "aggregator_acc": agg_k / n_v if n_v else float("nan"),
+-                  "unanimous_frac": unan / n_v if n_v else float("nan")}
++                  "unanimous_frac": unan / n_v if n_v else float("nan"),
++                  "n_ties": ties, "n_single_expert": single, "n_no_vote": len(paired) - n_v}
+ 
+     # Open: pairwise win rate vs no-RAG, rubric scores
+     open_ids = sample["open"]
+@@ -128,23 +162,23 @@ def compute(out: Path) -> dict:
+             pair[j["system"]][j["qid"]].append(j["system_score"])
+         else:
+             rub[j["system"]][j["qid"]] = j["score"]
+-    open_paired = [q for q in open_ids if all((q, s) in res for s in ORDER)]
++    open_paired = [q for q in open_ids if all((q, s) in res for s in systems)]
+     m["open_paired_n"] = len(open_paired)
+     m["winrate"] = {}
+-    for s in ["rag5", "rag25", "pmoe"]:
++    for s in systems[1:]:
+         vals = [statistics.mean(pair[s][q]) for q in open_paired if len(pair[s][q]) == 2]
+         cons = sum(1 for q in open_paired if len(pair[s][q]) == 2 and pair[s][q][0] == pair[s][q][1])
+         m["winrate"][s] = {"n": len(vals), "rate": 100 * statistics.mean(vals) if vals else float("nan"),
+                            "ci": tuple(100 * x for x in bootstrap_ci(vals)),
+                            "order_consistency": cons / len(vals) if vals else float("nan")}
+     m["rubric"] = {}
+-    for s in ORDER:
++    for s in systems:
+         vals = [rub[s][q] for q in open_paired if q in rub[s]]
+         m["rubric"][s] = {"n": len(vals), "mean": statistics.mean(vals) if vals else float("nan"),
+                           "ci": bootstrap_ci([float(v) for v in vals])}
+     # paired rubric differences (bootstrap over questions scored for both systems)
+     m["rubric_diff"] = {}
+-    for a, b in [("rag5", "norag"), ("rag25", "norag"), ("pmoe", "norag"), ("pmoe", "rag5"), ("pmoe", "rag25")]:
++    for a, b in [(x, "norag") for x in systems[1:]] + [("pmoe", x) for x in bases[1:]]:
+         d = [float(rub[a][q] - rub[b][q]) for q in open_paired if q in rub[a] and q in rub[b]]
+         m["rubric_diff"][f"{a}-{b}"] = {"n": len(d), "mean": statistics.mean(d) if d else float("nan"),
+                                         "ci": bootstrap_ci(d)}
+@@ -154,7 +188,7 @@ def compute(out: Path) -> dict:
+     for label, test in [("single", lambda k: k == 1), ("multi", lambda k: k >= 2)]:
+         ids = [q for q in paired if test(len(res[(q, "pmoe")]["components"]))]
+         m["by_ncomp"][label] = {"n": len(ids), **{s: (sum(res[(q, s)]["correct"] for q in ids) / len(ids)
+-                                                      if ids else float("nan")) for s in ORDER}}
++                                                      if ids else float("nan")) for s in systems}}
+ 
+     # Pseudo-MoE pipeline statistics
+     pm = [res[(q, "pmoe")] for q in sample["order"] if (q, "pmoe") in res]
+@@ -175,7 +209,7 @@ def compute(out: Path) -> dict:
+         m["disagreement_frac"] = (sum(bool(r.get("disagreements")) for r in pm if r["format"] == "open")
+                                   / max(1, sum(r["format"] == "open" for r in pm)))
+     m["baseline_seconds"] = {s: statistics.mean([res[k]["seconds"] for k in res if k[1] == s] or [float("nan")])
+-                             for s in ["norag", "rag5", "rag25"]}
++                             for s in bases}
+     return m
+ 
+ 
+@@ -188,21 +222,22 @@ def figures(m: dict, fig_dir: Path) -> list[str]:
+     import matplotlib.pyplot as plt
+     plt.rcParams.update({"font.size": 8, "font.family": "serif", "axes.spines.top": False,
+                          "axes.spines.right": False})
+-    colors = {"norag": "#9e9e9e", "rag5": "#7fa7d1", "rag25": "#3b6fb6", "pmoe": "#d1495b"}
++    colors = {"norag": "#9e9e9e", "rag5": "#a9c4e2", "rag10": "#6b98cc", "rag25": "#2f5f9e", "pmoe": "#d1495b", "vote": "#e8a0aa"}
+     made = []
+     fig_dir.mkdir(parents=True, exist_ok=True)
+ 
+     # Figure: MCQ accuracy with CIs
+     if m["mcq_paired_n"]:
+         fig, ax = plt.subplots(figsize=(3.4, 2.0))
+-        xs = range(len(ORDER))
+-        acc = [100 * m["mcq"][s]["acc_paired"] for s in ORDER]
+-        lo = [100 * (m["mcq"][s]["acc_paired"] - m["mcq"][s]["ci_paired"][0]) for s in ORDER]
+-        hi = [100 * (m["mcq"][s]["ci_paired"][1] - m["mcq"][s]["acc_paired"]) for s in ORDER]
+-        ax.bar(xs, acc, yerr=[lo, hi], capsize=3, color=[colors[s] for s in ORDER], width=0.62)
++        ms = m["mcq_systems"]
++        xs = range(len(ms))
++        acc = [100 * m["mcq"][s]["acc_paired"] for s in ms]
++        lo = [100 * (m["mcq"][s]["acc_paired"] - m["mcq"][s]["ci_paired"][0]) for s in ms]
++        hi = [100 * (m["mcq"][s]["ci_paired"][1] - m["mcq"][s]["acc_paired"]) for s in ms]
++        ax.bar(xs, acc, yerr=[lo, hi], capsize=3, color=[colors[s] for s in ms], width=0.62)
+         for x, a, h in zip(xs, acc, hi):     # label above the CI whisker so they don't overlap
+             ax.text(x, a + h + 1.5, f"{a:.1f}", ha="center", va="bottom", fontsize=7)
+-        ax.set_xticks(list(xs), [SYS_SHORT[s] for s in ORDER])
++        ax.set_xticks(list(xs), [SYS_SHORT[s] for s in ms], fontsize=6)
+         ax.set_ylabel("Accuracy (%)")
+         ax.set_ylim(0, 108)
+         ax.set_title(f"TeleQnA Rel-18 (n={m['mcq_paired_n']}, 95% Wilson CI)", fontsize=8)
+@@ -214,15 +249,15 @@ def figures(m: dict, fig_dir: Path) -> list[str]:
+     # Figure: open win rate vs. no-RAG
+     if m["open_paired_n"] and any(m["winrate"][s]["n"] for s in m["winrate"]):
+         fig, ax = plt.subplots(figsize=(3.4, 1.9))
+-        ss = ["rag5", "rag25", "pmoe"]
++        ss = m["systems"][1:]
+         rate = [m["winrate"][s]["rate"] for s in ss]
+         lo = [m["winrate"][s]["rate"] - m["winrate"][s]["ci"][0] for s in ss]
+         hi = [m["winrate"][s]["ci"][1] - m["winrate"][s]["rate"] for s in ss]
+-        ax.barh(range(3), rate, xerr=[lo, hi], capsize=3, color=[colors[s] for s in ss], height=0.6)
++        ax.barh(range(len(ss)), rate, xerr=[lo, hi], capsize=3, color=[colors[s] for s in ss], height=0.6)
+         ax.axvline(50, color="black", lw=0.8, ls="--")
+         for y, (r, h) in enumerate(zip(rate, hi)):   # label right of the CI whisker
+             ax.text(min(r + h + 2, 92), y, f"{r:.1f}", va="center", fontsize=7)
+-        ax.set_yticks(range(3), [SYS_SHORT[s] for s in ss])
++        ax.set_yticks(range(len(ss)), [SYS_SHORT[s] for s in ss])
+         ax.set_xlim(0, 100)
+         ax.set_xlabel("Win rate vs. No-RAG (%)")
+         ax.set_title(f"DeepSpecs real-world QA (n={m['open_paired_n']})", fontsize=8)
+@@ -275,7 +310,8 @@ def macros(m: dict) -> str:
+         return f"\\newcommand{{\\{name}}}{{{val}}}\n"
+     # Per-system accuracy, rubric and win-rate macros
+     out = ""
+-    for s, tag in [("norag", "NoRag"), ("rag5", "RagFive"), ("rag25", "RagTwentyFive"), ("pmoe", "Pmoe")]:
++    for s in m["systems"]:
++        tag = TAG[s]
+         out += d(f"accP{tag}", pct(m["mcq"][s]["acc_paired"]))
+         out += d(f"accA{tag}", pct(m["mcq"][s]["acc_all"]))
+         out += d(f"nA{tag}", m["mcq"][s]["n_all"])
+@@ -296,9 +332,15 @@ def macros(m: dict) -> str:
+         out += d("tokIn", f"{m['tokens_in'] / 1000:.1f}k") + d("tokOut", f"{m['tokens_out'] / 1000:.1f}k")
+         out += d("majAcc", pct(m["votes"]["majority_acc"])) + d("aggAcc", pct(m["votes"]["aggregator_acc"]))
+         out += d("unanFrac", pct(m["votes"]["unanimous_frac"]))
++        out += d("accPVote", pct(m["mcq"]["vote"]["acc_paired"])) + d("accAVote", pct(m["mcq"]["vote"]["acc_all"]))
++        out += d("nAVote", m["mcq"]["vote"]["n_all"])
++        out += d("voteTies", m["votes"]["n_ties"]) + d("voteSingle", m["votes"]["n_single_expert"])
++        out += d("voteNone", m["votes"]["n_no_vote"])
++        mv = m["mcnemar"]["vote"]   # aggregator vs. vote: p-value and discordant counts
++        out += d("pVote", fmt_p(mv["p"])) + d("aggOnlyVote", mv["pmoe_only"]) + d("voteOnlyVote", mv["base_only"])
+         out += d("disagreeFrac", pct(m.get("disagreement_frac", float("nan"))))
+     # Paired rubric differences
+-    tags = {"norag": "NoRag", "rag5": "RagFive", "rag25": "RagTwentyFive", "pmoe": "Pmoe"}
++    tags = TAG
+     for key, x in m.get("rubric_diff", {}).items():
+         a, b = key.split("-")
+         name = f"rd{tags[a]}{tags[b]}"
+@@ -310,15 +352,16 @@ def macros(m: dict) -> str:
+         if x:
+             out += d(f"n{tag}", x["n"])
+             for s in ORDER:
+-                out += d(f"acc{tag}{tags[s]}", pct(x[s]))
+-    for s, tag in [("norag", "NoRag"), ("rag5", "RagFive"), ("rag25", "RagTwentyFive")]:
++                out += d(f"acc{tag}{tags[s]}", pct(x[s])) if s in x else ""
++    for s in m["bases"]:
++        tag = TAG[s]
+         mc = m["mcnemar"].get(s)
+         if mc:   # McNemar Pseudo-MoE vs. baseline: p-value and discordant counts
+             out += d(f"p{tag}", fmt_p(mc["p"])) + d(f"pmoeOnly{tag}", mc["pmoe_only"])
+             out += d(f"baseOnly{tag}", mc["base_only"])
+     # Baseline seconds
+-    for s in ["norag", "rag5", "rag25"]:
+-        out += d(f"sec{ {'norag': 'NoRag', 'rag5': 'RagFive', 'rag25': 'RagTwentyFive'}[s] }",
++    for s in m["bases"]:
++        out += d(f"sec{TAG[s]}",
+                  f"{m['baseline_seconds'][s]:.1f}")
+     return out
+ 
+@@ -326,8 +369,10 @@ def macros(m: dict) -> str:
+ def results_tables(m: dict) -> str:
+     # Table 1 rows: MCQ accuracy
+     rows = []
+-    for s in ORDER:
++    for s in m["mcq_systems"]:
+         x = m["mcq"][s]
++        if s == "vote":
++            rows.append(r"\midrule")   # derived from the Pseudo-MoE runs
+         lo, hi = x["ci_paired"]
+         mc = m["mcnemar"].get(s)
+         ptxt = fmt_p(mc["p"]) if mc else "--"
+@@ -337,7 +382,8 @@ def results_tables(m: dict) -> str:
+ \centering
+ \caption{TeleQnA Rel-18 3GPP multiple-choice accuracy (\%). ``Paired'' = the """ + str(m["mcq_paired_n"]) +
+           r""" questions answered by every system; $p$ = exact McNemar test vs.\ Pseudo-MoE.
+-``All'' = every sampled question the system answered (count in parentheses).}
++``All'' = every sampled question the system answered (count in parentheses).
++Expert vote = majority of the Pseudo-MoE experts' options without the aggregator (same runs).}
+ \label{tab:mcq}
+ \setlength{\tabcolsep}{3pt}
+ \begin{tabular}{lcccc}
+@@ -351,7 +397,7 @@ System & Paired & 95\% CI & $p$ & All \\
+ """)
+     # Table 2 rows: open win rate and rubric
+     rows2 = []
+-    for s in ORDER:
++    for s in m["systems"]:
+         w = m["winrate"].get(s)
+         r = m["rubric"][s]
+         wtxt = "50.0 (ref.)" if s == "norag" else (
+@@ -388,9 +434,7 @@ def cost_table(m: dict) -> str:
+ \toprule
+ System & Seconds & LLM calls \\
+ \midrule
+-""" + f"No-RAG & {m['baseline_seconds']['norag']:.1f} & 1 \\\\\n"
+-          f"RAG-5 & {m['baseline_seconds']['rag5']:.1f} & 1 \\\\\n"
+-          f"RAG-25 & {m['baseline_seconds']['rag25']:.1f} & 1 \\\\\n"
++""" + "".join(f"{SYS_SHORT[s]} & {m['baseline_seconds'][s]:.1f} & 1 \\\\\n" for s in m["bases"]) +
+           f"Pseudo-MoE & {m['pmoe_seconds']:.1f} & {m['llm_calls']:.1f} \\\\\n" + r"""\bottomrule
+ \end{tabular}
+ \end{table}
+diff --git a/eval/report_template.tex b/eval/report_template.tex
+index ab8ee3e..3061b65 100644
+--- a/eval/report_template.tex
++++ b/eval/report_template.tex
+@@ -168,9 +168,13 @@ reports win rates against a GPT-4o base answer judged by GPT-4o, so magnitudes a
+ average; the most frequent were \input{generated/top_components.tex}. The targeted fallback
+ search was needed for \fallbackRate\% of components. Crib sheets jointly contained
+ \uniqueChunks{} distinct chunks per question. On MCQ, experts were unanimous in \unanFrac\% of
+-questions; a simple majority vote over experts would score \majAcc\% versus \aggAcc\% for the
+-LLM aggregator on the same questions, so the aggregator adds value beyond counting votes: it
+-discounts experts whose passages do not cover the question. The high fallback rate shows that the
++questions. Replacing the LLM aggregator by a majority vote over the experts' options (ties go to
++the first-listed component; Table~\ref{tab:mcq}, ``Expert vote'') scores \accPVote\% versus
++\accPPmoe\% on the paired set ($p=\pVote$; the aggregator alone was right on \aggOnlyVote{}
++questions, the vote alone on \voteOnlyVote). The vote ties on \voteTies{} questions and reduces to a
++single expert's answer on \voteSingle, where the aggregator can still overrule a weak expert.
++The aggregator therefore adds value beyond counting votes: it discounts experts whose passages do
++not cover the question. The high fallback rate shows that the
+ question-level top-100 retrieval often contains too few passages about a given component;
+ component-targeted retrieval is therefore an essential part of the method, not a corner case.
+ For open questions the aggregator reported at least one expert disagreement in
+diff --git a/eval/run_eval.py b/eval/run_eval.py
+index dad09cd..4fd2f97 100644
+--- a/eval/run_eval.py
++++ b/eval/run_eval.py
+@@ -44,7 +44,8 @@ from pseudo_moe.retrieval import Retriever  # noqa: E402
+ QA = REPO / "cse902_project_QAData" / "processed"
+ MCQ_FILE = QA / "telco_orag" / "3gpp_standard_rel18.jsonl"     # = chat3gpp/teleqna_rel18.jsonl (same 780)
+ OPEN_FILE = QA / "deepspecs" / "real_world_qa.jsonl"
+-BASELINES = ["norag", "rag5", "rag25"]
++BASELINES = ["norag", "rag5", "rag10", "rag25"]
++RAG_K = {"rag5": 5, "rag10": 10, "rag25": 25}   # chunks given to each naive-RAG baseline
+ log = logging.getLogger("eval")
+ 
+ 
+@@ -101,11 +102,17 @@ def score(q: Question, pred) -> dict:
+     return {}
+ 
+ 
++# Ollama server URL from OLLAMA_HOST (machine-specific, like the DB path), default localhost:11434
++def ollama_url() -> str:
++    host = os.environ.get("OLLAMA_HOST") or "127.0.0.1:11434"
++    return host if host.startswith("http") else f"http://{host}"
++
++
+ # Ollama health check
+ def ollama_alive() -> bool:
+     import urllib.request
+     try:
+-        urllib.request.urlopen("http://localhost:11434/api/version", timeout=3)
++        urllib.request.urlopen(f"{ollama_url()}/api/version", timeout=3)
+         return True
+     except Exception:
+         return False
+@@ -136,7 +143,7 @@ def run_baselines(questions, llm, retriever, settings, store, broad_cache, worke
+                     if q.id not in broad_cache:
+                         broad_cache[q.id] = retriever.search(q.text, k=settings.broad_k,
+                                                              release=settings.release_filter)
+-                    chunks = broad_cache[q.id][: 5 if system == "rag5" else 25]
++                    chunks = broad_cache[q.id][: RAG_K[system]]
+                 # Answer and record
+                 pred = answer_direct(llm, q, chunks, stage=f"baseline.{system}")
+                 rec = {"qid": q.id, "format": q.format, "system": system, **score(q, pred),
+@@ -206,7 +213,9 @@ def run_pmoe(questions, pmoe: PseudoMoE, store, broad_cache, deadline: datetime,
+ # Flags that define what a study measures (not how or when it runs).
+ # The DB path is left out (it differs between machines); invocations.jsonl still records it.
+ STUDY_KEYS = ["n_mcq", "n_open", "seed", "components", "backend", "model", "think", "num_ctx",
+-              "effort", "mode", "max_components", "broad_k", "chunks_per_expert", "release"]
++              "effort", "mode", "max_components", "broad_k", "chunks_per_expert", "prefilter_k", "release"]
++# Parameters added after a study was recorded: their value before they were configurable
++LEGACY_DEFAULTS = {"prefilter_k": 10}
+ 
+ 
+ def check_study(out: Path, settings: Settings, args) -> None:
+@@ -218,7 +227,8 @@ def check_study(out: Path, settings: Settings, args) -> None:
+     path = out / "study.json"
+     if path.exists():
+         old = json.loads(path.read_text())
+-        diff = {k: (old.get(k), study[k]) for k in STUDY_KEYS if old.get(k) != study[k]}
++        diff = {k: (old.get(k, LEGACY_DEFAULTS.get(k)), study[k]) for k in STUDY_KEYS
++                if old.get(k, LEGACY_DEFAULTS.get(k)) != study[k]}
+         if diff:
+             sys.exit(f"results/{args.name} was run with other parameters (old, new): {diff}\n"
+                      f"Use a new --name for a new study.")
+diff --git a/pseudo_moe/config.py b/pseudo_moe/config.py
+index 166dd25..3ef9c96 100644
+--- a/pseudo_moe/config.py
++++ b/pseudo_moe/config.py
+@@ -43,6 +43,7 @@ class Settings:
+     max_components: int = field(default_factory=lambda: int(_env("PSEUDO_MOE_MAX_COMPONENTS", "8")))
+     broad_k: int = 100               # Stage 2: chunks from naive RAG
+     chunks_per_expert: int = 5       # Stage 3: crib-sheet size
++    prefilter_k: int = 10            # Stage 3: candidates per component the LLM judges (pre-filter top-k)
+     release_filter: list[int] | None = None   # e.g. [18] to avoid mixed-release duplicates
+     mode: str = "single"             # Stage 1: "single" or "two_hop"
+ 
+@@ -83,6 +84,8 @@ def add_study_args(ap, required: bool) -> None:
+     g.add_argument("--max-components", type=int, required=required, help="Stage 1 cap")
+     g.add_argument("--broad-k", type=int, required=required, help="Stage 2 chunks")
+     g.add_argument("--chunks-per-expert", type=int, required=required, help="Stage 3 crib-sheet size")
++    g.add_argument("--prefilter-k", type=int, required=required,
++                   help="Stage 3 candidates per component judged by the LLM (also the fallback search size)")
+     g.add_argument("--release", type=parse_release, required=required,
+                    help="Release filter: 'all', '18' or '17,18'")
+ 
+@@ -114,6 +117,8 @@ def apply_study_args(s: Settings, a) -> Settings:
+         s.broad_k = a.broad_k
+     if a.chunks_per_expert is not None:
+         s.chunks_per_expert = a.chunks_per_expert
++    if a.prefilter_k is not None:
++        s.prefilter_k = a.prefilter_k
+     if a.release is not None:
+         s.release_filter = a.release or None      # [] ("all") -> no filter
+     return s
+diff --git a/pseudo_moe/pipeline.py b/pseudo_moe/pipeline.py
+index 21b7d18..0b6a9a5 100644
+--- a/pseudo_moe/pipeline.py
++++ b/pseudo_moe/pipeline.py
+@@ -70,7 +70,8 @@ class PseudoMoE:
+         # Stage 3: crib sheet per component
+         with trace.stage("3_assign") as rec:
+             assignments = assign(q.text, comps, broad, self.llm, self.retriever,
+-                                 per_component=s.chunks_per_expert, release=s.release_filter,
++                                 per_component=s.chunks_per_expert, candidates=s.prefilter_k,
++                                 release=s.release_filter,
+                                  workers=self.workers)
+             rec["assignments"] = [a.to_trace() for a in assignments]
+ 
+diff --git a/runs/README.md b/runs/README.md
+index dc60538..7d283dd 100644
+--- a/runs/README.md
++++ b/runs/README.md
+@@ -9,6 +9,8 @@ Python entry points enforce this: `eval/run_eval.py` requires every flag, and bo
+ |---|---|---|
+ | `smoke.sh` | End-to-end check, all stages + judge | 3 MCQ + 2 open |
+ | `overnight.sh` | Main study: Pseudo-MoE vs. no-RAG / RAG-5 / RAG-25; builds `report/` | 200 MCQ + 50 open |
++| `open_full.sh` | All open questions, same parameters as `overnight`; no report | 573 open |
++| `chunks10.sh` | Ablation: 10 chunks/expert, 20 judged candidates, 300-chunk broad retrieval | 200 MCQ + 50 open |
+ | `ablation_two_hop.sh` | Stage 1 `two_hop` instead of `single` | 50 MCQ + 15 open |
+ | `question.sh <name> "<question>"` | One question, prints components, crib sheets, answer | 1 |
+ 
+@@ -29,4 +31,5 @@ Same `SEED` = same question order, so a study with smaller `N_MCQ`/`N_OPEN` uses
+ `overnight`'s sample and is directly comparable on those questions.
+ 
+ Before running: `OLLAMA_NUM_PARALLEL=4 ~/Applications/Ollama.app/Contents/Resources/ollama serve`
+-(>= 0.40; the preflight refuses the old 0.18 server).
++(>= 0.40; the preflight refuses the old 0.18 server). If the old server holds port 11434, run the new one
++on another port (`OLLAMA_HOST=127.0.0.1:11435 ...serve`) and export the same `OLLAMA_HOST` before the run script.
+diff --git a/runs/_preflight.sh b/runs/_preflight.sh
+index 76c2820..13056c4 100644
+--- a/runs/_preflight.sh
++++ b/runs/_preflight.sh
+@@ -22,14 +22,15 @@ preflight() {   # usage: preflight <backend> <db dir> <components csv>
+     # Ollama is up and new enough (0.18 cannot run qwen3.6)
+     if [[ "$backend" == "ollama" ]]; then
+         local v
+-        v="$(curl -s --max-time 5 localhost:11434/api/version | sed -E 's/.*"version":"([^"]*)".*/\1/')" || true
++        local host="${OLLAMA_HOST:-127.0.0.1:11434}"
++        v="$(curl -s --max-time 5 "${host#http://}/api/version" | sed -E 's/.*"version":"([^"]*)".*/\1/')" || true
+         if [[ -z "$v" ]]; then
+-            echo "preflight: Ollama is not running. Start it with:" >&2
++            echo "preflight: Ollama is not running on $host. Start it with:" >&2
+             echo "  OLLAMA_NUM_PARALLEL=4 ~/Applications/Ollama.app/Contents/Resources/ollama serve" >&2
+             exit 1
+         fi
+         if [[ "$(printf '%s\n' "0.40.0" "$v" | sort -V | head -1)" != "0.40.0" ]]; then
+-            echo "preflight: Ollama server on :11434 is $v; need >= 0.40 (the /Applications 0.18 copy is running?)." >&2
++            echo "preflight: Ollama server on $host is $v; need >= 0.40 (the /Applications 0.18 copy is running?)." >&2
+             echo "  Stop it, then: OLLAMA_NUM_PARALLEL=4 ~/Applications/Ollama.app/Contents/Resources/ollama serve" >&2
+             exit 1
+         fi
+diff --git a/runs/ablation_two_hop.sh b/runs/ablation_two_hop.sh
+index aabda93..c5b7725 100755
+--- a/runs/ablation_two_hop.sh
++++ b/runs/ablation_two_hop.sh
+@@ -25,6 +25,7 @@ MODE="two_hop"            # Stage 1: single | two_hop
+ MAX_COMPONENTS=8          # Stage 1 cap
+ BROAD_K=100               # Stage 2 chunks
+ CHUNKS_PER_EXPERT=5       # Stage 3 crib-sheet size
++PREFILTER_K=10            # Stage 3 candidates per component judged by the LLM
+ RELEASE="18"              # 'all' | '18' | '17,18'
+ 
+ preflight "$BACKEND" "$DB" "$COMPONENTS"
+@@ -36,5 +37,5 @@ preflight "$BACKEND" "$DB" "$COMPONENTS"
+     --db "$DB" --components "$COMPONENTS" \
+     --backend "$BACKEND" --model "$MODEL" --think "$THINK" --num-ctx "$NUM_CTX" --effort "$EFFORT" \
+     --mode "$MODE" --max-components "$MAX_COMPONENTS" --broad-k "$BROAD_K" \
+-    --chunks-per-expert "$CHUNKS_PER_EXPERT" --release "$RELEASE" \
++    --chunks-per-expert "$CHUNKS_PER_EXPERT" --prefilter-k "$PREFILTER_K" --release "$RELEASE" \
+     --no-report ${STEP_FLAGS[@]+"${STEP_FLAGS[@]}"}
+diff --git a/runs/overnight.sh b/runs/overnight.sh
+index 7b0930e..4b2e523 100755
+--- a/runs/overnight.sh
++++ b/runs/overnight.sh
+@@ -25,6 +25,7 @@ MODE="single"             # Stage 1: single | two_hop
+ MAX_COMPONENTS=8          # Stage 1 cap
+ BROAD_K=100               # Stage 2 chunks
+ CHUNKS_PER_EXPERT=5       # Stage 3 crib-sheet size
++PREFILTER_K=10            # Stage 3 candidates per component judged by the LLM
+ RELEASE="18"              # 'all' | '18' | '17,18'
+ 
+ preflight "$BACKEND" "$DB" "$COMPONENTS"
+@@ -36,7 +37,7 @@ preflight "$BACKEND" "$DB" "$COMPONENTS"
+     --db "$DB" --components "$COMPONENTS" \
+     --backend "$BACKEND" --model "$MODEL" --think "$THINK" --num-ctx "$NUM_CTX" --effort "$EFFORT" \
+     --mode "$MODE" --max-components "$MAX_COMPONENTS" --broad-k "$BROAD_K" \
+-    --chunks-per-expert "$CHUNKS_PER_EXPERT" --release "$RELEASE" \
++    --chunks-per-expert "$CHUNKS_PER_EXPERT" --prefilter-k "$PREFILTER_K" --release "$RELEASE" \
+     --no-report ${STEP_FLAGS[@]+"${STEP_FLAGS[@]}"}
+ 
+ # The report is shared (report/), so only this study writes it.
+diff --git a/runs/question.sh b/runs/question.sh
+index f464531..5c9c678 100755
+--- a/runs/question.sh
++++ b/runs/question.sh
+@@ -21,6 +21,7 @@ MODE="single"             # Stage 1: single | two_hop
+ MAX_COMPONENTS=8          # Stage 1 cap
+ BROAD_K=100               # Stage 2 chunks
+ CHUNKS_PER_EXPERT=5       # Stage 3 crib-sheet size
++PREFILTER_K=10            # Stage 3 candidates per component judged by the LLM
+ RELEASE="18"              # 'all' | '18' | '17,18'
+ WORKERS=4                 # parallel LLM calls; must match OLLAMA_NUM_PARALLEL
+ 
+@@ -31,4 +32,4 @@ preflight "$BACKEND" "$DB" "$COMPONENTS"
+     --db "$DB" --components "$COMPONENTS" \
+     --backend "$BACKEND" --model "$MODEL" --think "$THINK" --num-ctx "$NUM_CTX" --effort "$EFFORT" \
+     --mode "$MODE" --max-components "$MAX_COMPONENTS" --broad-k "$BROAD_K" \
+-    --chunks-per-expert "$CHUNKS_PER_EXPERT" --release "$RELEASE"
++    --chunks-per-expert "$CHUNKS_PER_EXPERT" --prefilter-k "$PREFILTER_K" --release "$RELEASE"
+diff --git a/runs/smoke.sh b/runs/smoke.sh
+index 4a32aa1..6a3775c 100755
+--- a/runs/smoke.sh
++++ b/runs/smoke.sh
+@@ -25,6 +25,7 @@ MODE="single"             # Stage 1: single | two_hop
+ MAX_COMPONENTS=8          # Stage 1 cap
+ BROAD_K=100               # Stage 2 chunks
+ CHUNKS_PER_EXPERT=5       # Stage 3 crib-sheet size
++PREFILTER_K=10            # Stage 3 candidates per component judged by the LLM
+ RELEASE="18"              # 'all' | '18' | '17,18'
+ 
+ preflight "$BACKEND" "$DB" "$COMPONENTS"
+@@ -36,5 +37,5 @@ preflight "$BACKEND" "$DB" "$COMPONENTS"
+     --db "$DB" --components "$COMPONENTS" \
+     --backend "$BACKEND" --model "$MODEL" --think "$THINK" --num-ctx "$NUM_CTX" --effort "$EFFORT" \
+     --mode "$MODE" --max-components "$MAX_COMPONENTS" --broad-k "$BROAD_K" \
+-    --chunks-per-expert "$CHUNKS_PER_EXPERT" --release "$RELEASE" \
++    --chunks-per-expert "$CHUNKS_PER_EXPERT" --prefilter-k "$PREFILTER_K" --release "$RELEASE" \
+     --no-report ${STEP_FLAGS[@]+"${STEP_FLAGS[@]}"}
+diff --git a/tests/test_study_args.py b/tests/test_study_args.py
+index db3a56f..ee83658 100644
+--- a/tests/test_study_args.py
++++ b/tests/test_study_args.py
+@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "eval"))
+ # Every study flag, set
+ FULL = ["--db", "d", "--components", "c.csv", "--backend", "ollama", "--model", "m", "--think", "off",
+         "--num-ctx", "1000", "--effort", "medium", "--mode", "two_hop", "--max-components", "3",
+-        "--broad-k", "50", "--chunks-per-expert", "4", "--release", "18"]
++        "--broad-k", "50", "--chunks-per-expert", "4", "--prefilter-k", "8", "--release", "18"]
+ 
+ 
+ # Parser with only the study flags
+@@ -62,3 +62,21 @@ def test_resume_with_other_parameters_is_refused(tmp_path):
+     args.broad_k = 60
+     with pytest.raises(SystemExit):
+         check_study(tmp_path, apply_study_args(Settings(), args), args)
++
++
++def test_prefilter_k_reaches_settings():
++    assert apply_study_args(Settings(), parser(True).parse_args(FULL)).prefilter_k == 8
++
++
++def test_study_recorded_before_prefilter_k_resumes_at_legacy_value(tmp_path):
++    from run_eval import STUDY_KEYS, check_study
++    args = parser(True).parse_args(FULL[:-4] + ["--prefilter-k", "10", "--release", "18"])
++    for k, v in {"name": "t", "n_mcq": 2, "n_open": 1, "seed": 902}.items():
++        setattr(args, k, v)
++    s = apply_study_args(Settings(), args)
++    old = {k: getattr(args, k) for k in STUDY_KEYS if k != "prefilter_k"} | {"release": [18]}
++    (tmp_path / "study.json").write_text(json.dumps(old))
++    check_study(tmp_path, s, args)                     # 10 = the value before it was a parameter
++    args.prefilter_k = 20
++    with pytest.raises(SystemExit):
++        check_study(tmp_path, apply_study_args(Settings(), args), args)
+ M CLAUDE.md
+ M eval/judge.py
+ M eval/make_report.py
+ M eval/report_template.tex
+ M eval/run_eval.py
+ M pseudo_moe/config.py
+ M pseudo_moe/pipeline.py
+ M runs/README.md
+ M runs/_preflight.sh
+ M runs/ablation_two_hop.sh
+ M runs/overnight.sh
+ M runs/question.sh
+ M runs/smoke.sh
+ M tests/test_study_args.py
+?? runs/chunks10.sh
+?? runs/open_full.sh
+?? runs/queue.sh
+=== new file runs/open_full.sh
+#!/usr/bin/env bash
+# Study: open_full
+# All 573 DeepSpecs real-world open questions: Pseudo-MoE vs. no-RAG / RAG-5 / RAG-25, judged.
+# Same parameters and seed as overnight, so its first 50 open questions are overnight's 50.
+# About 25 h (baselines ~5 h, Pseudo-MoE ~10 h, judge ~10 h). Does not touch report/.
+# Output: results/open_full/  (study.json, results.jsonl, judgments.jsonl, traces/, run.log, invocations.jsonl)
+# Resumable: rerun this script to continue. Changing a study parameter below needs a new NAME.
+source "$(dirname "$0")/_preflight.sh"
+
+# ---- run ----------------------------------------------------------------------------------
+NAME="open_full"
+N_MCQ=0                   # TeleQnA Rel-18 MCQ (of 780); MCQ comes from overnight
+N_OPEN=573                # DeepSpecs real-world open questions (all)
+SEED=902                  # question sampling; same seed = same question order across studies
+DEADLINE="08:00"          # HH:MM local; Pseudo-MoE starts no new question after this
+WORKERS=4                 # parallel LLM calls; must match OLLAMA_NUM_PARALLEL
+
+# ---- study parameters ---------------------------------------------------------------------
+DB="${PSEUDO_MOE_DB:-data/3gpp_index}"  # index location (machine-specific, not part of the study)
+COMPONENTS="Component_table/3gpp_quickref.csv"
+BACKEND="ollama"
+MODEL="qwen3.6:35b"
+THINK="off"               # off | low | medium | high
+NUM_CTX=32768
+EFFORT="medium"           # Claude only; ignored for ollama
+MODE="single"             # Stage 1: single | two_hop
+MAX_COMPONENTS=8          # Stage 1 cap
+BROAD_K=100               # Stage 2 chunks
+CHUNKS_PER_EXPERT=5       # Stage 3 crib-sheet size
+PREFILTER_K=10            # Stage 3 candidates per component judged by the LLM
+RELEASE="18"              # 'all' | '18' | '17,18'
+
+preflight "$BACKEND" "$DB" "$COMPONENTS"
+
+# Baselines, Pseudo-MoE, judge (every parameter passed explicitly)
+"$PY" eval/run_eval.py \
+    --name "$NAME" --n-mcq "$N_MCQ" --n-open "$N_OPEN" --seed "$SEED" \
+    --deadline "$DEADLINE" --workers "$WORKERS" \
+    --db "$DB" --components "$COMPONENTS" \
+    --backend "$BACKEND" --model "$MODEL" --think "$THINK" --num-ctx "$NUM_CTX" --effort "$EFFORT" \
+    --mode "$MODE" --max-components "$MAX_COMPONENTS" --broad-k "$BROAD_K" \
+    --chunks-per-expert "$CHUNKS_PER_EXPERT" --prefilter-k "$PREFILTER_K" --release "$RELEASE" \
+    --no-report ${STEP_FLAGS[@]+"${STEP_FLAGS[@]}"}
+# The report (report/) is built from overnight; this study's numbers are merged in separately.
+=== new file runs/chunks10.sh
+#!/usr/bin/env bash
+# Study: chunks10
+# Ablation: bigger crib sheets. 10 chunks per expert (from 20 judged candidates) out of a 300-chunk broad
+# retrieval, vs. overnight's 5 / 10 / 100. Same questions and seed as overnight. Does not touch report/.
+# Output: results/chunks10/  (study.json, results.jsonl, judgments.jsonl, traces/, run.log, invocations.jsonl)
+# Resumable: rerun this script to continue. Changing a study parameter below needs a new NAME.
+source "$(dirname "$0")/_preflight.sh"
+
+# ---- run ----------------------------------------------------------------------------------
+NAME="chunks10"
+N_MCQ=200                 # TeleQnA Rel-18 MCQ (of 780)
+N_OPEN=50                 # DeepSpecs real-world open questions (of 573)
+SEED=902                  # question sampling; same seed = same question order across studies
+DEADLINE="08:00"          # HH:MM local; Pseudo-MoE starts no new question after this
+WORKERS=4                 # parallel LLM calls; must match OLLAMA_NUM_PARALLEL
+
+# ---- study parameters ---------------------------------------------------------------------
+DB="${PSEUDO_MOE_DB:-data/3gpp_index}"  # index location (machine-specific, not part of the study)
+COMPONENTS="Component_table/3gpp_quickref.csv"
+BACKEND="ollama"
+MODEL="qwen3.6:35b"
+THINK="off"               # off | low | medium | high
+NUM_CTX=32768
+EFFORT="medium"           # Claude only; ignored for ollama
+MODE="single"             # Stage 1: single | two_hop
+MAX_COMPONENTS=8          # Stage 1 cap
+BROAD_K=300               # Stage 2 chunks
+CHUNKS_PER_EXPERT=10      # Stage 3 crib-sheet size
+PREFILTER_K=20            # Stage 3 candidates per component judged by the LLM
+RELEASE="18"              # 'all' | '18' | '17,18'
+
+preflight "$BACKEND" "$DB" "$COMPONENTS"
+
+# Baselines, Pseudo-MoE, judge (every parameter passed explicitly)
+"$PY" eval/run_eval.py \
+    --name "$NAME" --n-mcq "$N_MCQ" --n-open "$N_OPEN" --seed "$SEED" \
+    --deadline "$DEADLINE" --workers "$WORKERS" \
+    --db "$DB" --components "$COMPONENTS" \
+    --backend "$BACKEND" --model "$MODEL" --think "$THINK" --num-ctx "$NUM_CTX" --effort "$EFFORT" \
+    --mode "$MODE" --max-components "$MAX_COMPONENTS" --broad-k "$BROAD_K" \
+    --chunks-per-expert "$CHUNKS_PER_EXPERT" --prefilter-k "$PREFILTER_K" --release "$RELEASE" \
+    --no-report ${STEP_FLAGS[@]+"${STEP_FLAGS[@]}"}
+# The report (report/) is built from overnight; this study's numbers are merged in separately.
+=== new file runs/queue.sh
+#!/usr/bin/env bash
+# Run several study scripts one after another (they share one Ollama server and one GPU).
+#   nohup caffeinate -is bash runs/queue.sh smoke overnight open_full chunks10 > results/queue.log 2>&1 &
+# smoke must pass, or nothing else runs. Each other study runs twice: the second pass resumes and
+# retries whatever failed in the first (baselines, Pseudo-MoE, judge). A failing study doesn't stop the queue.
+# Export OLLAMA_HOST first if the server isn't on localhost:11434.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+
+for name in "$@"; do
+    script="runs/$name.sh"
+    [[ -f "$script" ]] || { echo "queue: no $script" >&2; exit 2; }
+    passes=2
+    [[ "$name" == "smoke" ]] && passes=1
+    for pass in $(seq 1 "$passes"); do
+        echo "=== $(date '+%F %T') $name pass $pass/$passes"
+        bash "$script"
+        rc=$?
+        echo "=== $(date '+%F %T') $name pass $pass exit $rc"
+        if [[ "$name" == "smoke" && $rc -ne 0 ]]; then
+            echo "queue: smoke failed; stopping" >&2
+            exit 1
+        fi
+    done
+done
+echo "=== $(date '+%F %T') queue done"

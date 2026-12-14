@@ -1,0 +1,32 @@
+preflight: WARNING: uncommitted changes; the recorded commit will not fully describe this run.
+10:41:41 WARNING working tree has uncommitted changes; commit a0347ea4 does not fully describe this run
+10:41:41 INFO sample: 3 MCQ + 2 open; Pseudo-MoE deadline 2026-12-08 23:59:00
+10:41:45 INFO Loading Qwen/Qwen3-Embedding-4B on mps (float16)
+10:41:45 WARNING The `tokenizer_kwargs` argument was renamed and is now deprecated. Please use `processor_kwargs` instead.
+10:41:45 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+10:41:45 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_bert_config.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+10:41:45 WARNING Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+10:41:45 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_roberta_config.json "HTTP/1.1 404 Not Found"
+10:41:45 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_distilbert_config.json "HTTP/1.1 404 Not Found"
+10:41:45 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_camembert_config.json "HTTP/1.1 404 Not Found"
+10:41:45 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_albert_config.json "HTTP/1.1 404 Not Found"
+10:41:45 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlm-roberta_config.json "HTTP/1.1 404 Not Found"
+10:41:45 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/sentence_xlnet_config.json "HTTP/1.1 404 Not Found"
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:01<07:49,  1.18s/it]Loading weights:  31%|███       | 124/398 [00:01<00:02, 131.87it/s]Loading weights:  48%|████▊     | 190/398 [00:01<00:01, 140.15it/s]Loading weights:  59%|█████▊    | 233/398 [00:02<00:01, 143.49it/s]Loading weights:  67%|██████▋   | 265/398 [00:02<00:00, 140.62it/s]Loading weights:  73%|███████▎  | 291/398 [00:02<00:00, 134.33it/s]Loading weights:  78%|███████▊  | 312/398 [00:02<00:00, 133.96it/s]Loading weights:  84%|████████▎ | 333/398 [00:02<00:00, 135.26it/s]Loading weights:  89%|████████▉ | 355/398 [00:02<00:00, 134.20it/s]Loading weights:  95%|█████████▍| 377/398 [00:03<00:00, 134.71it/s]Loading weights: 100%|██████████| 398/398 [00:03<00:00, 125.45it/s]
+10:41:49 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+10:41:49 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+10:41:49 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B "HTTP/1.1 200 OK"
+10:41:49 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3-Embedding-4B/resolve/5cf2132abc99cad020ac570b19d031efec650f2b/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+[2026-12-08T15:41:50Z WARN  lancedb::docs] Table has 1273 small fragments (<100k rows each), which can degrade query performance. Run optimize() to compact fragments. See https://docs.lancedb.com/performance?utm_source=lancedb_sdk&utm_medium=warning&utm_campaign=compaction&utm_content=python-0.42.1#compaction-and-cleanup
+10:45:25 ERROR baseline rag5 teleqna:question_3878 failed: RuntimeError('baseline.rag5: output truncated at num_predict=3000')
+10:46:22 INFO baselines done in 4.5 min
+10:46:46 INFO pmoe 1/5 teleqna:question_2835 25s wrong
+10:47:56 INFO pmoe 2/5 teleqna:question_3878 69s correct
+10:49:03 INFO pmoe 3/5 deepspecs_realworld:540 67s open
+10:49:27 INFO pmoe 4/5 teleqna:question_2097 24s correct
+10:50:30 INFO pmoe 5/5 deepspecs_realworld:170 64s open
+10:50:30 INFO Pseudo-MoE phase finished
+10:50:30 INFO judging: 26 calls
+10:52:32 INFO judging done
+10:52:32 INFO ALL DONE

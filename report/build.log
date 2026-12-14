@@ -1,0 +1,9 @@
+note: Running TeX ...
+note: Rerunning TeX because "report.aux" changed ...
+note: Running xdvipdfmx ...
+note: Writing `report.pdf` (113.26 KiB)
+note: Skipped writing 1 intermediate files (use --keep-intermediates to keep them)
+
+warning: report.tex:257: Underfull \hbox (badness 4168) in paragraph at lines 256--257
+warning: report.tex:257: Underfull \hbox (badness 4168) in paragraph at lines 256--257
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.

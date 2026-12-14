@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Mean cost per question (M1 Max, local \texttt{qwen3.6:35b}).}
+\label{tab:cost}
+\begin{tabular}{lrr}
+\toprule
+System & Seconds & LLM calls \\
+\midrule
+No-RAG & 41.8 & 1 \\
+RAG-5 & 49.2 & 1 \\
+RAG-25 & 63.7 & 1 \\
+Pseudo-MoE & 96.2 & 10.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
